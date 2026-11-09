@@ -56,8 +56,8 @@ export function Header() {
                 {item.name}
               </Link>
             ))}
-            <Button variant="primary" size="sm" onClick={() => window.location.href = '/get-started'}>
-              Get Started
+            <Button variant="primary" size="sm" asChild>
+              <Link href="/get-started">Get Started</Link>
             </Button>
           </div>
           
@@ -91,8 +91,10 @@ export function Header() {
                   {item.name}
                 </Link>
               ))}
-              <Button variant="primary" className="mt-2" onClick={() => { window.location.href = '/get-started'; setMobileMenuOpen(false); }}>
-                Get Started
+              <Button variant="primary" className="mt-2" asChild>
+                <Link href="/get-started" onClick={() => setMobileMenuOpen(false)}>
+                  Get Started
+                </Link>
               </Button>
             </div>
           </div>

@@ -92,9 +92,9 @@ If you only have 2 weeks:
 
 ## Need Help?
 
-- **Discord:** [discord.gg/MpYwN3Kyg](https://discord.gg/MpYwN3Kyg) — 50+ teachers online
-- **Office Hours:** First Tuesday, 4pm ET
-- **Email:** support@capcollective.org
+- **Discord:** [discord.gg/MpYwN3Kyg](https://discord.gg/MpYwN3Kyg) - educators sharing builds and fixes
+- **Discord Q&A:** ask in the community server (https://discord.gg/MpYwN3Kyg)
+- **Email:** davidimrekatai@gmail.com
 - **GitHub Issues:** [Report a problem](https://github.com/imredavid64-glitch/capcollective/issues)
 
 ---

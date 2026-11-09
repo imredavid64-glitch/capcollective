@@ -7,9 +7,9 @@ title: Visual Implementation Tracker
 The dashboard ships with an interactive **Implementation Kit** — a checklist of the
 29 steps that take a school from "idea" to a running, student-led program.
 
-Open it at **[capcollective.vercel.app](https://capcollective.vercel.app)** and scroll to
-**Implementation Kit**, or run the dashboard locally (see
-[Dashboard Deployment](../technical/dashboard.md)).
+Run the dashboard locally (see
+[Dashboard Deployment](../technical/dashboard.md)), start it with `npm run dev`,
+and scroll to **Implementation Kit**. There is no public hosted dashboard.
 
 ---
 

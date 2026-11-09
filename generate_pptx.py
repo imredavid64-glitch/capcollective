@@ -448,7 +448,7 @@ def create_teacher_pd_pptx(output_path):
                 '✅ CAD Files (collection box, coaster frame, keychain mold)',
                 '✅ Firmware (ESP32 Node 1, Node 2, Radio Tower)',
                 '✅ Dashboard (Next.js + Supabase, deploy free)',
-                '✅ Ongoing: Monthly office hours, Discord community, sub-ready videos',
+                '✅ Ongoing: Discord community and shared fixes, Discord community, sub-ready videos',
             ],
             'type': 'bullets'
         },
@@ -468,13 +468,13 @@ def create_teacher_pd_pptx(output_path):
         {
             'title': 'Support & Community',
             'bullets': [
-                '🌐 Website: capcollective.vercel.app',
-                '📊 Live Dashboard: bottle-cap-tracker.vercel.app',
-                '💬 Discord: discord.gg/capcollective (50+ teachers globally)',
-                '📧 Monthly Office Hours: First Tuesday, 4pm ET',
+                '🌐 Website: https://imredavid64-glitch.github.io/capcollective',
+                '📊 Dashboard: self-hosted (cap-collective-dashboard/)',
+                '💬 Discord: discord.gg/MpYwN3Kyg',
+                '📧 Async Q&A: GitHub Discussions and Discord: First Tuesday, 4pm ET',
                 '🎥 Substitute-Ready Videos: Every machine operation',
                 '📚 Instructables: 12-step build guide with photos',
-                '❓ Email: support@capcollective.org',
+                '❓ Email: davidimrekatai@gmail.com',
             ],
             'type': 'bullets'
         },
@@ -514,7 +514,7 @@ def create_teacher_pd_pptx(output_path):
             # Bottom bar
             add_shape_bg(slide, Inches(0), Inches(7.0), Inches(13.333), Inches(0.5), COLORS['dark_green'])
             add_text_box(slide, Inches(0.5), Inches(7.05), Inches(12), Inches(0.4),
-                        "Cap Collective Teacher PD — capcollective.org",
+                        "Cap Collective Teacher PD — imredavid64-glitch.github.io/capcollective",
                         font_size=12, color=COLORS['light_green'])
             
         elif slide_data['type'] == 'table':
@@ -534,7 +534,7 @@ def create_teacher_pd_pptx(output_path):
             # Bottom bar
             add_shape_bg(slide, Inches(0), Inches(7.0), Inches(13.333), Inches(0.5), COLORS['dark_green'])
             add_text_box(slide, Inches(0.5), Inches(7.05), Inches(12), Inches(0.4),
-                        "Cap Collective Teacher PD — capcollective.org",
+                        "Cap Collective Teacher PD — imredavid64-glitch.github.io/capcollective",
                         font_size=12, color=COLORS['light_green'])
     
     prs.save(output_path)
@@ -737,7 +737,7 @@ def create_launch_week_pptx(output_path):
             
             add_shape_bg(slide, Inches(0), Inches(7.0), Inches(13.333), Inches(0.5), COLORS['dark_green'])
             add_text_box(slide, Inches(0.5), Inches(7.05), Inches(12), Inches(0.4),
-                        "Cap Collective Launch Week — capcollective.org",
+                        "Cap Collective Launch Week — imredavid64-glitch.github.io/capcollective",
                         font_size=12, color=COLORS['light_green'])
             
         elif slide_data['type'] == 'table':
@@ -755,7 +755,7 @@ def create_launch_week_pptx(output_path):
             
             add_shape_bg(slide, Inches(0), Inches(7.0), Inches(13.333), Inches(0.5), COLORS['dark_green'])
             add_text_box(slide, Inches(0.5), Inches(7.05), Inches(12), Inches(0.4),
-                        "Cap Collective Launch Week — capcollective.org",
+                        "Cap Collective Launch Week — imredavid64-glitch.github.io/capcollective",
                         font_size=12, color=COLORS['light_green'])
     
     prs.save(output_path)
@@ -934,7 +934,7 @@ def create_grant_pitch_pptx(output_path):
         {
             'title': 'Next Steps',
             'bullets': [
-                '1. Site visit / virtual demo: Schedule at capcollective.org/demo',
+                '1. Site visit / virtual demo: open an issue at github.com/imredavid64-glitch/capcollective/issues',
                 '2. Pilot agreement: 1 semester, 1 school, full kit + support',
                 '3. Funding commitment: [Specific ask based on funder]',
                 '4. Launch date: Target [Month] 2024',
@@ -945,7 +945,7 @@ def create_grant_pitch_pptx(output_path):
         {
             'title': 'Thank You',
             'subtitle': '"Don\'t just watch the bridge being built. Cross it with us."',
-            'contact': 'capcollective.org | support@capcollective.org | @CapCollective',
+            'contact': 'github.com/imredavid64-glitch/capcollective | davidimrekatai@gmail.com',
             'type': 'title'
         },
     ]
@@ -983,7 +983,7 @@ def create_grant_pitch_pptx(output_path):
             
             add_shape_bg(slide, Inches(0), Inches(7.0), Inches(13.333), Inches(0.5), COLORS['dark_green'])
             add_text_box(slide, Inches(0.5), Inches(7.05), Inches(12), Inches(0.4),
-                        "Cap Collective Grant Pitch — capcollective.org",
+                        "Cap Collective Grant Pitch — imredavid64-glitch.github.io/capcollective",
                         font_size=12, color=COLORS['light_green'])
             
         elif slide_data['type'] == 'table':
@@ -1001,7 +1001,7 @@ def create_grant_pitch_pptx(output_path):
             
             add_shape_bg(slide, Inches(0), Inches(7.0), Inches(13.333), Inches(0.5), COLORS['dark_green'])
             add_text_box(slide, Inches(0.5), Inches(7.05), Inches(12), Inches(0.4),
-                        "Cap Collective Grant Pitch — capcollective.org",
+                        "Cap Collective Grant Pitch — imredavid64-glitch.github.io/capcollective",
                         font_size=12, color=COLORS['light_green'])
     
     prs.save(output_path)

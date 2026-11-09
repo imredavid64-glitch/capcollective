@@ -664,4 +664,4 @@ WEEK 16-18:Reflect → document → train next cohort → grants
 
 ---
 *Cap Collective Teacher Implementation Guide v1.0 — Open Source, free to adapt.*
-*Contact: capcollective.vercel.app*
+*Contact: davidimrekatai@gmail.com*

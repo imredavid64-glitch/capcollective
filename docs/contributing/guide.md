@@ -22,9 +22,9 @@ Welcome to the Cap Collective contributor community! This guide covers everythin
 ## Getting Started
 
 ### 1. Join the Community
-- **Discord:** [discord.gg/capcollective](https://discord.gg/capcollective) — introduce yourself in #introductions
+- **Discord:** [https://discord.gg/MpYwN3Kyg](https://discord.gg/MpYwN3Kyg) — introduce yourself in #introductions
 - **GitHub:** Watch [github.com/imredavid64-glitch/capcollective](https://github.com/imredavid64-glitch/capcollective)
-- **Email List:** support@capcollective.org for announcements
+- **Email List:** davidimrekatai@gmail.com for announcements
 
 ### 2. Find Your First Issue
 - **Good First Issue** label: [GitHub Issues](https://github.com/imredavid64-glitch/capcollective/labels/good%20first%20issue)
@@ -380,7 +380,7 @@ graph TD
 ## Security & Privacy
 
 ### Reporting Vulnerabilities
-**DO NOT** open public issue. Email: security@capcollective.org
+**DO NOT** open public issue. Email: davidimrekatai@gmail.com
 
 Include:
 - Description
@@ -419,15 +419,15 @@ Include:
 
 See [Code of Conduct](conduct.md) - enforced everywhere (GitHub, Discord, events).
 
-**TL;DR:** Be respectful, inclusive, constructive. No harassment, discrimination, spam. Report violations to conduct@capcollective.org.
+**TL;DR:** Be respectful, inclusive, constructive. No harassment, discrimination, spam. Report violations to davidimrekatai@gmail.com.
 
 ---
 
 ## Questions?
 
 - **Discord:** #contributing channel
-- **Email:** contribute@capcollective.org
-- **Office Hours:** First Tuesday 4pm ET (calendar link in Discord)
+- **Email:** davidimrekatai@gmail.com
+- **Discord Q&A:** ask in the community server (https://discord.gg/MpYwN3Kyg)
 
 ---
 

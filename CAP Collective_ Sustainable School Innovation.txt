@@ -72,5 +72,5 @@ Check out the Workshop Slides!
 Read the Industractables Article!
 
 Questions?
-bottle-cap-tracker.vercel.app
-capcollective.vercel.app
+github.com/imredavid64-glitch/capcollective
+imredavid64-glitch.github.io/capcollective

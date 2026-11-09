@@ -112,7 +112,7 @@ SOFTWARE.
 - Official certification programs
 - Merchandise
 
-**Contact:** trademark@capcollective.org
+**Contact:** davidimrekatai@gmail.com
 
 ---
 
@@ -171,7 +171,7 @@ Physical designs for:
 - **No vendor lock-in** — export anytime
 
 ### Commercial Educational Products
-- Contact: education@capcollective.org
+- Contact: davidimrekatai@gmail.com
 - Revenue share for certified curriculum partners
 - Branding guidelines apply
 
@@ -214,10 +214,10 @@ Physical designs for:
 
 ## Questions?
 
-- **Licensing:** legal@capcollective.org
-- **Trademarks:** trademark@capcollective.org
-- **Commercial:** business@capcollective.org
-- **General:** hello@capcollective.org
+- **Licensing:** davidimrekatai@gmail.com
+- **Trademarks:** davidimrekatai@gmail.com
+- **Commercial:** davidimrekatai@gmail.com
+- **General:** davidimrekatai@gmail.com
 
 ---
 

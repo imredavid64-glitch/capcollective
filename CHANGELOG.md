@@ -7,6 +7,57 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.1.0] - 2026-11-09
+
+Cleanup and finalization release. No new curriculum content; this pass makes the
+repository honest, safe to publish, and reproducible.
+
+### 🔒 Security
+- Removed the real WiFi SSID and Supabase anon key from **git history** by
+  rewriting the three commits that contained them. Firmware already read
+  credentials from the gitignored `secrets.h`; the history no longer exposes
+  them.
+- Replaced every non-working `@capcollective.org` address with a working
+  contact and removed the dead Sponsor/FUNDING configuration.
+
+### 🐛 Fixed
+- Radio Tower no longer double-counts caps: Node 2 heartbeat packets (delta 0)
+  are ignored, and cumulative totals are converted to per-event deltas with
+  wrap/reboot handling.
+- Reworded the Radio Tower camera "access gate" as a **presence heuristic**.
+  It is not face recognition, biometric ID, or a security control, and the docs
+  now say so.
+- Dashboard no longer claims "Live Data Active" when it is showing bundled
+  sample data. `DashboardData` now carries `dataSource: 'live' | 'demo'` and the
+  UI shows an explicit demo banner.
+- Added real dashboard pages: `/impact`, `/products`, `/students`,
+  `/collection`, `/settings`, and `/get-started`.
+- Replaced every dead internal dashboard route and fake external account
+  (`github.com/capcollective`, `discord.gg/capcollective`, `twitter.com/...`)
+  with working docs-site, GitHub, or Discord links.
+- README index collision: `FIRMWARE_AND_IOT_GUIDE.md` is no longer numbered 33;
+  `33_REMAINING_GAPS_AND_TECHNICAL_DEBT.md` is listed.
+- README no longer advertises external dashboard URLs that serve unrelated
+  projects. It now documents self-hosting the included dashboard.
+- CI release job zips `cap-collective-dashboard/` instead of trying to upload a
+  directory as a release asset.
+- Softened unverified reach claims ("10+ schools", "50+ teachers") and removed
+  the unsupported "WCAG 2.1 AA" claim.
+
+### 🚀 Improved
+- Added `generate_pdfs.py` so the print-ready PDFs can be rebuilt from the
+  current markdown sources (Chrome/Edge headless).
+- Regenerated `pdf/CapCollective_Implementation_Kit.pdf` and
+  `pdf/CapCollective_Overview.pdf` from the current sources.
+- Exported the parametric CAD to production files: `collection_box.dxf`,
+  `coaster_press_frame.dxf`, and `keychain_mold.stl`.
+- Added `csv/README.md` labeling every CSV as ready-to-import sample data.
+- Added a docs-sync drift check to CI.
+- Release assets now include PDFs, CSV, CAD, firmware source, and a dashboard
+  zip.
+
+---
+
 ## [1.0.1] - 2026-10-30
 
 ### 🐛 Fixed
@@ -144,7 +195,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Planned for v1.1.0
+### Planned for v1.2.0
 - [ ] Spanish translation of core documents
 - [ ] French translation of core documents
 - [ ] Mobile app for data collection (React Native / Expo)
@@ -154,9 +205,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [ ] Teacher PD video library (substitute-ready)
 - [ ] District admin dashboard (multi-school view)
 - [ ] Integration with Google Classroom / Canvas LMS
-- [ ] Accessibility audit of dashboard (WCAG 2.1 AA)
+- [ ] Accessibility audit of dashboard against WCAG 2.1 AA
 
-### Planned for v1.2.0
+### Planned for v1.3.0
 - [ ] Multi-language firmware menus
 - [ ] Solar-powered collection box variant
 - [ ] Micro:bit version for younger grades (no soldering)
@@ -171,6 +222,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 | Version | Date | Description |
 |---------|------|-------------|
+| 1.1.0 | 2026-11-09 | Cleanup: credential history scrub, honest dashboard, firmware fix, regenerated PDFs |
+| 1.0.1 | 2026-10-30 | Documentation and CSV import fixes |
 | 1.0.0 | 2024-10-18 | Initial release - Complete School Implementation Kit |
 
 ---

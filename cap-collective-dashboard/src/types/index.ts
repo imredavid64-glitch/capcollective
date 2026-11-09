@@ -49,4 +49,9 @@ export interface DashboardData {
   productMix: ProductData[];
   leaderboard: StudentLeaderboardEntry[];
   sensorData: SensorDataPoint[];
+  /**
+   * `live` when the impact tab was fetched from the configured Google Sheet.
+   * `demo` when the dashboard fell back to bundled sample data.
+   */
+  dataSource: 'live' | 'demo';
 }

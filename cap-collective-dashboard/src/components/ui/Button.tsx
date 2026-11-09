@@ -30,9 +30,23 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     };
     
     const Comp = asChild ? Slot : 'button';
-    
+
+    // Radix Slot requires exactly one React element child. The loading spinner
+    // is an extra child, so it is only rendered for real <button> elements.
+    if (asChild) {
+      return (
+        <Comp
+          ref={ref}
+          className={cn(baseStyles, variants[variant], sizes[size], className)}
+          {...props}
+        >
+          {children}
+        </Comp>
+      );
+    }
+
     return (
-      <Comp
+      <button
         ref={ref}
         className={cn(baseStyles, variants[variant], sizes[size], className)}
         disabled={disabled || loading}
@@ -45,7 +59,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           </svg>
         )}
         {children}
-      </Comp>
+      </button>
     );
   }
 );

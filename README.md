@@ -65,14 +65,19 @@ Everything you need is here: presentations, guides, spreadsheets, safety docs, c
 | 30 | `30_SUPPLIER_AND_PARTNER_DIRECTORY.md` | Machines, materials, cap & community partners | Program lead |
 | 31 | `31_TRAIN_THE_TRAINER_AND_AMBASSADOR_PROGRAM.md` | Student-as-trainer certification + ambassadors | Everyone |
 | 32 | `32_DIGITAL_PRODUCTS_AND_ONLINE_STORE.md` | Online store, digital goods, compliance, batches | Store managers |
-| 33 | `FIRMWARE_AND_IOT_GUIDE.md` | Complete ESP32/ESP32-S3 IoT firmware & integration guide | FabLab+, data leads |
-| - | `csv/` | Importable CSVs for the Sheets workbook (`csv/reference/` holds the combined budget workbook) | Data leads |
-| — | `cad/` | Parametric starter CAD (box, coaster frame, keychain mold) | FabLab+ |
+| 33 | `33_REMAINING_GAPS_AND_TECHNICAL_DEBT.md` | Remaining technical gaps + recommended next actions | Maintainers |
+| — | `FIRMWARE_AND_IOT_GUIDE.md` | Complete ESP32/ESP32-S3 IoT firmware & integration guide | FabLab+, data leads |
+| — | `OVERVIEW.md` | One-page program overview | Everyone |
+| — | `CAP_COLLECTIVE_SCHOOL_KIT_MASTER_PLAN.md` | Build/roadmap plan for the kit itself | Maintainers |
+| — | `csv/` | Importable CSVs for the Sheets workbook (`csv/reference/` holds the combined budget workbook) | Data leads |
+| — | `cad/` | Parametric CAD (collection box, coaster press frame, keychain mold) + DXF/STL exports | FabLab+ |
 | — | `resources/sensor_count.ino` | ESP32 bottle cap counter code (WiFi→Sheets) | FabLab+ students |
 | — | `firmware/` | ESP32/ESP32-S3 firmware (Node 1, Node 2, Radio Tower) | FabLab+ students |
-| — | `cap-collective-dashboard/` | Next.js + Supabase live analytics dashboard | Data leads, students |
+| — | `cap-collective-dashboard/` | Next.js dashboard (Google Sheets adapter + demo mode) | Data leads, students |
+| — | `web/` | Standalone Supabase realtime dashboard | Data leads, students |
 | — | `docs/` | MkDocs documentation site source | Everyone |
 | — | `pdf/` | Print-ready PDFs (Implementation Kit + Overview) | Everyone |
+| — | `generate_pdfs.py` | Rebuilds the print-ready PDFs from the markdown sources | Maintainers |
 
 ---
 
@@ -129,7 +134,7 @@ Everything you need is here: presentations, guides, spreadsheets, safety docs, c
 ### For IoT / Firmware Deployment (FabLab+ / Center Tier)
 1. Review `FIRMWARE_AND_IOT_GUIDE.md` for hardware procurement
 2. Order ESP32-S3 CAM (Node 1), ESP32 (Node 2), ESP32-S3 + displays (Radio Tower)
-3. Configure `RADIO_CHANNEL`, `TOWER_MAC`, WiFi, Supabase credentials
+3. Copy `firmware/*/secrets.h.example` to `secrets.h` and fill in `RADIO_CHANNEL`, `TOWER_MAC`, WiFi, and Supabase values (never commit `secrets.h`)
 4. Flash firmware via PlatformIO (`pio run -t upload`) or Arduino IDE
 5. Set up Supabase table `cap_counts` and enable realtime
 6. Deploy `web/supabase_dashboard/` to Vercel/Netlify
@@ -191,13 +196,11 @@ Everything you need is here: presentations, guides, spreadsheets, safety docs, c
 
 - **Documentation Site:** [GitHub Pages](https://imredavid64-glitch.github.io/capcollective/) (MkDocs)
 - **Print-Ready PDFs:** [Implementation Kit](pdf/CapCollective_Implementation_Kit.pdf) · [Overview](pdf/CapCollective_Overview.pdf)
-- **Live Dashboard:** [capcollective.vercel.app](https://capcollective.vercel.app)
-- **Cap Tracker:** [bottle-cap-tracker.vercel.app](https://bottle-cap-tracker.vercel.app)
+- **Dashboard:** self-host `cap-collective-dashboard/` (see `16_WEBSITE_AND_DASHBOARD_DEPLOYMENT.md`); this repo does not host a public deployment
 - **GitHub Repository:** [github.com/imredavid64-glitch/capcollective](https://github.com/imredavid64-glitch/capcollective)
 - **Issue Tracker:** [Report Bugs/Request Features](https://github.com/imredavid64-glitch/capcollective/issues)
 - **Discord Community:** [discord.gg/MpYwN3Kyg](https://discord.gg/MpYwN3Kyg)
-- **Build Guide (PDF):** [Instructables 12-Step Guide](Cap%20Collective,%20a%20Circular%20Recycle%20System%20for%20Bottle%20Caps(and%20Other%20Plastics%20of%20Course)%20_%2012%20Steps%20-%20Instructables.pdf)
-- **Supabase Dashboard:** (deploy `cap-collective-dashboard/` to Vercel/Netlify)
+- **Build Guide (PDF):** [Instructables 12-Step Guide](Cap%20Collective,%20a%20Circular%20Recycle%20System%20for%20Bottle%20Caps%28and%20Other%20Plastics%20of%20Course%29%20_%2012%20Steps%20-%20Instructables.pdf)
 
 ---
 
@@ -221,7 +224,7 @@ See `FIRMWARE_AND_IOT_GUIDE.md` for complete hardware specs, wiring, configurati
 1. **Slides:** Copy `01_LAUNCH_DECK_PRESENTATION.md` content into Google Slides (one slide per `## SLIDE`). Use the presentation content as-is.
 2. **Docs:** Import `02_TEACHER_IMPLEMENTATION_GUIDE.md` directly into Google Docs (File → Import). Or paste markdown into a converter.
 3. **Sheets:** Create tabs per `03_COMMAND_CENTER_SHEETS.md` and import the `csv/` files (File → Import → replace).
-4. **PDFs:** Any markdown editor can export these to PDF for printing.
+4. **PDFs:** Rebuild the print-ready PDFs with `python generate_pdfs.py`, or export any markdown file from your editor.
 
 ---
 
@@ -237,10 +240,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute, and [CODE_OF_CONDU
 
 - **Troubleshooting FAQ:** Appendix E of the Teacher Guide (`02_TEACHER_IMPLEMENTATION_GUIDE.md`)
 - **GitHub Issues:** [Ask questions, request features](https://github.com/imredavid64-glitch/capcollective/issues)
-- **Discord Community:** [discord.gg/MpYwN3Kyg](https://discord.gg/MpYwN3Kyg) — 50+ teachers globally
-- **Monthly Office Hours:** First Tuesday, 4pm ET (calendar link in Discord)
-- **Email:** support@capcollective.org
-- **Security Issues:** security@capcollective.org (see [SECURITY.md](SECURITY.md))
+- **Discord Community:** [discord.gg/MpYwN3Kyg](https://discord.gg/MpYwN3Kyg) — educators sharing builds and fixes
+- **Email:** davidimrekatai@gmail.com
+- **Security Issues:** davidimrekatai@gmail.com (see [SECURITY.md](SECURITY.md))
 
 ---
 

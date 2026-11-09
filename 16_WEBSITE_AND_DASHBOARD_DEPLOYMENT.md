@@ -16,7 +16,9 @@ You can do this **without writing code**. Two options:
 | **A. Looker Studio (Google)** | ★☆☆ Easy | Free | Everyone — 30 min setup |
 | **B. Next.js on Vercel** | ★★★ Hard | Free | 9-12 CS students, custom design |
 
-> The kit references URLs `capcollective.vercel.app` and `bottle-cap-tracker.vercel.app`. Those must be built — Option A below is the fast path; Option B is the student-coding version.
+> The kit ships **no public deployment**. Every URL below is a placeholder that you
+> replace with your own deployment. Option A is the fast path; Option B is the
+> student-coding version.
 
 ---
 
@@ -118,7 +120,7 @@ git push -u origin main
 # then vercel.com → New Project → import repo → Deploy
 # → you get https://cap-collective.vercel.app
 ```
-Update `capcollective.vercel.app` / `bottle-cap-tracker.vercel.app` references once live (or use your own subdomain).
+Replace every placeholder URL with your own deployment once it is live.
 
 ---
 

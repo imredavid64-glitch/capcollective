@@ -22,6 +22,10 @@ venv/
 *.3mf
 *.amf
 
+# ...but commit the finished CAD exports used as release assets
+!cad/*.stl
+!cad/*.dxf
+
 # Environment
 .env
 .env.local

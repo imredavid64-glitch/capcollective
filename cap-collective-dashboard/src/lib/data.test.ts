@@ -167,5 +167,18 @@ describe('sheet-backed fetchers', () => {
     expect(data).toHaveProperty('leaderboard');
     expect(data).toHaveProperty('sensorData');
     expect(data.collectionTrend.length).toBeGreaterThan(0);
+    expect(data.dataSource).toBe('demo');
+  });
+
+  it('reports a live data source when the impact tab loads', async () => {
+    mockFetch.mockResolvedValue(
+      okCsv(
+        'Caps Collected,Weight (kg),CO2e Avoided (kg),Products Made,Revenue ($),Students Engaged,Last Updated\n' +
+          '100,0.4,0.6,3,20,5,2026-10-01'
+      )
+    );
+
+    const data = await fetchDashboardData();
+    expect(data.dataSource).toBe('live');
   });
 });

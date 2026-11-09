@@ -1,7 +1,9 @@
 /* ============================================================
    RADIO TOWER — Central Hub
    ESP-NOW receive → TFT + OLED display + SD log + Supabase upload
-   Auto-scrolling TFT. Camera-based access gate (face or hand).
+   Auto-scrolling TFT.
+   Camera presence prompt uses a skin-tone pixel heuristic. It is a
+   convenience prompt, NOT biometric authentication or a security gate.
    ============================================================ */
 #include <WiFi.h>
 #include <esp_now.h>
@@ -98,6 +100,12 @@ static uint16_t total_by_node[3] = {0,0,0};
 static uint32_t color_counts[5]  = {0,0,0,0,0};
 static unsigned long last_rx_ms[3] = {0,0,0};
 
+// Last raw cumulative count received from each node, used to turn
+// cumulative packets into per-event deltas. Node 2 sends a heartbeat every
+// few seconds, so a zero delta must be ignored rather than logged/uploaded.
+static uint16_t last_raw[3] = {0,0,0};
+static bool     have_raw[3] = {false,false,false};
+
 static Adafruit_ST7735  tft(TFT_CS, TFT_DC, TFT_RST);
 static Adafruit_SSD1306 oled(OLED_W, OLED_H, &Wire, -1);
 
@@ -131,6 +139,9 @@ bool initCamera() {
   return esp_camera_init(&c) == ESP_OK;
 }
 
+// Rough presence heuristic: count pixels that fall inside a broad RGB
+// "skin tone" box. This is lighting- and skin-tone-dependent, has false
+// positives/negatives, and is not a biometric or security control.
 int skinPixelPercent() {
   camera_fb_t* fb = esp_camera_fb_get();
   if (!fb || fb->format != PIXFORMAT_RGB565) {
@@ -189,30 +200,31 @@ void showAccessScreen(const char* line1, const char* line2,
 }
 
 void waitForAccess() {
-  Serial.println("\n========== ACCESS GATE ==========");
+  // This is a presence prompt, not an access-control gate. It can be skipped
+  // on timeout or camera failure and must not be relied on for security.
+  Serial.println("\n======= PRESENCE PROMPT =======");
 
   if (!initCamera()) {
-    Serial.println("[ACCESS] Camera init failed — granting access");
-    showAccessScreen("Camera failed", "Bypassing...",
+    Serial.println("[PRESENCE] Camera init failed — skipping prompt");
+    showAccessScreen("Camera failed", "Skipping...",
                      ST77XX_RED, ST77XX_RED);
     oled.clearDisplay(); oled.setCursor(0, 0);
-    oled.println("CAMERA FAIL"); oled.println("Bypassing");
+    oled.println("CAMERA FAIL"); oled.println("Skipping");
     oled.display();
     delay(2000);
     return;
   }
-  Serial.println("[ACCESS] Camera ready.");
+  Serial.println("[PRESENCE] Camera ready.");
 
-  showAccessScreen("Place your FACE or HAND",
-                   "in front of the camera",
+  showAccessScreen("Place your HAND",
+                   "near the camera",
                    ST77XX_YELLOW, ST77XX_WHITE);
 
   oled.clearDisplay(); oled.setTextSize(1);
   oled.setCursor(0, 0);
-  oled.println("== ACCESS GATE ==");
-  oled.println("Place your FACE");
-  oled.println("or HAND in front");
-  oled.println("of the camera");
+  oled.println("== PRESENCE ==");
+  oled.println("Show your hand");
+  oled.println("to the camera");
   oled.println();
   oled.println("Status: waiting...");
   oled.display();
@@ -249,8 +261,8 @@ void waitForAccess() {
       last_oled_update = millis();
       oled.clearDisplay();
       oled.setCursor(0, 0);
-      oled.println("== ACCESS GATE ==");
-      oled.println("Face / hand check");
+      oled.println("== PRESENCE ==");
+      oled.println("Skin-tone check");
       oled.println();
       oled.printf("Skin: %d%%\n", frame_pct);
       if (consecutive_hits > 0) {
@@ -266,21 +278,21 @@ void waitForAccess() {
       if (frame_pct > best_pct) best_pct = frame_pct;
 
       if (consecutive_hits == 1) {
-        Serial.printf("[ACCESS] Object detected (%d%%) — confirming...\n", frame_pct);
+        Serial.printf("[PRESENCE] Object detected (%d%%) — confirming...\n", frame_pct);
       }
       if (consecutive_hits >= SKIN_HOLD_FRAMES) {
-        Serial.printf("[ACCESS] CONFIRMED at %d%% — GRANTED\n", frame_pct);
+        Serial.printf("[PRESENCE] CONFIRMED at %d%%\n", frame_pct);
         break;
       }
     } else {
       if (consecutive_hits > 0) {
-        Serial.println("[ACCESS] Lost — resetting");
+        Serial.println("[PRESENCE] Lost — resetting");
       }
       consecutive_hits = 0;
     }
 
     if (millis() - start > ACCESS_TIMEOUT_MS) {
-      Serial.println("[ACCESS] Timeout — auto-granting");
+      Serial.println("[PRESENCE] Timeout — continuing");
       break;
     }
 
@@ -291,27 +303,27 @@ void waitForAccess() {
   tft.setTextColor(ST77XX_GREEN);
   tft.setTextSize(2);
   tft.setCursor(6, 30);
-  tft.println("  ACCESS");
+  tft.println(" PRESENCE");
   tft.setCursor(6, 55);
-  tft.println("  GRANTED");
+  tft.println(" DETECTED");
 
   tft.setTextSize(1);
   tft.setTextColor(ST77XX_WHITE);
   tft.setCursor(6, 90);
-  tft.printf("Confidence: %d%%", best_pct);
+  tft.printf("Skin match: %d%%", best_pct);
   tft.setCursor(6, 104);
   tft.printf("Uptime: %lus", millis() / 1000);
 
   oled.clearDisplay();
   oled.setCursor(0, 0);
-  oled.println("== GRANTED ==");
-  oled.println("Face/hand OK");
-  oled.printf("Conf: %d%%\n", best_pct);
+  oled.println("== PRESENT ==");
+  oled.println("Presence detected");
+  oled.printf("Match: %d%%\n", best_pct);
   oled.display();
 
   File f = SD_MMC.open("/access.log", FILE_APPEND);
   if (f) {
-    f.printf("%lu GRANTED conf=%d%%\n", millis(), best_pct);
+    f.printf("%lu PRESENT match=%d%%\n", millis(), best_pct);
     f.close();
   }
   delay(1500);
@@ -461,9 +473,43 @@ void onRecv(const esp_now_recv_info_t*, const uint8_t* data, int len) {
   CapMessage m;
   memcpy(&m, data, sizeof(m));
 
+  const uint8_t nid = m.node_id;
+  if (nid >= 3) {
+    Serial.printf("[RX] bad node id %u\n", nid);
+    return;
+  }
+  if (m.color_idx >= 5) m.color_idx = 4;   // clamp corrupt packet to "unknown"
+
+  // Both counters send a cumulative total. Derive the delta here so that
+  // repeated heartbeats (delta 0) do not create duplicate events/uploads.
+  uint16_t delta;
+  if (!have_raw[nid]) {
+    delta = m.cap_count;                 // first packet since tower boot
+  } else if (m.cap_count >= last_raw[nid]) {
+    delta = (uint16_t)(m.cap_count - last_raw[nid]);
+  } else if (last_raw[nid] > 60000) {
+    // uint16 counter wrapped past 65535
+    delta = (uint16_t)((65535u - last_raw[nid]) + m.cap_count + 1u);
+  } else {
+    delta = m.cap_count;                 // node rebooted; count since reboot
+  }
+
+  last_raw[nid]   = m.cap_count;
+  have_raw[nid]   = true;
+  last_rx_ms[nid] = millis();
+
+  if (delta == 0) {
+    // Heartbeat / duplicate packet: liveness only, no event or upload.
+    stats_dirty = true;
+    return;
+  }
+
+  total_by_node[nid] += delta;
+  if (m.color_idx < 5) color_counts[m.color_idx] += delta;
+
   Event e;
-  e.node_id      = m.node_id;
-  e.cap_count    = m.cap_count;
+  e.node_id      = nid;
+  e.cap_count    = delta;
   e.color_idx    = m.color_idx;
   e.millis_at_rx = millis();
   e.uploaded     = false;
@@ -471,12 +517,9 @@ void onRecv(const esp_now_recv_info_t*, const uint8_t* data, int len) {
   event_buf[event_head] = e;
   event_head = (event_head + 1) % MAX_EVENTS;
   event_count++;
-  total_by_node[m.node_id] = m.cap_count;
-  if (m.color_idx < 5) color_counts[m.color_idx]++;
-  last_rx_ms[m.node_id] = millis();
 
-  Serial.printf("[RX] Node %u  #%u  %s\n",
-                m.node_id, m.cap_count, COLOR_NAMES[m.color_idx]);
+  Serial.printf("[RX] Node %u  +%u (raw %u)  %s\n",
+                nid, delta, m.cap_count, COLOR_NAMES[m.color_idx]);
 
   logEventToSD(e);
 

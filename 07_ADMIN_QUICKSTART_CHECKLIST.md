@@ -126,7 +126,7 @@ W16-18 Scale:      Handover, grants, celebrate
 - **Full Teacher Guide:** 02_TEACHER_IMPLEMENTATION_GUIDE.md
 - **Command Center:** 03_COMMAND_CENTER_SHEETS.md
 - **Safety:** 04_SAFETY_SOPS_AND_RISK_ASSESSMENT.md
-- **Website:** capcollective.vercel.app
+- **Documentation:** https://imredavid64-glitch.github.io/capcollective
 - **Contact:** [email]
 
 ---

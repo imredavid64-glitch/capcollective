@@ -13,6 +13,10 @@ export const SHEETS_CONFIG = {
   },
 };
 
+// Tracks whether the most recent impact fetch actually reached the sheet.
+// Used to label the dashboard honestly instead of always claiming "live".
+let impactTabWasLive = false;
+
 // Build CSV export URLs
 export function buildCsvUrl(gid: string): string {
   const base = `https://docs.google.com/spreadsheets/d/${SHEETS_CONFIG.sheetId}/export`;
@@ -72,10 +76,12 @@ export async function fetchImpactMetrics(): Promise<ImpactMetrics> {
   const data = await fetchSheetTab(SHEETS_CONFIG.tabs.impactDashboard);
   
   if (data.length === 0) {
-    // Return mock data for development
+    // Return mock data for development/testing
+    impactTabWasLive = false;
     return getMockImpactMetrics();
   }
   
+  impactTabWasLive = true;
   // Expecting a single row with these columns
   const row = data[0];
   return {
@@ -184,6 +190,7 @@ export async function fetchDashboardData(): Promise<DashboardData> {
     productMix,
     leaderboard,
     sensorData,
+    dataSource: impactTabWasLive ? 'live' : 'demo',
   };
 }
 

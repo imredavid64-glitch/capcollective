@@ -17,12 +17,12 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://capcollective.vercel.app'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://imredavid64-glitch.github.io/capcollective'),
   title: {
-    default: 'Cap Collective — Live Impact Dashboard',
+    default: 'Cap Collective — Impact Dashboard',
     template: '%s | Cap Collective',
   },
-  description: 'Real-time dashboard for Cap Collective school circular economy program. Track bottle cap collection, product manufacturing, student engagement, and environmental impact.',
+  description: 'Dashboard for the Cap Collective school circular economy program. Track bottle cap collection, product manufacturing, student engagement, and environmental impact.',
   keywords: ['circular economy', 'plastic recycling', 'bottle caps', 'STEM education', 'sustainability', 'student-led', 'HDPE', 'maker education'],
   authors: [{ name: 'Cap Collective' }],
   creator: 'Cap Collective',
@@ -31,10 +31,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://capcollective.vercel.app',
+    url: '/',
     siteName: 'Cap Collective',
-    title: 'Cap Collective — Live Impact Dashboard',
-    description: 'Real-time dashboard for Cap Collective school circular economy program.',
+    title: 'Cap Collective — Impact Dashboard',
+    description: 'Dashboard for Cap Collective school circular economy programs.',
     images: [
       {
         url: '/og-image.png',
@@ -46,10 +46,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Cap Collective — Live Impact Dashboard',
-    description: 'Real-time dashboard for Cap Collective school circular economy program.',
+    title: 'Cap Collective — Impact Dashboard',
+    description: 'Dashboard for Cap Collective school circular economy programs.',
     images: ['/og-image.png'],
-    creator: '@capcollective',
   },
   icons: {
     icon: '/favicon.ico',

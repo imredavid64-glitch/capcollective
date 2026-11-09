@@ -166,7 +166,7 @@ Contributors will be recognized in:
 ## Questions?
 
 - Open a [GitHub Discussion](https://github.com/imredavid64-glitch/capcollective/discussions)
-- Join our [Discord community](https://discord.gg/capcollective) (link in README)
+- Join our [Discord community](https://discord.gg/MpYwN3Kyg) (link in README)
 - Email: [maintainer email]
 
 ---

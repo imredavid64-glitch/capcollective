@@ -249,11 +249,11 @@ STEP 5: REFINE      →  Laser cut / injection mold / 3D print filament
 
 ## SLIDE 23: TEACHER SUPPORT — WE'RE WITH YOU
 **Professional Development Included**
-- **2-hour virtual launch workshop** (recorded)
-- **Monthly office hours** (first Tuesday, 4pm)
-- **Slack/Discord community** — 50+ teachers globally
+- **Teacher PD workshop materials** — facilitator notes and slide deck
+- **Discord community** — peer support and shared fixes
+- **Discord community** — peer support and shared fixes
 - **Lesson plans ready Day 1** — zero prep for first month
-- **Substitute-friendly** — video demos for every machine operation
+- **Substitute-friendly** — written procedures and checklists for every machine operation
 
 ---
 
@@ -338,8 +338,8 @@ QC CHECKLIST (student-signed per batch):
 
 ## SLIDE 30: JOIN THE MOVEMENT
 **Cap Collective is Open Source. Global. Student-Led.**
-- **Website:** capcollective.vercel.app (live dashboards)
-- **Tracker:** bottle-cap-tracker.vercel.app (real-time data)
+- **Website:** https://imredavid64-glitch.github.io/capcollective
+- **Dashboard:** self-hosted from `cap-collective-dashboard/`
 - **Instructables:** 12-step build guide
 - **Community:** Discord / Slack (invite on request)
 - **Contact:** [email] | [phone] | QR Code to calendar

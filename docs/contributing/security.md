@@ -21,7 +21,7 @@ We provide security updates for the following versions:
 **DO NOT open a public GitHub issue for security vulnerabilities.**
 
 ### Report Privately
-**Email:** security@capcollective.org
+**Email:** davidimrekatai@gmail.com
 
 **Include:**
 - Description of the vulnerability
@@ -288,7 +288,7 @@ We will not disclose vulnerabilities before a fix is available, except in cases 
 - Respect privacy, don't access other users' data
 
 ### Submission
-Email: bounty@capcollective.org with:
+Email: davidimrekatai@gmail.com with:
 - Vulnerability details
 - Proof of concept (safe)
 - Impact assessment
@@ -321,10 +321,9 @@ Email: bounty@capcollective.org with:
 
 ## Contact
 
-- **Security Issues:** security@capcollective.org
-- **Bug Bounty:** bounty@capcollective.org
-- **General Security Questions:** security@capcollective.org
-- **PGP Key:** [keys.openpgp.org](https://keys.openpgp.org/search?q=security%40capcollective.org)
+- **Security Issues:** davidimrekatai@gmail.com
+- **Bug Bounty:** davidimrekatai@gmail.com
+- **General Security Questions:** davidimrekatai@gmail.com
 
 ---
 

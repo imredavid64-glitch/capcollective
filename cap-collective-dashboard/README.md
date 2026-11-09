@@ -1,6 +1,9 @@
-# Cap Collective — Live Impact Dashboard
+# Cap Collective — Impact Dashboard
 
-A beautiful, real-time Next.js dashboard for the Cap Collective school circular economy program. Displays live data from Google Sheets including cap collection metrics, product revenue, student leaderboards, and IoT sensor status.
+A Next.js dashboard for the Cap Collective school circular economy program. It
+displays cap collection metrics, product revenue, student leaderboards, and IoT
+sensor status from a Google Sheet you own. If no Sheet is configured, every page
+shows bundled **sample data** and says so.
 
 > **Data source:** this app reads **Google Sheets** only. The `supabase_schema.sql`
 > file in this folder is for the optional IoT/ESP32 data path and the standalone
@@ -14,7 +17,7 @@ A beautiful, real-time Next.js dashboard for the Cap Collective school circular 
 - **Student Leaderboard** — Top collectors with role badges and hours logged
 - **IoT Sensor Status** — Live bin fill levels from ESP32 IR sensors
 - **Responsive Design** — Works on mobile, tablet, and desktop
-- **Accessible** — WCAG 2.1 AA compliant, keyboard navigable
+- **Accessible** - keyboard navigable with labeled controls (a formal WCAG audit is still pending)
 - **Zero-Config Deploy** — Deploy to Vercel in minutes
 
 ## Quick Start
@@ -28,7 +31,7 @@ npm install
 
 ### 2. Configure Google Sheets
 
-1. Create a Google Sheet using the [Command Center template](https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/template)
+1. Create a Google Sheet using the [Command Center guide](../03_COMMAND_CENTER_SHEETS.md) and the [CSV templates](../csv/README.md).
 2. Publish to web: **File → Share → Publish to web → Entire document → CSV**
 3. Copy the Sheet ID from the URL: `https://docs.google.com/spreadsheets/d/{SHEET_ID}/edit`
 4. Create `.env.local` from `.env.example` and add your Sheet ID:
@@ -63,7 +66,7 @@ Open [http://localhost:3000](http://localhost:3000) to see the dashboard.
    | `NEXT_PUBLIC_GID_PRODUCTS` | Yes | `1234567892` |
    | `NEXT_PUBLIC_GID_ROLES` | Yes | `1234567893` |
    | `NEXT_PUBLIC_GID_SENSORS` | Yes | `1234567894` |
-   | `NEXT_PUBLIC_SITE_URL` | Recommended | `https://capcollective.vercel.app` |
+   | `NEXT_PUBLIC_SITE_URL` | Recommended | `https://your-dashboard.example.com` |
    | `CRON_SECRET` | Recommended | random string |
 
 6. Deploy. Vercel auto-detects Next.js — do **not** set an output directory.
@@ -172,6 +175,6 @@ MIT — Open source for schools worldwide. See `LICENSE` in main kit.
 ## Support
 
 - 📖 [Full Implementation Kit](../README.md)
-- 💬 [Discord Community](https://discord.gg/capcollective)
-- 🐛 [GitHub Issues](https://github.com/capcollective/dashboard/issues)
-- 📧 hello@capcollective.org
+- 💬 [Discord Community](https://discord.gg/MpYwN3Kyg)
+- 🐛 [GitHub Issues](https://github.com/imredavid64-glitch/capcollective/issues)
+- 📧 davidimrekatai@gmail.com

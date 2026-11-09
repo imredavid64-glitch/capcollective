@@ -169,7 +169,7 @@ These require you/your school, and the kit now flags them clearly:
 2. **Real vendor quotes** — run the quote request template (prices change by region/date).
 3. **Insurance sign-off** — submit the risk register + MOU to your insurer.
 4. **IT network approval** — if using sensors on school WiFi.
-5. **Live URLs** — deploy dashboard per `16_...` (kit gives the steps). Existing URLs (capcollective.vercel.app) must be built or confirmed.
+5. **Live URLs** — deploy the dashboard per `16_WEBSITE_AND_DASHBOARD_DEPLOYMENT.md`. The kit ships no public deployment; every school hosts its own copy.
 
 ---
 

@@ -37,7 +37,7 @@ Cap Collective is a **student-led circular recycling program** that captures dis
 1. Read [Role Cards](implementation/student-roles.md) and apply
 2. Complete [Safety Certification](curriculum/certification.md)
 3. Start collecting! Use [Worksheets](curriculum/worksheets.md)
-4. Track progress on the [Leaderboard](https://capcollective.vercel.app)
+4. Track progress on the [Student Leaderboard](technical/dashboard.md) (self-hosted dashboard)
 
 ---
 
@@ -54,7 +54,7 @@ Cap Collective is a **student-led circular recycling program** that captures dis
 | **Grant Templates** | 4 grants + 5 outreach scripts | Markdown |
 | **CAD Designs** | Collection box, coaster frame, keychain mold | OpenSCAD |
 | **Firmware** | ESP32-S3 CAM, ESP32, Radio Tower | Arduino/PlatformIO |
-| **Dashboard** | Next.js + Supabase real-time analytics | TypeScript/React |
+| **Dashboard** | Next.js dashboard (Google Sheets adapter + demo mode) | TypeScript/React |
 
 ---
 
@@ -103,13 +103,13 @@ See [Safety Documentation](program/safety.md) for complete SOPs.
 
 ---
 
-## 🌐 Live Links
+## 🌐 Links
 
-- **Dashboard:** [capcollective.vercel.app](https://capcollective.vercel.app)
-- **Cap Tracker:** [bottle-cap-tracker.vercel.app](https://bottle-cap-tracker.vercel.app)
+- **Documentation:** [https://imredavid64-glitch.github.io/capcollective](https://imredavid64-glitch.github.io/capcollective)
+- **Dashboard:** self-host `cap-collective-dashboard/` (this kit has no public deployment)
 - **GitHub:** [github.com/imredavid64-glitch/capcollective](https://github.com/imredavid64-glitch/capcollective)
 - **Discord Community:** [discord.gg/MpYwN3Kyg](https://discord.gg/MpYwN3Kyg)
-- **Instructables:** [12-Step Build Guide](https://www.instructables.com/Cap-Collective/)
+- **Build Guide (PDF):** the Instructables 12-step PDF in the repository root
 
 ---
 

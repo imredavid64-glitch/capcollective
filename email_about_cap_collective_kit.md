@@ -45,7 +45,7 @@ Every lesson includes printable worksheets and standards mapping. The program is
 ### Technology & IoT (FabLab+ / Center Tier)
 - **ESP32/ESP32-S3 sensor network** for auto-counting caps into a live dashboard
 - **Architecture**: Nodes → ESP-NOW (2.4 GHz) → Radio Tower → WiFi → Supabase PostgreSQL → Real-time dashboard
-- **Live dashboards**: capcollective.vercel.app and bottle-cap-tracker.vercel.app
+- **Dashboards**: self-hosted Next.js dashboard (`cap-collective-dashboard/`)
 - **Sensor code** included: `resources/sensor_count.ino`, `firmware/` for Node 1, Node 2, Radio Tower
 
 ### Safety (Non-Negotiable)
@@ -98,7 +98,7 @@ Every lesson includes printable worksheets and standards mapping. The program is
 - **Safety-first design** — non-negotiable certification, temperature limits, ventilation, PPE — all documented
 - **Real products with value** — coasters, keychains, plant pots, desk organizers with actual pricing and margins
 - **Live data & dashboard** — optional IoT sensor network provides real-time cap counting and impact tracking
-- **Global community** — Discord/Slack with 50+ teachers globally, monthly office hours, recorded PD workshops
+- **Community** — Discord for peer support and shared fixes
 - **Open-source hardware** — ESP32 firmware, sensor code, and CAD files; drop-in components for FabLab+ tier
 - **Grant-ready narrative** — copy-paste grant text included with 4 templates and 5 outreach scripts
 - **Cross-grade continuity** — K-2 builds foundation, 3-5 adds process, 6-8 adds data, 9-12 adds systems/policy
@@ -112,18 +112,18 @@ Every lesson includes printable worksheets and standards mapping. The program is
   2. **Real vendor quotes** — prices change by region/date; the kit provides templates but not actual quotes
   3. **Insurance sign-off** — submit the risk register + MOU to your insurer
   4. **IT network approval** — if using sensors on school WiFi
-  5. **Live URLs** — deploy dashboard per `16_WEBSITE_AND_DASHBOARD_DEPLOYMENT.md` (existing URLs capcollective.vercel.app must be built or confirmed)
+  5. **Live URLs** — deploy the dashboard per `16_WEBSITE_AND_DASHBOARD_DEPLOYMENT.md` (no public deployment is included)
 - **Physical equipment procurement** — While the Procurement & Payment Playbook fixed many gaps, real vendor quotes and receiving/checklist processes still require school-specific action
 - **Learning curve for new processes** — The 5-step micro-factory (collect/clean/shred/melt/refine) is new to most schools; the pre-audit readiness score was 6/10, improved to 10/10 after fixes
 - **FabLab/Center tier cost** — $2,500–$10,000+ may be prohibitive for some schools; the Core tier at $500–$1,000 is more accessible but produces fewer product types
-- **No on-site training included** — The kit provides recorded PD, monthly office hours, and a community of 50+ teachers, but in-person setup support requires external arrangement
+- **No on-site training included** — The kit provides PD materials and a Discord community, but in-person setup support requires external arrangement
 - **Mixed plastic streams** — The kit focuses on clean HDPE/PP caps; mixed or contaminated streams require additional sorting and may affect product quality
 
 ### Mitigation Strategies (From the Kit)
 - Use the **Implementation Readiness Audit** (`00_IMPLEMENTATION_READINESS_AUDIT.md`) for an honest picture of what it takes
 - Start with the **Core tier** ($500–$1,000) and scale up after proving the concept
 - Follow the **20-minute SME test** to validate each step before investing
-- Leverage the **Discord/Slack community** of 50+ teachers globally for peer support
+- Leverage the **Discord community** for peer support
 - Use the **grant templates** to fund equipment and program expansion
 - Begin with manual cap counting before investing in IoT sensors
 - Read the **Safety SOPs** (`04_SAFETY_SOPS_AND_RISK_ASSESSMENT.md`) before anything else
@@ -167,5 +167,5 @@ P.S. The kit has been through a comprehensive implementation readiness audit (pr
 - CAD starter files in `cad/` (parametric box, coaster frame, keychain mold)
 - Sensor code: `resources/sensor_count.ino`, `firmware/` (Node 1, Node 2, Radio Tower)
 - CSV importables for command center spreadsheet
-- Live dashboards: capcollective.vercel.app, bottle-cap-tracker.vercel.app
+- Dashboards: self-hosted from `cap-collective-dashboard/`
 - MIT License — free to use, modify, distribute

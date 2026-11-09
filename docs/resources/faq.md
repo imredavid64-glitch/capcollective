@@ -296,10 +296,10 @@ Start Core. Scale up. Every tier produces real products.
 ## Still Stuck?
 
 ### Community Support
-- **Discord:** [discord.gg/capcollective](https://discord.gg/capcollective) — 50+ teachers
-- **Office Hours:** First Tuesday, 4pm ET
+- **Discord:** [https://discord.gg/MpYwN3Kyg](https://discord.gg/MpYwN3Kyg) — educators sharing builds and fixes
+- **GitHub Discussions:** asynchronous Q&A and feature requests
 - **GitHub Issues:** [Report bugs](https://github.com/imredavid64-glitch/capcollective/issues)
-- **Email:** support@capcollective.org
+- **Email:** davidimrekatai@gmail.com
 
 ### Before Asking, Include:
 1. **Tier:** Core / FabLab / Center

@@ -81,10 +81,6 @@ extra:
       link: https://github.com/imredavid64-glitch/capcollective
     - icon: fontawesome/brands/discord
       link: https://discord.gg/MpYwN3Kyg
-    - icon: fontawesome/brands/twitter
-      link: https://twitter.com/capcollective
-    - icon: fontawesome/brands/youtube
-      link: https://youtube.com/@CapCollective
   # Analytics is disabled until a real GA4 property exists. To enable it, uncomment
   # the two blocks below and replace the placeholder with your Measurement ID.
   # analytics:

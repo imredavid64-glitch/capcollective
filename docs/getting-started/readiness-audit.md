@@ -146,4 +146,4 @@ Honest end-to-end assessment before you commit. Adapted from `00_IMPLEMENTATION_
 ---
 
 !!! question "Need Help?"
-    Join [Discord](https://discord.gg/capcollective) — share your audit and get feedback from schools who've launched.
+    Join the [Discord community](https://discord.gg/MpYwN3Kyg) — share your audit and get feedback from other educators.

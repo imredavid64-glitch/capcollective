@@ -40,7 +40,7 @@ This Code of Conduct applies within all community spaces:
 - Email lists
 - Social media (when representing Cap Collective)
 - In-person events (workshops, conferences, meetups)
-- Virtual events (webinars, office hours, hackathons)
+- Community discussions and Q&A threads
 - Any other spaces managed by the Cap Collective community
 
 It also applies when an individual is officially representing the community in public spaces.
@@ -50,7 +50,7 @@ It also applies when an individual is officially representing the community in p
 ## Enforcement
 
 ### Reporting
-**Report violations to:** conduct@capcollective.org
+**Report violations to:** davidimrekatai@gmail.com
 
 **Include:**
 - Your contact info (can be anonymous)
@@ -129,7 +129,7 @@ It also applies when an individual is officially representing the community in p
 
 ## Appeals Process
 
-**Appeal to:** appeals@capcollective.org (different from conduct@)
+**Appeal to:** davidimrekatai@gmail.com (different from conduct@)
 
 **Timeline:** Within 14 days of decision
 
@@ -151,10 +151,10 @@ Community Impact Guidelines inspired by [Mozilla's Community Participation Guide
 
 ## Contact
 
-- **Conduct Reports:** conduct@capcollective.org
-- **Appeals:** appeals@capcollective.org
-- **General Questions:** community@capcollective.org
-- **Event Safety:** events@capcollective.org
+- **Conduct Reports:** davidimrekatai@gmail.com
+- **Appeals:** davidimrekatai@gmail.com
+- **General Questions:** davidimrekatai@gmail.com
+- **Event Safety:** davidimrekatai@gmail.com
 
 ---
 
@@ -178,7 +178,7 @@ Community Impact Guidelines inspired by [Mozilla's Community Participation Guide
 - Threaten or intimidate
 - Ignore violations
 
-**See something? Say something.** conduct@capcollective.org
+**See something? Say something.** davidimrekatai@gmail.com
 
 ---
 

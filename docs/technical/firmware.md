@@ -62,7 +62,7 @@ title: Firmware & IoT Guide
 | **TFT Display** | ST7735 1.8" 160×128 SPI | 1 | $8-12 | SCK=21, MOSI=14, CS=47, DC=41, RST=-1 |
 | **OLED Display** | SSD1306 0.96" 128×64 I2C | 1 | $5-8 | SDA=1, SCL=2 |
 | **SD Card** | MicroSD slot (SD_MMC 4-bit) | 1 | $3-5 | CLK=39, CMD=38, D0=40 |
-| **Camera** | OV2640 module (for access gate) | 1 | $5-8 | Standard ESP32-CAM pins |
+| **Camera** | OV2640 module (presence prompt only) | 1 | $5-8 | Standard ESP32-CAM pins |
 | **Power** | 5V 2A USB-C PSU | 1 | $5-10 | — |
 | **Total** | | | **$38-56** | |
 
@@ -208,7 +208,11 @@ create index idx_cap_counts_color on cap_counts(cap_color);
 #define DEBOUNCE_MS    800     // Minimum time between counts
 ```
 
-### 6. Access Gate Tuning (Radio Tower)
+### 6. Presence Prompt Tuning (Radio Tower)
+
+> This is a skin-tone pixel heuristic used to dismiss a startup prompt. It is
+> **not** face recognition, biometric identification, or a security control. The
+> prompt is skipped on timeout or camera failure.
 ```cpp
 #define SKIN_TRIGGER_PCT     8    // % skin pixels to trigger
 #define SKIN_HOLD_FRAMES     5    // Consecutive frames required
@@ -364,8 +368,8 @@ The Supabase dashboard replaces Option A (Looker Studio) for real-time IoT data.
 | **Supabase upload fails** | 404 error | Check table name `cap_counts` matches exactly |
 | **TFT/OLED blank** | Wrong pins | Verify pin definitions; try I2C scanner for OLED |
 | **SD card not mounting** | Format/voltage | Format FAT32; ensure 3.3V logic level; try different card |
-| **Access gate false triggers** | Lighting | Increase `SKIN_TRIGGER_PCT`; adjust camera angle |
-| **Access gate never triggers** | Camera issue | Check `initCamera()` returns true; verify lens clean |
+| **Presence prompt false triggers** | Lighting | Increase `SKIN_TRIGGER_PCT`; adjust camera angle |
+| **Presence prompt never triggers** | Camera issue | Check `initCamera()` returns true; verify lens clean |
 
 ---
 
@@ -379,7 +383,7 @@ The Supabase dashboard replaces Option A (Looker Studio) for real-time IoT data.
 | **SD Card Logging** | ~1MB/day | 8 bytes/event + CSV overhead |
 | **Supabase Upload** | ~1/sec batched | `pumpUploads()` runs every 1.5s |
 | **Dashboard Refresh** | 15s polling + Realtime | Realtime = instant; polling = backup |
-| **Access Gate** | ~500ms typical | 5 frames × 150ms + processing |
+| **Presence Prompt** | ~500ms typical | 5 frames × 150ms + processing |
 
 ---
 
@@ -391,7 +395,7 @@ The Supabase dashboard replaces Option A (Looker Studio) for real-time IoT data.
 
 3. **ESP-NOW** — Unencrypted. Anyone with ESP32 can sniff. For sensitive deployments, enable `p.encrypt = true` with PMK/LMK keys.
 
-4. **Physical Access** — Radio Tower has camera-based access gate. Logs stored on SD: `/access.log`
+4. **Physical Access** — The Radio Tower shows a camera presence prompt at boot. It is a convenience heuristic, not access control. Prompt events are logged on SD: `/access.log`
 
 ---
 

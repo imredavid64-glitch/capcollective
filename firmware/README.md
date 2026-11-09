@@ -59,7 +59,7 @@ firmware/
 | **TFT Display** | ST7735 160×128: SCK=21, MOSI=14, CS=47, DC=41, RST=-1 |
 | **OLED Display** | SSD1306 128×64: SDA=1, SCL=2 |
 | **SD Card** | SD_MMC: CLK=39, CMD=38, D0=40 |
-| **Camera** | OV2640 (for access gate face/hand detection) |
+| **Camera** | OV2640 (presence prompt only - skin-tone heuristic, not biometric) |
 | **Radio** | ESP-NOW receive on same channel as nodes |
 | **WiFi** | Connects to local network for Supabase upload |
 

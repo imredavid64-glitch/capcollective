@@ -16,12 +16,12 @@ import {
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
+import { RefreshButton } from '@/components/ui/RefreshButton';
 import { fetchDashboardData } from '@/lib/data';
-import { formatRelativeTime } from '@/lib/utils';
+import { formatCurrency, formatRelativeTime } from '@/lib/utils';
 import { 
   ArrowUpRight, 
   Download, 
-  RefreshCw, 
   ExternalLink,
   AlertTriangle,
   CheckCircle2,
@@ -31,6 +31,9 @@ import Link from 'next/link';
 
 // Force dynamic rendering to avoid static generation issues with client components
 export const dynamic = 'force-dynamic';
+
+const DOCS_BASE = 'https://imredavid64-glitch.github.io/capcollective';
+const REPO_URL = 'https://github.com/imredavid64-glitch/capcollective';
 
 async function getDashboardData() {
   return fetchDashboardData();
@@ -47,10 +50,10 @@ async function DashboardContent({ data }: { data: Awaited<ReturnType<typeof fetc
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
           <div>
             <h1 className="text-3xl sm:text-4xl font-display font-bold text-gray-900 tracking-tight">
-              Live Impact Dashboard
+              Impact Dashboard
             </h1>
             <p className="mt-2 text-lg text-gray-600 max-w-2xl">
-              Real-time tracking of Cap Collective&apos;s circular economy program. 
+              Tracking of Cap Collective&apos;s circular economy program.
               Students collect caps, process them into products, and measure environmental impact.
             </p>
           </div>
@@ -60,13 +63,12 @@ async function DashboardContent({ data }: { data: Awaited<ReturnType<typeof fetc
               <span>Last updated: {formatRelativeTime(lastUpdated)}</span>
             </div>
             <div className="flex gap-2">
-              <Button variant="outline" size="sm">
-                <RefreshCw className="h-4 w-4 mr-1" />
-                Refresh
-              </Button>
-              <Button variant="primary" size="sm" onClick={() => window.location.href = '/impact'}>
-                View Full Report
-                <ArrowUpRight className="h-4 w-4" />
+              <RefreshButton />
+              <Button variant="primary" size="sm" asChild>
+                <Link href="/impact">
+                  View Full Report
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
               </Button>
             </div>
           </div>
@@ -74,12 +76,30 @@ async function DashboardContent({ data }: { data: Awaited<ReturnType<typeof fetc
         
         {/* Status badges */}
         <div className="flex flex-wrap gap-2">
-          <Badge variant="success" dot>Live Data Active</Badge>
+          {data.dataSource === 'live' ? (
+            <Badge variant="success" dot>Live data from Google Sheets</Badge>
+          ) : (
+            <Badge variant="warning" dot>Demo data — not a live deployment</Badge>
+          )}
           <Badge variant="outline">{data.sensorData.length} Sensor Readings</Badge>
           <Badge variant="outline">{data.collectionTrend.length} Weeks Tracked</Badge>
           <Badge variant="outline">{data.productMix.length} Product Lines</Badge>
           <Badge variant="outline">{data.leaderboard.length} Active Students</Badge>
         </div>
+
+        {data.dataSource === 'demo' && (
+          <div className="mt-4 rounded-lg border border-earth-200 bg-earth-50 p-4 text-sm text-earth-800">
+            <p className="font-medium">This dashboard is showing bundled sample data.</p>
+            <p className="mt-1">
+              Connect your own Google Sheet (or Supabase project) to replace it with real numbers. See{' '}
+              <Link href="/settings" className="underline font-medium">Settings</Link>{' '}
+              or the{' '}
+              <a href={`${DOCS_BASE}/technical/dashboard/`} className="underline font-medium" target="_blank" rel="noopener noreferrer">
+                deployment guide
+              </a>.
+            </p>
+          </div>
+        )}
       </div>
       
       {/* Key Metrics */}
@@ -139,18 +159,26 @@ async function DashboardContent({ data }: { data: Awaited<ReturnType<typeof fetc
               <CardDescription>Common tasks for program leads</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
-              <Button variant="outline" className="w-full justify-start gap-2" onClick={() => window.location.href = '/collection/new'}>
-                <span>+ Log Collection</span>
+              <Button variant="outline" className="w-full justify-start gap-2" asChild>
+                <a href={`${DOCS_BASE}/implementation/command-center/`} target="_blank" rel="noopener noreferrer">
+                  <span>+ Log Collection</span>
+                </a>
               </Button>
-              <Button variant="outline" className="w-full justify-start gap-2" onClick={() => window.location.href = '/products/new'}>
-                <span>+ Add Product Batch</span>
+              <Button variant="outline" className="w-full justify-start gap-2" asChild>
+                <a href={`${DOCS_BASE}/business/product-development/`} target="_blank" rel="noopener noreferrer">
+                  <span>+ Add Product Batch</span>
+                </a>
               </Button>
-              <Button variant="outline" className="w-full justify-start gap-2" onClick={() => window.location.href = '/students/new'}>
-                <span>+ Register Student</span>
+              <Button variant="outline" className="w-full justify-start gap-2" asChild>
+                <a href={`${DOCS_BASE}/implementation/student-roles/`} target="_blank" rel="noopener noreferrer">
+                  <span>+ Register Student</span>
+                </a>
               </Button>
-              <Button variant="outline" className="w-full justify-start gap-2" onClick={() => window.location.href = '/reports/generate'}>
-                <Download className="h-4 w-4" />
-                <span>Generate Report</span>
+              <Button variant="outline" className="w-full justify-start gap-2" asChild>
+                <Link href="/impact">
+                  <Download className="h-4 w-4" />
+                  <span>View Impact Report</span>
+                </Link>
               </Button>
             </CardContent>
           </Card>
@@ -158,30 +186,30 @@ async function DashboardContent({ data }: { data: Awaited<ReturnType<typeof fetc
           {/* Program Status */}
           <Card variant="outlined" padding="md">
             <CardHeader>
-              <CardTitle className="text-lg">Program Status</CardTitle>
-              <CardDescription>Current operational state</CardDescription>
+              <CardTitle className="text-lg">Program Snapshot</CardTitle>
+              <CardDescription>Derived from the currently connected data</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="h-3 w-3 rounded-full bg-cap-500" />
-                  <span className="text-sm font-medium">Collection Active</span>
+                  <span className="text-sm font-medium">Collection</span>
                 </div>
-                <Badge variant="success" size="sm">Running</Badge>
+                <Badge variant="outline" size="sm">{data.collectionTrend.length} weeks</Badge>
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="h-3 w-3 rounded-full bg-earth-500" />
-                  <span className="text-sm font-medium">Processing</span>
+                  <span className="text-sm font-medium">Products Made</span>
                 </div>
-                <Badge variant="success" size="sm">Running</Badge>
+                <Badge variant="outline" size="sm">{data.impact.productsMade}</Badge>
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="h-3 w-3 rounded-full bg-blue-500" />
-                  <span className="text-sm font-medium">Eco-Store</span>
+                  <span className="text-sm font-medium">Revenue</span>
                 </div>
-                <Badge variant="success" size="sm">Open</Badge>
+                <Badge variant="outline" size="sm">{formatCurrency(data.impact.revenue)}</Badge>
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -242,18 +270,22 @@ async function DashboardContent({ data }: { data: Awaited<ReturnType<typeof fetc
             Want to bring Cap Collective to your school?
           </h2>
           <p className="text-cap-100 mb-6 max-w-xl mx-auto">
-            Join 10+ schools worldwide turning bottle caps into student-led circular economies. 
+            Bring a student-led circular economy program to your school.
             Get the complete implementation kit — free and open source.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" variant="secondary" className="w-full sm:w-auto" onClick={() => window.location.href = '/get-started'}>
+            <Button size="lg" variant="secondary" className="w-full sm:w-auto" asChild>
+              <Link href="/get-started">
                 Get the Kit
                 <ArrowUpRight className="h-5 w-5" />
-              </Button>
-              <Button size="lg" variant="ghost" className="w-full sm:w-auto border-white text-white hover:bg-white/10" onClick={() => window.open('https://github.com/capcollective', '_blank')}>
+              </Link>
+            </Button>
+            <Button size="lg" variant="ghost" className="w-full sm:w-auto border-white text-white hover:bg-white/10" asChild>
+              <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
                 <ExternalLink className="h-5 w-5" />
                 View on GitHub
-              </Button>
+              </a>
+            </Button>
           </div>
         </div>
       </div>

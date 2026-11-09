@@ -5,10 +5,16 @@ This folder holds all fabrication files (laser, CNC, 3D print).
 ## Contents
 | File | Type | Machine | Purpose |
 |------|------|---------|---------|
-| `collection_box.scad` | OpenSCAD | Laser (DXF) | Flat panels for the collection box |
-| `coaster_press_frame.scad` | OpenSCAD | Laser (DXF) | Heat-press frame to mold 4 coasters |
-| `keychain_mold.scad` | OpenSCAD | 3D printer (STL) | Two-part injection mold for a keychain |
-| `[your files]` | .f3d / .step / .dxf / .stl | — | Final production files (to be added) |
+| `collection_box.scad` | OpenSCAD source | Laser (DXF) | Flat panels for the collection box |
+| `coaster_press_frame.scad` | OpenSCAD source | Laser (DXF) | Heat-press frame to mold 4 coasters |
+| `keychain_mold.scad` | OpenSCAD source | 3D printer (STL) | Two-part injection mold for a keychain |
+| `collection_box.dxf` | Export | Laser cutter | Ready to cut (regenerate after editing dimensions) |
+| `coaster_press_frame.dxf` | Export | Laser cutter | Ready to cut (regenerate after editing dimensions) |
+| `keychain_mold.stl` | Export | 3D printer | Ready to slice (regenerate after editing dimensions) |
+| `[your files]` | .f3d / .step | — | Final production files (to be added) |
+
+Exports were generated with OpenSCAD 2021.01 from the current parameters. If you
+change any parameter, re-export so the DXF/STL matches the source.
 
 ## How to export
 **OpenSCAD (.scad):**

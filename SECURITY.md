@@ -13,7 +13,7 @@ We take security seriously. The following versions of Cap Collective are current
 
 **Please do NOT report security vulnerabilities through public GitHub issues.**
 
-Instead, please report them via email to **security@capcollective.org** (or through GitHub's private vulnerability reporting).
+Instead, please report them via email to **davidimrekatai@gmail.com** (or through GitHub's private vulnerability reporting).
 
 ### What to Include
 

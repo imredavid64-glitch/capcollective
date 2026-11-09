@@ -1,20 +1,10 @@
-# GitHub Sponsors / Funding Configuration
-# These buttons appear on the repo's "Sponsor" button
-
-github: [imredavid64-glitch]  # GitHub username(s) with Sponsors enabled
-
-# Other platforms (uncomment and add your usernames)
-# patreon: capcollective
-# open_collective: capcollective
-# ko_fi: capcollective
-# tidelift: npm/cap-collective
-# community_bridge: capcollective
-# liberapay: capcollective
-# issuehunt: capcollective
-# otechie: capcollective
-# polar: capcollective
-# buy_me_a_coffee: capcollective
-# thanks_dev: capcollective
-
-# Custom funding link (e.g., your own sponsorship page)
-# custom: ["https://capcollective.org/sponsor"]
+# GitHub Sponsors / funding configuration
+#
+# Intentionally disabled in v1.1.0: GitHub Sponsors is not enabled for this
+# account yet, and the previous configuration produced a Sponsor button that
+# led nowhere. To enable funding later:
+#   1. Turn on GitHub Sponsors at https://github.com/settings/sponsors
+#   2. Uncomment and fill in the platform(s) you actually use.
+#
+# github: [imredavid64-glitch]
+# custom: ["https://example.com/sponsor"]
