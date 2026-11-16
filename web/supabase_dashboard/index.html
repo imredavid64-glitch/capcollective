@@ -126,7 +126,7 @@ function timeAgo(iso) {
 
 async function refresh() {
   const { data, error } = await sb.from('cap_counts')
-    .select('*').order('created_at',{ascending:false}).limit(2000);
+    .select('*').order('recorded_at',{ascending:false}).limit(2000);
   if (error) {
     console.error(error);
     document.getElementById('conn').textContent = 'error';
@@ -136,8 +136,8 @@ async function refresh() {
 
   const totalN1 = data.filter(r=>r.node_id===1).reduce((a,r)=>a+r.cap_count,0);
   const totalN2 = data.filter(r=>r.node_id===2).reduce((a,r)=>a+r.cap_count,0);
-  const lastN1  = data.find(r=>r.node_id===1)?.created_at;
-  const lastN2  = data.find(r=>r.node_id===2)?.created_at;
+  const lastN1  = data.find(r=>r.node_id===1)?.recorded_at;
+  const lastN2  = data.find(r=>r.node_id===2)?.recorded_at;
 
   document.getElementById('s1').textContent = totalN1;
   document.getElementById('s2').textContent = totalN2;
@@ -145,10 +145,10 @@ async function refresh() {
   document.getElementById('s1sub').textContent = lastN1 ? 'Last: '+timeAgo(lastN1) : 'No data';
   document.getElementById('s2sub').textContent = lastN2 ? 'Last: '+timeAgo(lastN2) : 'No data';
   document.getElementById('stsub').textContent = data.length
-    ? 'Last event: '+timeAgo(data[0].created_at) : 'No data';
+    ? 'Last event: '+timeAgo(data[0].recorded_at) : 'No data';
 
   const midnight = new Date(); midnight.setHours(0,0,0,0);
-  const todayRows = data.filter(r => new Date(r.created_at) >= midnight);
+  const todayRows = data.filter(r => new Date(r.recorded_at) >= midnight);
   const todaySum  = todayRows.reduce((a,r)=>a+r.cap_count,0);
   document.getElementById('stoday').textContent = todaySum;
   document.getElementById('stodaysub').textContent = todayRows.length + ' events today';
@@ -161,7 +161,7 @@ async function refresh() {
     labels.push(start.getHours().toString().padStart(2,'0') + ':00');
     let s1=0,s2=0;
     for (const r of data) {
-      const t = new Date(r.created_at).getTime();
+      const t = new Date(r.recorded_at).getTime();
       if (t >= start.getTime() && t < end.getTime()) {
         if (r.node_id===1) s1+=r.cap_count; else s2+=r.cap_count;
       }
@@ -202,7 +202,7 @@ async function refresh() {
     const c = r.cap_color || 'unknown';
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td>${new Date(r.created_at).toLocaleString()}</td>
+      <td>${new Date(r.recorded_at).toLocaleString()}</td>
       <td>Node ${r.node_id}</td>
       <td>${r.cap_count}</td>
       <td><span class="dot" style="background:${HEX[c]}"></span>${c}</td>`;

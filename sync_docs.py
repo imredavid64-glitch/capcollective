@@ -89,7 +89,7 @@ def write_page(path, frontmatter, body, min_body_len=200):
             print(f"    skip (kept existing): {os.path.relpath(path, DOCS)}")
             return
     with open(path, 'w', encoding='utf-8') as f:
-        f.write(frontmatter + body)
+        f.write(frontmatter + body + "\n")
 
 
 def clean_content(content, source_file):
@@ -437,6 +437,30 @@ def main():
         ops_content,
     )
     
+    # 32. Start Here (60-minute path)
+    print("  Converting Start Here...")
+    convert_simple(
+        os.path.join(ROOT, "START_HERE.md"),
+        os.path.join(DOCS, "start-here.md"),
+        "Start Here (60 Minutes)"
+    )
+
+    # 33. Data Privacy guide
+    print("  Converting Data Privacy guide...")
+    convert_simple(
+        os.path.join(ROOT, "34_DATA_PRIVACY_AND_STUDENT_DATA_GUIDE.md"),
+        os.path.join(DOCS, "resources/data-privacy.md"),
+        "Data Privacy & Student Data Guide"
+    )
+
+    # 34. Security policy (single source: root SECURITY.md)
+    print("  Converting Security Policy...")
+    convert_simple(
+        os.path.join(ROOT, "SECURITY.md"),
+        os.path.join(DOCS, "contributing/security.md"),
+        "Security Policy"
+    )
+
     print("\n[OK] Sync complete!")
     print(f"Generated docs in {DOCS}")
 

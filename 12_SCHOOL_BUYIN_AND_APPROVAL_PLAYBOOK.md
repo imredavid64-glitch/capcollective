@@ -68,7 +68,7 @@ This is where programs fail. Get ahead of it.
 | Question | Answer |
 |----------|--------|
 | "What if a student is burned?" | Temperature capped 200°C; gloves rated 500°F; 1 adult per 4 students; first aid on site; incident reporting within 24h. |
-| "Is the equipment certified?" | All equipment CE/UL-certified; no homemade heating elements (except low-voltage sensor kits). |
+| "Is the equipment certified?" | Buy only equipment with the certification your region requires (for example CE or UL) and check it on every item before ordering. No homemade heating elements (except low-voltage sensor kits). |
 | "What about fumes?" | Only clean HDPE/PP at ≤200°C; active ventilation mandatory; no PVC ever. |
 | "Who supervises?" | Certified staff only; students certified before access. |
 | "Is this covered by our liability policy?" | [Confirm with insurer — submit documents; most school liability policies cover supervised curricular activities.] |
@@ -199,7 +199,7 @@ Assembly + application form + first "Cap Drop" ceremony.
 | Objection | Response |
 |-----------|----------|
 | "Too expensive" | "$500-1,000 startup; self-funding after; grants available." |
-| "Too risky" | "Certified operators, capped temps, supervision, full risk register, insurance confirmed." |
+| "Too risky" | "Certified operators, capped temps, supervision and a risk register. Insurance sign-off and a safety review come before any student runs a machine." |
 | "No space" | "One vented room, one period/week; rotates through existing rooms." |
 | "No time" | "Pre-written lessons; student-led; 2-4 hrs/week for the lead." |
 | "It'll fizzle out" | "River of revenue + curriculum = permanent; next cohort trained." |

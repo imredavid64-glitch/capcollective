@@ -32,7 +32,7 @@
 |------|------|-----|------|
 | Safety goggles | ANSI Z87.1 | 10 | $40 |
 | Heat-resistant gloves | 500°F / 260°C rated | 6 pr | $60 |
-| VOC respirators | N95 minimum | 10 | $50 |
+| Respiratory protection | Only as specified by your safety lead (N95 masks stop particles, not vapors) | per safety lead | quote |
 | Aprons | Heat resistant | 6 | $40 |
 | Ear protection | For shredder/saw | 6 | $30 |
 
@@ -40,7 +40,7 @@
 | Machine | Core | FabLab | Center | Purpose |
 |---------|------|--------|--------|---------|
 | Heat press | ✓ | ✓ | ✓ | Melt sheets |
-| Shredder | basic | ✓ | ✓ | Flakes |
+| Shredder | bought-in flake, or plastic-rated unit (quote) | ✓ | ✓ | Flakes |
 | 3D printer | — | ✓ | ✓ | Molds, parts |
 | Arduino/ESP32 + IR | — | ✓ | ✓ | Counting |
 | CNC mill | — | basic | ✓ | Aluminum molds |
@@ -49,7 +49,7 @@
 | Filament maker | — | — | opt | 3D filament |
 | Industrial ventilation | — | — | ✓ | Scale/safety |
 
-> **Reality:** You can run a full Core-tier program with the hand tools + heat press + basic shredder + PPE. Everything else scales up.
+> **Reality:** You can run a full Core-tier program with the hand tools + heat press + bought-in flake (or a plastic-rated shredder) + PPE. Everything else scales up.
 
 ---
 
@@ -60,7 +60,7 @@
 |------|------|----------|--------|
 | `cad/collection_box.scad` | OpenSCAD (2D DXF) | Laser-cut collection box panels | ✅ Starter provided |
 | `cad/coaster_press_frame.scad` | OpenSCAD (2D DXF) | Heat-press mold frame for coasters | ✅ Starter provided |
-| `cad/keychain_mold.scad` | OpenSCAD (3D STL) | Two-part injection mold | ✅ Starter provided |
+| `cad/keychain_mold.scad` | OpenSCAD (3D STL) | Two-part keychain mold (printed version is a fit check only; real injection needs an aluminum mold) | ✅ Starter provided |
 | `cad/README.md` | Docs | How to use/edit/export | ✅ |
 | `[YOUR CAD FILES]` | .f3d/.step/.dxf/.stl | Final box + molds | ⏳ Drop-in (you provide) |
 

@@ -218,12 +218,8 @@ Sell products/pledges before you have everything:
 | Capi Spain | ppcapispain.com | Standard molds |
 | DME | dmeeu.com | Custom CNC aluminum molds |
 
-### Shredders / Security
-| Vendor | Model | Notes |
-|--------|-------|-------|
-| Fellowes | 99Ci | Office workhorse |
-| Hama | Premium M10+ | P-5 GDPR security |
-| Lyreco / Viking / Amazon EU | various | Fast local delivery |
+### Shredders (plastic-rated only)
+Office paper shredders (for example the Fellowes 99Ci or Hama Premium M10+ listed in earlier versions of this kit) are **not** suitable for rigid plastic caps. Request quotes from suppliers of plastic shredders or granulators (see doc 30), and ask each one for the guarding, emergency-stop and noise specifications. Do not budget from the old paper-shredder prices.
 
 ### Hand Tools / PPE
 | Vendor | Notes |

@@ -1,4 +1,9 @@
-﻿Comprehensive Procurement Guide: School Workshop Equipment
+﻿NOTE (v1.1.x): Section 2 of this document covers PAPER and record shredders (document security / GDPR).
+Those machines cannot cut rigid plastic caps and must NOT be used for the Cap Collective program.
+For plastic shredders, request quotes from plastic-shredder or granulator suppliers (see 30_SUPPLIER_AND_PARTNER_DIRECTORY.md).
+The heat-press and 3D-printer sections remain useful as background; verify every price and certification before ordering.
+
+Comprehensive Procurement Guide: School Workshop Equipment
 Implementing hands-on recycling, maker, and STEM initiatives in European schools introduces unique challenges regarding safety, ventilation, and regulatory compliance. This comprehensive guide outlines the top hardware choices across European markets for heat presses, shredders, and 3D printers, tailored specifically for educational budgets, institutional procurement, and student safety.
 ________________
 1. Recommended Heat Press Models for School Workshops

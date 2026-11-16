@@ -109,7 +109,7 @@ Every lesson links to standards (NGSS, Common Core, IB) and comes with printable
 
 ## The Complete Implementation Kit
 
-This program ships with **29 documents** covering the entire journey — from convincing your principal to handing the program off to the next year's students:
+This program ships with **35 numbered guides** (plus a 60-minute `START_HERE.md`) covering the entire journey — from convincing your principal to handing the program off to the next year's students:
 
 **Plan & Pitch** · Readiness audit · Launch deck · Speaker notes · School buy-in & approvals
 **Fund & Buy** · Procurement, payment & finance · Grant & fundraising templates

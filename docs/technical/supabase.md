@@ -60,7 +60,7 @@ CREATE TABLE IF NOT EXISTS collection_events (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     collection_date DATE NOT NULL,
     location VARCHAR(100) NOT NULL,
-    collector_names TEXT[],
+    collector_names TEXT[], -- use student codes (e.g. S-014), not real names
     cap_count INTEGER NOT NULL CHECK (cap_count >= 0),
     weight_kg DECIMAL(8,3) CHECK (weight_kg >= 0),
     color_mix_light_pct SMALLINT CHECK (color_mix_light_pct BETWEEN 0 AND 100),
@@ -142,7 +142,7 @@ CREATE TABLE IF NOT EXISTS product_batches (
     quantity_made INTEGER NOT NULL DEFAULT 0 CHECK (quantity_made >= 0),
     quantity_sold INTEGER NOT NULL DEFAULT 0 CHECK (quantity_sold >= 0),
     production_date DATE NOT NULL,
-    operators TEXT[], -- Student names
+    operators TEXT[], -- student codes (e.g. S-014), not real names
     material_type VARCHAR(10) CHECK (material_type IN ('HDPE', 'PP', 'MIXED')),
     material_percentage JSONB, -- e.g., {"HDPE": 80, "PP": 20}
     sheet_thickness_mm DECIMAL(4,2),
@@ -183,7 +183,7 @@ CREATE INDEX IF NOT EXISTS idx_sales_product ON sales(product_id);
 -- ============================================================
 CREATE TABLE IF NOT EXISTS students (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    name VARCHAR(200) NOT NULL,
+    name VARCHAR(200) NOT NULL, -- store a student code (e.g. S-014) or first name only
     grade SMALLINT CHECK (grade BETWEEN 0 AND 12),
     roles TEXT[] DEFAULT '{}',
     shift_days TEXT[] DEFAULT '{}',
@@ -273,21 +273,67 @@ ALTER TABLE lessons ENABLE ROW LEVEL SECURITY;
 ALTER TABLE sensor_data_log ENABLE ROW LEVEL SECURITY;
 ALTER TABLE impact_metrics ENABLE ROW LEVEL SECURITY;
 
--- Policy: Allow anonymous read access (for public dashboard)
--- In production, restrict to authenticated users with proper roles
+-- Remove any policies from earlier versions of this script (safe to re-run).
+DROP POLICY IF EXISTS "Allow public read" ON cap_counts;
+DROP POLICY IF EXISTS "Allow public read" ON collection_events;
+DROP POLICY IF EXISTS "Allow public read" ON equipment;
+DROP POLICY IF EXISTS "Allow public read" ON finances;
+DROP POLICY IF EXISTS "Allow public read" ON products;
+DROP POLICY IF EXISTS "Allow public read" ON product_batches;
+DROP POLICY IF EXISTS "Allow public read" ON sales;
+DROP POLICY IF EXISTS "Allow public read" ON students;
+DROP POLICY IF EXISTS "Allow public read" ON lessons;
+DROP POLICY IF EXISTS "Allow public read" ON sensor_data_log;
+DROP POLICY IF EXISTS "Allow public read" ON impact_metrics;
+DROP POLICY IF EXISTS "Device insert with key" ON cap_counts;
+DROP POLICY IF EXISTS "Service role full access" ON cap_counts;
+DROP POLICY IF EXISTS "Service role full access" ON collection_events;
+DROP POLICY IF EXISTS "Service role full access" ON equipment;
+DROP POLICY IF EXISTS "Service role full access" ON finances;
+DROP POLICY IF EXISTS "Service role full access" ON products;
+DROP POLICY IF EXISTS "Service role full access" ON product_batches;
+DROP POLICY IF EXISTS "Service role full access" ON sales;
+DROP POLICY IF EXISTS "Service role full access" ON students;
+DROP POLICY IF EXISTS "Service role full access" ON lessons;
+DROP POLICY IF EXISTS "Service role full access" ON sensor_data_log;
+DROP POLICY IF EXISTS "Service role full access" ON impact_metrics;
+
+-- PUBLIC READ: aggregate, non-personal tables only. The anon key is public by
+-- design (it ships inside web/supabase_dashboard/index.html), so anything with a
+-- public SELECT policy is readable by anyone on the internet.
+-- Every other table (students, sales, collection_events, product_batches,
+-- finances, ...) has NO public policy: only the service role can read or write it.
+-- Do NOT add public read to those tables: they can contain student names and
+-- customer emails. See 34_DATA_PRIVACY_AND_STUDENT_DATA_GUIDE.md.
 CREATE POLICY "Allow public read" ON cap_counts FOR SELECT USING (true);
-CREATE POLICY "Allow public read" ON collection_events FOR SELECT USING (true);
-CREATE POLICY "Allow public read" ON equipment FOR SELECT USING (true);
-CREATE POLICY "Allow public read" ON finances FOR SELECT USING (true);
-CREATE POLICY "Allow public read" ON products FOR SELECT USING (true);
-CREATE POLICY "Allow public read" ON product_batches FOR SELECT USING (true);
-CREATE POLICY "Allow public read" ON sales FOR SELECT USING (true);
-CREATE POLICY "Allow public read" ON students FOR SELECT USING (true);
-CREATE POLICY "Allow public read" ON lessons FOR SELECT USING (true);
-CREATE POLICY "Allow public read" ON sensor_data_log FOR SELECT USING (true);
 CREATE POLICY "Allow public read" ON impact_metrics FOR SELECT USING (true);
 
--- Policy: Allow service role full access (for backend writes)
+-- DEVICE WRITES: the Radio Tower sends the anon key AND a shared secret in the
+-- x-device-key header (DEVICE_KEY in firmware/radio_tower/secrets.h). The public
+-- anon key alone cannot insert rows, so strangers cannot forge cap counts.
+-- 1. Replace CHANGE_ME_TO_A_LONG_RANDOM_STRING below with your own random string
+--    (32+ characters), then 2. put the same string in secrets.h as SECRET_DEVICE_KEY.
+CREATE POLICY "Device insert with key" ON cap_counts FOR INSERT TO anon
+    WITH CHECK (
+        (current_setting('request.headers', true)::json ->> 'x-device-key')
+            = 'CHANGE_ME_TO_A_LONG_RANDOM_STRING'
+    );
+
+-- Stop the script (and roll back) if the placeholder key was left in place.
+DO $$
+BEGIN
+    IF EXISTS (
+        SELECT 1 FROM pg_policies
+        WHERE tablename = 'cap_counts'
+          AND policyname = 'Device insert with key'
+          AND with_check LIKE '%CHANGE_ME_TO_A_LONG_RANDOM_STRING%'
+    ) THEN
+        RAISE EXCEPTION 'Edit the device key in the "Device insert with key" policy before running this script.';
+    END IF;
+END $$;
+
+-- SERVICE ROLE: full access for trusted backend jobs (never put this key in firmware
+-- or in a web page).
 CREATE POLICY "Service role full access" ON cap_counts FOR ALL USING (auth.role() = 'service_role');
 CREATE POLICY "Service role full access" ON collection_events FOR ALL USING (auth.role() = 'service_role');
 CREATE POLICY "Service role full access" ON equipment FOR ALL USING (auth.role() = 'service_role');
@@ -302,11 +348,9 @@ CREATE POLICY "Service role full access" ON impact_metrics FOR ALL USING (auth.r
 
 -- ============================================================
 -- REALTIME PUBLICATION
--- Enable realtime for live dashboard updates
+-- Realtime is enabled only for the two public aggregate tables
 -- ============================================================
 ALTER PUBLICATION supabase_realtime ADD TABLE cap_counts;
-ALTER PUBLICATION supabase_realtime ADD TABLE collection_events;
-ALTER PUBLICATION supabase_realtime ADD TABLE sensor_data_log;
 ALTER PUBLICATION supabase_realtime ADD TABLE impact_metrics;
 
 -- ============================================================
@@ -367,7 +411,8 @@ BEGIN
     FROM students
     WHERE active = TRUE;
 
-    -- CO2e (EPA WARM model: ~1.9 kg CO2e per kg HDPE)
+    -- CO2e estimate: ~1.9 kg CO2e per kg of plastic diverted (planning figure;
+    -- check the factor for your region before reporting to funders)
     v_co2e := v_weight * 1.9;
 
     -- Upsert

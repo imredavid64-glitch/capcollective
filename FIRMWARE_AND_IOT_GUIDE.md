@@ -127,6 +127,7 @@ http.begin(String(SB_URL) + "/rest/v1/cap_counts");
 http.addHeader("Content-Type", "application/json");
 http.addHeader("apikey", SB_ANON);
 http.addHeader("Authorization", String("Bearer ") + SB_ANON);
+http.addHeader("x-device-key", DEVICE_KEY);   // the anon key alone cannot insert
 http.addHeader("Prefer", "return=minimal");
 int code = http.POST(json);   // 201 on success
 ```
@@ -151,6 +152,7 @@ cp secrets.h.example secrets.h     # Windows: copy secrets.h.example secrets.h
 #define SECRET_WIFI_PASS "YourWiFiPassword"
 #define SECRET_SB_URL    "https://your-project.supabase.co"
 #define SECRET_SB_ANON   "your-anon-key"
+#define SECRET_DEVICE_KEY "your-long-random-device-key"   // must match the Supabase insert policy
 ```
 
 ### 1. Radio Channel (MUST match on ALL devices)
@@ -177,26 +179,25 @@ Put these in `secrets.h` — never in the tracked `.ino` file:
 #define SECRET_WIFI_PASS "YourWiFiPassword"
 #define SECRET_SB_URL    "https://your-project.supabase.co"
 #define SECRET_SB_ANON   "your-anon-key-from-supabase-settings"
+#define SECRET_DEVICE_KEY "your-long-random-device-key"
 ```
 
 ### 4. Supabase Database Setup
-```sql
--- Run in Supabase SQL Editor
-create table cap_counts (
-  id bigserial primary key,
-  created_at timestamp with time zone default now(),
-  node_id smallint not null,
-  cap_count integer not null,
-  cap_color text not null
-);
+Run the kit's single schema file, `cap-collective-dashboard/supabase_schema.sql`, in the
+Supabase SQL Editor. Do not hand-write the `cap_counts` table: a table created without
+Row Level Security is readable and writable by anyone who has the (public) anon key.
 
--- Enable realtime for live dashboard
-alter publication supabase_realtime add table cap_counts;
+Before you run it:
 
--- Optional: Index for faster queries
-create index idx_cap_counts_node_time on cap_counts(node_id, created_at desc);
-create index idx_cap_counts_color on cap_counts(cap_color);
-```
+1. In the "Device insert with key" policy, replace `CHANGE_ME_TO_A_LONG_RANDOM_STRING`
+   with a random string of 32 or more characters. The script stops with an error if you
+   forget.
+2. Put the same string in `firmware/radio_tower/secrets.h` as `SECRET_DEVICE_KEY`.
+
+What this gives you: the public dashboard can read only `cap_counts` and `impact_metrics`
+(aggregate data). Only the Radio Tower, which knows the device key, can add rows. Student,
+sales and finance tables are not readable with the anon key at all. Keep the Supabase
+`service_role` key out of firmware and web pages.
 
 ### 5. Ultrasound Thresholds (Node 1)
 ```cpp
@@ -322,7 +323,7 @@ npx serve .
 Edit `web/supabase_dashboard/index.html`:
 ```javascript
 const SB_URL  = 'https://your-project.supabase.co';
-const SB_ANON = 'your-anon-key';  // Safe to expose in client (anon key)
+const SB_ANON = 'your-anon-key';  // Public by design: it can only read aggregate tables. Never use the service_role key here.
 ```
 
 ---
@@ -334,7 +335,7 @@ The IoT system feeds data into Tab 8: **Sensor Data Log**
 
 | Column | Source |
 |--------|--------|
-| Timestamp | Supabase `created_at` |
+| Timestamp | Supabase `recorded_at` |
 | Bin ID | `NODE-1` or `NODE-2` |
 | Count | `cap_count` |
 | Fill % | Calculated (cap_count / 2000 * 100) |
@@ -360,7 +361,7 @@ The Supabase dashboard replaces Option A (Looker Studio) for real-time IoT data.
 | **Camera init fails** | PSRAM not enabled | Tools → PSRAM: "Enabled"; Partition: "Huge APP" |
 | **Camera init fails** | Wrong pin config | Verify pin definitions match your board variant |
 | **Supabase upload fails** | WiFi credentials | Check `WIFI_SSID`/`WIFI_PASS`; test with phone hotspot |
-| **Supabase upload fails** | 401/403 error | Verify anon key; check table permissions (anon insert) |
+| **Supabase upload fails** | 401/403 error | Verify the anon key and that `SECRET_DEVICE_KEY` matches the key in the Supabase insert policy |
 | **Supabase upload fails** | 404 error | Check table name `cap_counts` matches exactly |
 | **TFT/OLED blank** | Wrong pins | Verify pin definitions; try I2C scanner for OLED |
 | **SD card not mounting** | Format/voltage | Format FAT32; ensure 3.3V logic level; try different card |
@@ -385,7 +386,7 @@ The Supabase dashboard replaces Option A (Looker Studio) for real-time IoT data.
 
 ## Security Considerations
 
-1. **Supabase Anon Key** — Safe to embed in client (dashboard, Tower firmware). Row Level Security (RLS) should restrict insert to `cap_counts` only.
+1. **Supabase keys** — The anon key is public by design and only reads aggregate data (`cap_counts`, `impact_metrics`). The Radio Tower also holds a device key that the insert policy checks, so strangers cannot forge counts. Never put the `service_role` key in firmware or a web page, and never add public read access to the `students`, `sales` or `collection_events` tables.
 
 2. **WiFi Credentials** — Stored in firmware. For production, use ESP32 NVS encrypted storage or WiFiManager captive portal.
 

@@ -1,11 +1,14 @@
 # License
 
-## MIT License
+Everything in this repository is released under the **MIT License** (the same text as the
+`LICENSE` file at the root of the repository). That covers the guides and curriculum,
+forms and templates, spreadsheets (CSV), CAD files, firmware, dashboard code and the
+documentation site source.
 
 ```
 MIT License
 
-Copyright (c) 2024 Cap Collective Community
+Copyright (c) 2026 Cap Collective
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -26,199 +29,39 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
----
+## What this means for a school
 
-## What This Means
+- You can use, copy, modify and share the kit, including the documents, forms and CAD files,
+  for any purpose, including selling products your students make.
+- Keep the copyright notice and license text when you copy substantial parts.
+- The kit comes with **no warranty**. See the safety and privacy notes below.
 
-### ✅ You CAN
-- **Use** commercially or personally
-- **Modify** the code, docs, designs
-- **Distribute** copies
-- **Sublicense** (include in larger works)
-- **Sell** products made with it
+## Safety, privacy and professional review
 
-### ❌ You CANNOT
-- Hold us liable for damages
-- Claim warranty or guarantees
-- Remove copyright/license notices
+- The safety procedures, ventilation and temperature figures, forms, privacy guidance and
+  CAD designs are starting points written by the kit's authors. They are **not** professionally
+  reviewed and **not** legal, safety or engineering advice. Have your school's safety lead,
+  legal or risk office, IT or data-protection officer and insurer review them before use.
+  Build and operate machines at your own risk and follow your local regulations.
+- Nothing in this kit certifies that your use complies with any privacy law. See
+  `34_DATA_PRIVACY_AND_STUDENT_DATA_GUIDE.md`.
 
-### 📋 You MUST
-- Include the license in all copies
-- Keep copyright notices intact
-- Not use our trademarks without permission
+## Name and branding
 
----
+"Cap Collective" is the name of this open-source program. No trademark registration is claimed.
+Please do not imply that your school's program is endorsed by the original authors unless
+they have agreed to it.
 
-## What's Covered
+## Third-party software
 
-| Component | License | Notes |
-|-----------|---------|-------|
-| **Documentation** (`.md` files) | MIT | All guides, curriculum, resources |
-| **Dashboard Code** (`cap-collective-dashboard/`) | MIT | Next.js, TypeScript, React |
-| **Firmware** (`firmware/`) | MIT | ESP32/ESP32-S3 Arduino/PlatformIO |
-| **CAD Designs** (`cad/`) | CC-BY-SA 4.0 | OpenSCAD parametric files |
-| **Printables** (`docs/resources/printables.md`) | CC-BY-SA 4.0 | Posters, signs, worksheets |
-| **Templates** (`templates/`) | CC-BY-SA 4.0 | Forms, lesson plans, letters |
-| **Dashboard UI** | MIT | Recharts, Tailwind, Lucide components |
+The dashboard and firmware depend on open-source packages, each under its own license
+(for example Next.js, React and Tailwind CSS are MIT; the Arduino ESP32 core is LGPL-2.1;
+the Adafruit libraries are BSD). Check each package's license, using `npm ls` and the
+PlatformIO library list, before you redistribute a build.
 
----
+The standards named in `06_CURRICULUM_STANDARDS_MAPPING.md` (NGSS, Common Core, IB) belong to
+their own organizations. This repository only refers to them.
 
-## Third-Party Licenses
+## Questions
 
-### Dashboard Dependencies
-| Package | License | Link |
-|---------|---------|------|
-| Next.js | MIT | https://github.com/vercel/next.js |
-| React | MIT | https://github.com/facebook/react |
-| Recharts | MIT | https://github.com/recharts/recharts |
-| Tailwind CSS | MIT | https://github.com/tailwindlabs/tailwindcss |
-| Lucide React | ISC | https://github.com/lucide-icons/lucide |
-| Supabase JS | MIT | https://github.com/supabase/supabase-js |
-| TypeScript | Apache-2.0 | https://github.com/microsoft/TypeScript |
-
-### Firmware Dependencies
-| Library | License | Source |
-|---------|---------|--------|
-| Arduino ESP32 Core | LGPL-2.1 | Espressif |
-| ESP-NOW | Espressif MIT | Espressif |
-| esp_camera | Espressif MIT | Espressif |
-| Adafruit GFX | BSD | Adafruit |
-| Adafruit ST7735 | BSD | Adafruit |
-| Adafruit SSD1306 | BSD | Adafruit |
-| ArduinoJson | MIT | Benoit Blanchon |
-
-### Documentation Tools
-| Tool | License |
-|------|---------|
-| MkDocs | BSD-2-Clause |
-| MkDocs Material | MIT |
-| Mermaid | MIT |
-| Pymdown Extensions | BSD-3-Clause |
-
----
-
-## Trademarks
-
-**Cap Collective** name, logo, and "Building the Bridge. Creating the Impact." tagline are trademarks.
-
-### Permitted Use
-- Referring to the project: "Cap Collective"
-- Describing compatibility: "Compatible with Cap Collective"
-- Community events: "Cap Collective Meetup"
-
-### Requires Permission
-- Modified logos/branding
-- Commercial products using the name
-- Official certification programs
-- Merchandise
-
-**Contact:** davidimrekatai@gmail.com
-
----
-
-## Digital Assets (CC-BY-SA 4.0)
-
-The following are licensed under **Creative Commons Attribution-ShareAlike 4.0 International**:
-
-- CAD files (`.scad`, `.dxf`, `.stl`, `.step`)
-- Printable posters, signs, worksheets
-- Form templates
-- Lesson plan templates
-- Grant templates
-- Social media templates
-
-### CC-BY-SA 4.0 Summary
-| ✅ You CAN | ❌ You CANNOT | 📋 You MUST |
-|------------|---------------|-------------|
-| Share | Add restrictions | Give credit |
-| Adapt | Remove license | Share alike |
-| Commercial use | | Link to license |
-
-**Attribution:** "Designed by [Name] for Cap Collective — CC-BY-SA 4.0"
-
----
-
-## Hardware Designs
-
-### Open Hardware (CERN-OHL-S-2.0)
-Physical designs for:
-- Collection boxes
-- Press frames
-- Injection molds
-- Sensor enclosures
-- Radio Tower enclosure
-
-**CERN-OHL-S-2.0** = Strongly reciprocal (share alike for hardware)
-
----
-
-## Patent Policy
-
-**No patents** will be filed on Cap Collective designs by the core team.
-
-**Defensive Publication:** All innovations published in this repo serve as prior art.
-
-**Contributors:** By contributing, you agree not to patent your contributions and grant a royalty-free license to the community.
-
----
-
-## Educational Use
-
-### Schools & Districts
-- **Free** for all educational use
-- **No student data** collected by core project
-- **FERPA/COPPA** compliant by design
-- **No vendor lock-in** — export anytime
-
-### Commercial Educational Products
-- Contact: davidimrekatai@gmail.com
-- Revenue share for certified curriculum partners
-- Branding guidelines apply
-
----
-
-## Warranty Disclaimer
-
-**THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.**
-
-**HARDWARE DESIGNS ARE PROVIDED "AS IS". BUILD AT YOUR OWN RISK. FOLLOW ALL SAFETY PROTOCOLS. CONSULT PROFESSIONALS FOR ELECTRICAL/MECHANICAL WORK.**
-
----
-
-## Liability Limitation
-
-**IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.**
-
----
-
-## Compliance
-
-### Export Control
-- **ECCN:** EAR99 (no license required)
-- **Encryption:** TLS only (publicly available)
-- **Military End-Use:** Prohibited
-
-### Sanctions
-- No use in sanctioned countries (OFAC, EU, UN lists)
-- No use by sanctioned entities/individuals
-
----
-
-## Version History
-
-| Version | Date | Changes |
-|---------|------|---------|
-| 1.0 | October 2024 | Initial release |
-
----
-
-## Questions?
-
-- **Licensing:** davidimrekatai@gmail.com
-- **Trademarks:** davidimrekatai@gmail.com
-- **Commercial:** davidimrekatai@gmail.com
-- **General:** davidimrekatai@gmail.com
-
----
-
-**TL;DR:** Use freely, share improvements, keep attribution, don't sue us. 🌉♻️
+Open an issue on GitHub or email **davidimrekatai@gmail.com**.

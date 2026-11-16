@@ -4,7 +4,7 @@ title: Forms & Permissions Pack
 
 # Cap Collective — Forms & Permissions Pack
 ### Every Form You Actually Need, Ready to Print or Paste
-**Print, fill, sign, file. Each form is school-ready.**
+**Print, fill, sign, file. These are templates: have your school's legal, finance and risk offices review them and use your district's own versions where they exist.**
 
 ---
 
@@ -26,6 +26,9 @@ title: Forms & Permissions Pack
 15. Data Privacy Statement (for IT/parents)
 16. Grant Spending Tracker Form
 17. Donation / In-Kind Receipt Form
+18. Risk Acknowledgement & Emergency Treatment Authorization
+19. Off-Site Activity Permission
+20. Camera & Sensor Notice
 
 ---
 
@@ -175,8 +178,8 @@ MEDIA & PHOTO RELEASE
 Student name: ____________________
 
 I grant/deny permission (circle): GRANT / DENY
-for [School] and Cap Collective to use images, video, and work
-of my child in:
+for [School/District], including its Cap Collective program, to use images,
+video, and work of my child in:
 ☐ Internal school communications
 ☐ School website & social media
 ☐ Press / community reports about the program
@@ -305,15 +308,24 @@ WHAT WE COLLECT:
 
 WHAT WE DO NOT COLLECT:
 • No personal data transmitted by sensors
-• No images or location data
+• No images or location data are saved or sent. (If you use the optional Node 1
+  camera it looks at each cap to judge color and discards the image in memory;
+  see Form 20.)
 • No data sold or shared with third parties
 
 WHERE IT LIVES:
-• Internal records: access-controlled school Google Workspace
-• Public dashboard: aggregate numbers only (no names)
+• Internal records (names, roles, certifications): [school-approved system]
+• Cloud tools used: [list each, for example Google Workspace, Supabase, Vercel,
+  email service]. Each approved by [IT / data-protection officer] on [date]
+• Public dashboard: aggregate numbers only. No names or photos.
 
-RETENTION: End of school year, unless required for grant reporting.
-CONTACT: [Program Lead email]
+WHO CAN SEE IT: [Program Lead, named staff, IT administrators]
+
+RETENTION: [Period set by your school's records policy]. Delete the roster and
+any per-student data at handover or the end of the school year unless your policy
+or a funder requires otherwise. Aggregate counts may be kept.
+YOUR RIGHTS: Families can ask to see or delete their child's data. Contact [email].
+CONTACT: [Program Lead email]  |  DATA-PROTECTION CONTACT: [name / email]
 ```
 
 ---
@@ -355,4 +367,102 @@ Received by: __________  Signature: __________
 ```
 
 ---
-*Forms Pack v1.0 — 17 forms. Adapt wording to your district's legal requirements; have finance/legal review before use.*
+
+# FORM 18: RISK ACKNOWLEDGEMENT & EMERGENCY TREATMENT AUTHORIZATION
+> Attach to Form 8. **This is a template, not legal advice.** Waiver, indemnity and
+> medical-consent rules differ by country, state and school district (and may not be
+> enforceable for minors). Have your district's counsel or risk office rewrite it before
+> use, and use your district's own form if it has one.
+```
+CAP COLLECTIVE — RISK ACKNOWLEDGEMENT & EMERGENCY AUTHORIZATION
+
+Student name: ____________________  Grade: ______
+
+ABOUT THE ACTIVITY
+Cap Collective includes supervised work with heated and powered equipment
+(for example a heat press and shredder). Risks include burns, cuts, fumes,
+and electrical or fire hazards. The school reduces these risks with training,
+certification, supervision, protective equipment and ventilation. They cannot
+be removed completely.
+
+I have read the safety information sent home. ☐ Yes
+I understand that my child may be removed from machine work if they do
+not follow the rules. ☐ Yes
+
+EMERGENCY TREATMENT
+If I cannot be reached, I authorize school staff to obtain emergency medical
+care for my child. ☐ Yes  ☐ No
+Preferred hospital/clinic (optional): ____________________
+Family doctor (optional): ______________  Phone: ______________
+
+Emergency contact 1: ______________  Phone: ____________
+Emergency contact 2: ______________  Phone: ____________
+
+PARENT/GUARDIAN SIGNATURE: ________________  Date: ______
+[Add any wording your district's counsel requires here.]
+```
+Storage: keep medical details only as long as your policy allows, in a locked
+cabinet or an approved system. Never put them in the dashboard, a shared Google
+Sheet, or Supabase.
+
+---
+
+# FORM 19: OFF-SITE ACTIVITY PERMISSION
+> Use for community sales, collection drives off campus, or visits. Follow your
+> school's own trip approval process; this form does not replace it.
+```
+CAP COLLECTIVE — OFF-SITE ACTIVITY PERMISSION
+
+Activity: ____________________  Location: ____________________
+Date / time: ____________  Return time: __________
+Adult supervisors: ____________________  Ratio: 1 adult : ____ students
+Transport: ☐ Walking ☐ School bus ☐ Parent car ☐ Other: ________
+Machines or heated equipment at this site? ☐ No (required unless the
+Program Lead and safety lead approve in writing) ☐ Yes (approved by: ______)
+Money handled? ☐ No ☐ Yes (two-person rule, see the Eco-Store manual)
+
+Student name: ______________________
+I give permission for my child to take part. ☐ Yes  ☐ No
+Allergies / medical needs the supervisors should know about:
+_______________________________________________
+Emergency contact: ______________  Phone: ____________
+
+PARENT/GUARDIAN SIGNATURE: ________________  Date: ______
+School approval (Principal / Trip Coordinator): ______________
+```
+
+---
+
+# FORM 20: CAMERA & SENSOR NOTICE (for families, staff and signage)
+> Use this if you install the optional IoT counters (Node 1 has a small camera
+> that judges cap color). Post the short sign by every device and send the
+> family version home with Form 15.
+```
+SIGN (post at each device):
+  "This cap counter uses a small camera to detect cap color.
+   It does not record, save or send pictures. It counts caps only.
+   Questions: [Program Lead name / email]"
+
+FAMILY NOTICE:
+The optional cap counters in [School] use sensors, and one type has a small
+camera pointed at the cap chute. The camera looks at each cap passing by to
+work out its color. The device processes the image in memory and then
+discards it. No pictures or video are saved, sent over the internet, or
+stored on the SD card. Only the count and color (for example "1 red cap")
+are recorded, with a node number and time. No student is identified.
+The Radio Tower (the display unit) can also have a camera. It is used only to
+notice whether someone is standing in front of the screen so a start-up prompt
+can be dismissed. It is not face recognition, does not identify anyone, and its
+images are processed in memory and discarded, never saved or sent. The tower
+works without the camera: your school may choose to leave it unplugged or
+covered. [Program Lead] can show you the devices on request.
+
+Installed by: ____________  Date: ______  Reviewed by IT: ____________
+☐ Node 1 camera lens points only at the cap chute, never at people or desks.
+☐ Radio Tower camera: ☐ disconnected/covered  ☐ in use (approved by IT on ______)
+☐ Firmware checked: no image saving or upload code (compare against the
+  firmware folder before flashing).
+```
+
+---
+*Forms Pack v1.1 — 20 forms. Adapt wording to your district's legal requirements; have finance/legal review before use.*

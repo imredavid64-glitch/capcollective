@@ -36,7 +36,7 @@ misleading claim.
   zip (instead of trying to upload a directory).
 
 ### What's Included
-- **34 numbered guides** covering curriculum, safety, operations, business, and scaling
+- **35 numbered guides** (plus a 60-minute `START_HERE.md`) covering curriculum, safety, operations, business, privacy, and scaling
 - **4 PowerPoint presentations** (Launch Deck, Teacher PD Workshop, Launch Week Run-of-Show, Grant Pitch Deck)
 - **Importable CSV templates** for the Command Center workbook
 - **Parametric CAD** for a collection box, coaster press frame, and keychain
@@ -54,6 +54,6 @@ misleading claim.
 - Budget: $500–$10,000+ (3 tiers)
 - Space: 200+ sq ft, ventilation, 16A power
 - Students: Grades 3–12 (K-2 with teacher assistance)
-- Time: 12-week implementation program
+- Time: 18-week (one semester) implementation program
 
 MIT License | https://github.com/imredavid64-glitch/capcollective

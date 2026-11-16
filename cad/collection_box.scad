@@ -4,6 +4,12 @@
 // Export: Top view (numpad 7) -> File -> Export -> Export as DXF
 // Assembly: wood glue + 4mm screws (matches Teacher Guide 3.3)
 // Units: millimeters
+//
+// HOW THE PANELS FIT: the BOTTOM and LID are the full footprint (W_OUT x D_OUT).
+// The two SIDES run the full depth (D_OUT) and stand on the bottom. The FRONT and
+// BACK fit between the sides (width W_IN). All four walls are H_IN tall, so the
+// bottom (t) + walls (H_IN) + lid (t) add up to H_OUT.
+// Check: 2*t + W_IN = W_OUT, D_OUT = side depth, 2*t + H_IN = H_OUT.
 // ============================================================
 
 SHOW_LABELS = false;   // set true to show panel names (reference only)
@@ -71,24 +77,24 @@ module label(txt, w) {
 
 // ---- Layout ----
 x0 = 0;
-x1 = W_IN + gap;
-x2 = 2*(W_IN + gap);
-x3 = 3*(W_IN + gap);
-x4 = 4*(W_IN + gap);
-x5 = 5*(W_IN + gap);
+x1 = x0 + W_OUT + gap;
+x2 = x1 + W_IN + gap;
+x3 = x2 + W_IN + gap;
+x4 = x3 + D_OUT + gap;
+x5 = x4 + D_OUT + gap;
 
 // Bottom
-translate([x0, 0]) { panel(W_IN, D_IN);  label("BOTTOM", W_IN); }
+translate([x0, 0]) { panel(W_OUT, D_OUT); label("BOTTOM", W_OUT); }
 // Front
 translate([x1, 0]) { front_panel();      label("FRONT", W_IN); }
 // Back
 translate([x2, 0]) { back_panel();       label("BACK", W_IN); }
 // Left
-translate([x3, 0]) { panel(D_IN, H_IN);  label("LEFT", D_IN); }
+translate([x3, 0]) { panel(D_OUT, H_IN);  label("LEFT", D_OUT); }
 // Right
-translate([x4, 0]) { panel(D_IN, H_IN);  label("RIGHT", D_IN); }
+translate([x4, 0]) { panel(D_OUT, H_IN);  label("RIGHT", D_OUT); }
 // Lid (optional)
-translate([x5, 0]) { panel(W_IN, D_IN);  label("LID", W_IN); }
+translate([x5, 0]) { panel(W_OUT, D_OUT); label("LID", W_OUT); }
 
 // Cut notes (reference only, not exported if SHOW_LABELS false)
 if (SHOW_LABELS) {

@@ -152,13 +152,13 @@ Imagine handing this kit to a competent teacher who has never met you. Could the
 3. **Get it funded & paid for**? ✅ Now yes (Payment Playbook + Forms)
 4. **Order the right equipment**? ✅ Yes (Procurement + vendor list)
 5. **Build the boxes**? ✅ Now yes (CAD hub + starter files; final with your CAD)
-6. **Train & certify safely**? ✅ Yes (Safety SOPs)
+6. **Train & certify safely**? ⚠️ Drafts exist (Safety SOPs), but they need professional review first
 7. **Build the data system**? ✅ Now yes (Sheets + Dashboard guide)
 8. **Run it & sell products**? ✅ Yes
 9. **Report impact**? ✅ Yes
 10. **Replicate it elsewhere?** ✅ Yes
 
-**Pre-audit score: 6/10. Post-audit score: 10/10** (pending your final CAD files → drops in via the hub).
+**Pre-audit score: 6/10.** After the v1.1 reviews the planning, procurement, forms and curriculum content is complete enough to follow. **The safety procedures, legal/privacy templates and impact figures are still drafts that need independent professional review.** Do not read this audit as a safety, legal or compliance sign-off. See `START_HERE.md` for the go/no-go list.
 
 ---
 
@@ -174,7 +174,7 @@ These require you/your school, and the kit now flags them clearly:
 ---
 
 # ✅ BOTTOM LINE
-The kit was strong on **what to do** and **why**, but weak on **how institutions actually work** (approvals, money, procurement, IT) and on the **digital/physical tools** (CAD, dashboard). Those gaps are now closed. With your CAD files added, the kit is **fully implementable by a school without outside help**.
+The kit was strong on **what to do** and **why**, but weak on **how institutions actually work** (approvals, money, procurement, IT) and on the **digital/physical tools** (CAD, dashboard). Those gaps are now documented. A school can follow the kit without outside coaching, but it still needs its **own safety, legal, insurance and IT sign-offs** before any student uses a heated or powered machine.
 
 ---
 *Readiness Audit v1.0 — re-run this audit after adding CAD files and real quotes.*

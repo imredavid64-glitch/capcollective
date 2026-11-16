@@ -7,6 +7,46 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased] - School-readiness review
+
+Fixes from a school-adoption review (safety, privacy, legal, accuracy). Nothing here
+makes the kit professionally reviewed: the safety procedures, forms and privacy guidance
+are still drafts that need your own safety, legal, insurance and IT sign-off.
+
+### ⚠️ Action needed if you already deployed the firmware or database
+- **Supabase:** re-run `supabase_schema.sql`. It removes the old public-read policies on
+  student, sales and collection tables and adds a device-key insert policy. Set your own
+  device key in the policy first (the script stops if you forget).
+- **Radio Tower:** add `#define SECRET_DEVICE_KEY "..."` to your local `secrets.h`
+  (same value as in the Supabase policy) and re-flash.
+
+### 🔒 Privacy and security
+- Public leaderboard is anonymous by default; names need `SHOW_STUDENT_NAMES=true`.
+- Supabase: public read only on `cap_counts` and `impact_metrics`; inserts need a device key.
+- Removed unsupported compliance claims (FERPA/COPPA/GDPR, signed DPA, encrypted ESP-NOW,
+  locked bootloader) from `SECURITY.md`; the docs page now syncs from it.
+- New `34_DATA_PRIVACY_AND_STUDENT_DATA_GUIDE.md`; forms 18 to 20 (emergency treatment,
+  off-site, camera notice); Form 15 corrected; student codes in templates.
+
+### 🦺 Safety content
+- Added "draft, not professionally reviewed" notices and `[PENDING REVIEW]` markers.
+- Removed the incorrect "do not use water on plastic fires" and "N95 as vapor protection"
+  statements; replaced paper-shredder recommendations with plastic-rated shredders or
+  bought-in flake; reconciled supervision ratios; PET marked as outside the 200 C limit.
+
+### 🧰 CAD
+- Keychain mold: added the keyring core pin and socket, fixed the vent; printed version is a
+  fit check only. Collection box panels now close. Coaster frame border fixed; metal required.
+  DXF/STL re-exported with OpenSCAD 2021.01.
+
+### 📣 Claims and accuracy
+- Removed invented "pilot schools" results; unified impact targets as planning targets.
+- Corrected NGSS descriptions, CO2e attribution, km/miles, license page, and deck formatting.
+- Added `START_HERE.md` (60-minute path and go/no-go list); school PDF excludes maintainer
+  documents 00 and 33.
+
+---
+
 ## [1.1.0] - 2026-11-09
 
 Cleanup and finalization release. No new curriculum content; this pass makes the

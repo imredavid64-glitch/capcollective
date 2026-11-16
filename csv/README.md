@@ -22,6 +22,13 @@ in `03_COMMAND_CENTER_SHEETS.md` (File → Import → Replace current sheet).
 | `08_Curriculum_Tracker.csv` | Standards/lesson coverage tracker |
 | `reference/07_Budget_Finance.csv` | Combined five-section budget workbook (reference only) |
 
+## Student privacy
+
+`03_Student_Roles.csv` uses student codes (`S-001`, ...), not names. Keep the
+code-to-name list in a separate file your school approves, never publish the
+roster tab, and avoid subjective notes about individual students. See
+`34_DATA_PRIVACY_AND_STUDENT_DATA_GUIDE.md`.
+
 ## Notes
 
 - Keep the header row intact. The dashboard adapter matches column names such as

@@ -2,6 +2,8 @@
 ### Everything Needed to Safely Certify a Student Operator
 **The kit references "10-question quiz" and "certification cards" — here they are, fully written.**
 
+> **STATUS: Draft training material. Not professionally reviewed.** Certification under this pack is a school-level training record, **not** a legal or professional qualification. It does not replace local safety training requirements, your insurer's requirements, or manufacturer instructions. Have your safety lead review the content, the quiz answer keys and the temperature and ventilation figures before use. See the status notice at the top of `04_SAFETY_SOPS_AND_RISK_ASSESSMENT.md`.
+
 ---
 
 ## PART 1: TRAINING PATH (Recap & Detail)
@@ -16,7 +18,7 @@ ASSESSMENT: Quiz (80%) + Practical
 AWARD: Certification Card
 ```
 
-**Trainer:** Certified staff. **Ratio:** 1 trainer : 6 students max.
+**Trainer:** Certified staff. **Ratio:** 1 trainer : 4 students max at any powered machine (the same limit as doc 04); up to 1 : 6 for classroom modules with no machine in use.
 
 ---
 

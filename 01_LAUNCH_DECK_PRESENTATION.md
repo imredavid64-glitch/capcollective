@@ -93,8 +93,8 @@ STEP 5: REFINE      →  Laser cut / injection mold / 3D print filament
 ## SLIDE 9: EQUIPMENT TIERS — CHOOSE YOUR STARTING POINT
 | Tier | Cost | Equipment | Best For |
 |------|------|-----------|----------|
-| **Core** | $500-1,000 | Budget heat press, hand tools, PPE, DIY boxes, basic shredder | Primary schools, clubs, pilots |
-| **FabLab** | $2,500-5,000 | Auto-open press, 3D printer (Bambu/Prusa), Arduino sensors, GDPR shredder, basic CNC | Middle/High, makerspaces |
+| **Core** | $500-1,000 | Budget heat press, hand tools, PPE, DIY boxes, bought-in flake | Primary schools, clubs, pilots |
+| **FabLab** | $2,500-5,000 | Auto-open press, 3D printer (Bambu/Prusa), Arduino sensors, plastic-rated shredder, basic CNC | Middle/High, makerspaces |
 | **Center** | $10,000+ | Premium press, injection molder, Trotec laser, precision molds, ventilation | Tech schools, district hubs |
 
 **Presenter Notes:** Start Core. Scale up. Every tier produces real products.
@@ -181,8 +181,8 @@ STEP 5: REFINE      →  Laser cut / injection mold / 3D print filament
 
 ## SLIDE 17: SAFETY FIRST — NON-NEGOTIABLE
 **Every Tier, Every Grade**
-✅ **Ventilation:** Active exhaust (100+ CFM) or fume hood — MANDATORY
-✅ **PPE:** Heat-resistant gloves (500°F), safety goggles, VOC respirators (N95+)
+✅ **Ventilation:** Active exhaust or fume hood, airflow set and measured by a qualified person — MANDATORY
+✅ **PPE:** Heat-resistant gloves (500°F), safety goggles; respiratory protection only as your safety lead specifies
 ✅ **Temperature:** IR thermometer verify 140-180°C — NEVER exceed 200°C
 ✅ **Training:** Student certification before machine access (signed log)
 ✅ **Supervision:** 1 certified adult per 4 students at machines
@@ -207,11 +207,11 @@ STEP 5: REFINE      →  Laser cut / injection mold / 3D print filament
 |--------|----------|--------|-------------|
 | Caps Collected | ~1,000 | **10,000+** | Sensor + manual audit |
 | Waste Diverted | ~3 kg | **35+ kg** | Weight logs |
-| Economic Value | $5 | **$250+** | Product revenue |
+| Economic Value | $5 | **$500+** | Product revenue |
 | Student Participation | 5% | **80%** | Role sign-ups + hours |
-| CO₂e Avoided | ~1 kg | **15+ kg** | EPA WARM model |
+| CO₂e Avoided | ~1 kg | **65+ kg** | Estimate: ~1.9 kg CO₂e per kg of plastic diverted (check your region's factor) |
 
-**Presenter Notes:** These are conservative. Pilot schools hit 10k caps in 8 weeks.
+**Presenter Notes:** These are **planning targets set by the kit's designers, not measured results from earlier schools.** Weigh 100 caps at your own school to check the kg figures (the targets assume about 3.5 g per cap; typical caps are lighter) and set your own baseline before presenting numbers to funders.
 
 ---
 

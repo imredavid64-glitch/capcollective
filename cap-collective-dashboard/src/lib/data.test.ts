@@ -104,6 +104,29 @@ describe('sheet-backed fetchers', () => {
     expect(board[0].capsCollected).toBeGreaterThanOrEqual(board[1].capsCollected);
   });
 
+  it('hides real student names on the leaderboard by default', async () => {
+    mockFetch.mockResolvedValueOnce(
+      okCsv('Student Name,Grade,Role,Hours Logged,Caps Collected\nJane Doe,10,Member,5,500\nJohn Roe,9,Member,4,900')
+    );
+
+    const board = await fetchLeaderboard();
+    expect(board.map((b) => b.name)).toEqual(['Student 1', 'Student 2']);
+    expect(board[0].capsCollected).toBe(900);
+  });
+
+  it('shows names only when SHOW_STUDENT_NAMES=true', async () => {
+    vi.stubEnv('SHOW_STUDENT_NAMES', 'true');
+    try {
+      mockFetch.mockResolvedValueOnce(
+        okCsv('Student Name,Grade,Role,Hours Logged,Caps Collected\nJane Doe,10,Member,5,500')
+      );
+      const board = await fetchLeaderboard();
+      expect(board[0].name).toBe('Jane Doe');
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it('maps collection trend rows and ignores incomplete ones', async () => {
     mockFetch.mockResolvedValueOnce(
       okCsv('Date,Count,Weight (kg),Location\n2026-10-01,400,1.4,Cafeteria\n,,\n2026-10-08,450,1.6,Gym')

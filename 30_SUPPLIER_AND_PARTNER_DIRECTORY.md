@@ -9,7 +9,7 @@
 | Item | Suggested source | Notes |
 |---|---|---|
 | Heat press 8-in-1 | Industrial/office supply | Budget model is fine for HDPE sheets |
-| Paper shredder (for PLASTIC ONLY) | Heavy-duty office | Keep a dedicated machine, never mixed with paper |
+| Plastic shredder / granulator | Plastic-recycling equipment suppliers, Precious Plastic community builds | Must be plastic-rated with a guarded hopper and emergency stop. Office paper shredders cannot cut rigid caps. Get quotes |
 | Laser cutter (e.g., K40) | Fab lab supplier | Ventilation mandatory — see doc 04 |
 | Injection molder | Plastic recycling hobby kit | E.g., "Precious Plastic" style small molder |
 | Parchment paper rolls | Bulk grocery | Non-stick sheets for the press |

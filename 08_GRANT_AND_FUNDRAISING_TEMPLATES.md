@@ -47,7 +47,7 @@ In Year 1, [School Name] will engage [50-300] students, divert [10,000+] caps ([
 |---------|-----------------|-------------|
 | Caps diverted | 10,000+ units | IR sensor + manual audit |
 | Waste diverted | 35+ kg | Weekly weight logs |
-| CO₂e avoided | 65+ kg | EPA WARM model |
+| CO₂e avoided | 65+ kg | Estimate (~1.9 kg CO₂e per kg diverted; cite your regional factor) |
 | Students engaged | [50-300] | Role sign-ups |
 | Students certified | [25+] | Certification log |
 | Product revenue | $500+ | Command Center P&L |

@@ -182,6 +182,10 @@ NET                        $______
 - Label products honestly: "Made from recycled HDPE #2 collected at [School]."
 - Do not claim food-safety for items touching food/drink unless verified — sell **coasters/organizers**, not cups/plates, unless you clear it.
 - Comply with any **sales-tax** rules (schools often exempt — confirm).
+- **Who is the seller?** The school or district (or its registered PTA or foundation) is the legal seller, **not** students or an individual teacher. Agree this with your finance office before the first sale, and confirm tax or VAT, insurance, cash-handling rules and product-liability cover.
+- **Products for children:** keychains and small items sold to children can fall under toy or child-product safety rules in some places (small parts, chemical limits). Check your local rules before selling to young children.
+- **Customer data:** do not collect customer emails unless you need them, and keep them out of any public sheet or dashboard (`34_DATA_PRIVACY_AND_STUDENT_DATA_GUIDE.md`).
+- **Online platforms:** payment and marketplace services have their own seller terms (age limits, identity checks). Check them before listing products online.
 
 ---
 

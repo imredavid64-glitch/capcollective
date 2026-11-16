@@ -50,7 +50,7 @@ def add_text_box(slide, left, top, width, height, text, font_size=18, bold=False
     tf = txBox.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = text
+    p.text = str(text).replace("**", "")
     p.font.size = Pt(font_size)
     p.font.bold = bold
     p.font.name = font_name
@@ -69,7 +69,7 @@ def add_bullet_slide(slide, left, top, width, height, items, font_size=16, color
             p = tf.paragraphs[0]
         else:
             p = tf.add_paragraph()
-        p.text = item
+        p.text = str(item).replace("**", "")
         p.font.size = Pt(font_size)
         p.font.name = 'Calibri'
         p.space_after = spacing
@@ -88,7 +88,7 @@ def add_table(slide, left, top, width, height, rows, cols, data, header_color=No
     for row_idx, row_data in enumerate(data):
         for col_idx, cell_text in enumerate(row_data):
             cell = table.cell(row_idx, col_idx)
-            cell.text = str(cell_text)
+            cell.text = str(cell_text).replace("**", "")
             for paragraph in cell.text_frame.paragraphs:
                 paragraph.font.size = Pt(font_size)
                 paragraph.font.name = 'Calibri'
@@ -365,8 +365,8 @@ def create_teacher_pd_pptx(output_path):
                 '✅ No certification = no machine access. Ever.',
                 '✅ One certified adult per 4 students at powered machines',
                 '✅ Never exceed 200°C on any heating device',
-                '✅ Ventilation ALWAYS on before heating plastic (100+ CFM)',
-                '✅ PPE at all times: goggles, heat gloves (500°F), respirator (N95+), apron',
+                '✅ Ventilation ALWAYS on before heating plastic (airflow set by your safety lead)',
+                '✅ PPE at all times: goggles, heat gloves (500°F), apron; respiratory protection only as your safety lead specifies',
                 '✅ Stop immediately if burning smell, smoke, or grinding noise',
                 '✅ Hands NEVER in shredder hopper or press platen',
             ],
@@ -815,7 +815,7 @@ def create_grant_pitch_pptx(output_path):
                 ['Metric', 'Target', 'Measurement Method'],
                 ['Caps Collected', '10,000+', 'IR sensor + manual audit'],
                 ['Plastic Diverted', '35+ kg', 'Weight logs'],
-                ['CO₂e Avoided', '65+ kg', 'EPA WARM model'],
+                ['CO₂e Avoided', '65+ kg', 'Estimate (~1.9 kg CO₂e per kg; cite your factor)'],
                 ['Product Revenue', '$500+', 'POS + inventory tracking'],
                 ['Students Engaged', '80% participation', 'Role sign-ups + hours logged'],
                 ['Safety Certifications', '100% of machine operators', 'Quiz + practical demo'],
@@ -840,13 +840,13 @@ def create_grant_pitch_pptx(output_path):
             'table': [
                 ['Category', 'Item', 'Qty', 'Unit Cost', 'Total'],
                 ['Processing', 'Secabo TC5 Auto-Open Heat Press', '1', '$950', '$950'],
-                ['Processing', 'GDPR Shredder (5-8mm)', '1', '$800', '$800'],
+                ['Processing', 'Plastic-rated shredder (5-8mm; placeholder, get quotes)', '1', '$800', '$800'],
                 ['Fabrication', 'Bambu Lab A1 3D Printer', '1', '$299', '$299'],
                 ['Fabrication', 'Parametric Molds (Aluminum)', '3', '$150', '$450'],
                 ['IoT', 'ESP32-S3 CAM + Ultrasonic (Node 1)', '3', '$45', '$135'],
                 ['IoT', 'ESP32 + IR Beam-Break (Node 2)', '5', '$15', '$75'],
                 ['IoT', 'ESP32-S3 Radio Tower + Displays', '1', '$120', '$120'],
-                ['Safety', 'Ventilation (100 CFM inline fan + duct)', '1', '$300', '$300'],
+                ['Safety', 'Ventilation (inline fan + duct, sized by your safety lead)', '1', '$300', '$300'],
                 ['Safety', 'PPE Bundle (gloves, goggles, respirators, aprons)', '10 sets', '$25', '$250'],
                 ['Consumables', 'Parchment, sandpaper, cleaning, molds', '—', '—', '$300'],
                 ['Curriculum', 'Printed guides, worksheets, badges', '—', '—', '$200'],
@@ -882,7 +882,7 @@ def create_grant_pitch_pptx(output_path):
         {
             'title': 'Equity & Access — Every School Can Start',
             'bullets': [
-                'Core Tier ($500): Manual shredder, budget press, DIY boxes — works in any classroom',
+                'Core Tier ($500): Bought-in flake, budget press, DIY boxes — works in any classroom',
                 'No internet required: Paper logs → Google Sheets when available',
                 'Multilingual resources: Spanish, French, Mandarin translations in progress',
                 'Accessibility guide: Physical, sensory, language, economic adaptations (25_ACCESSIBILITY_GUIDE.md)',
@@ -920,7 +920,7 @@ def create_grant_pitch_pptx(output_path):
         {
             'title': 'Why Fund Cap Collective?',
             'bullets': [
-                '✅ Proven model: Pilot schools hit 10K caps in 8 weeks',
+                '✅ Clear targets: 10K caps and $500 revenue per semester (planning targets, to be measured)',
                 '✅ Student-led: Builds agency, not teacher workload',
                 '✅ Standards-aligned: Not an "add-on" — replaces/enhances existing units',
                 '✅ Revenue-generating: Unique among sustainability programs',
@@ -937,7 +937,7 @@ def create_grant_pitch_pptx(output_path):
                 '1. Site visit / virtual demo: open an issue at github.com/imredavid64-glitch/capcollective/issues',
                 '2. Pilot agreement: 1 semester, 1 school, full kit + support',
                 '3. Funding commitment: [Specific ask based on funder]',
-                '4. Launch date: Target [Month] 2024',
+                '4. Launch date: Target [Month] [Year]',
                 '5. Impact reporting: Monthly dashboards + semester report + annual audit',
             ],
             'type': 'bullets'

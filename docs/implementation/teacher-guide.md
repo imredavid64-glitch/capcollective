@@ -53,7 +53,7 @@ You need a room that satisfies ALL of these:
 | Requirement | Why | Minimum Spec |
 |-------------|-----|--------------|
 | **Ventilation** | Plastic off-gassing | Window + exhaust fan (100+ CFM) OR fume hood |
-| **Power** | Heat press + shredder draw | 1× 16A circuit (US: 20A), grounded |
+| **Power** | Heat press + shredder draw | Grounded circuit(s) sized by your electrician for the machines' rated loads (a single 120 V circuit may not run a press and a shredder together). GFCI/RCD protection, especially near the wash station. No daisy-chained extension cords |
 | **Water** | Washing station | Sink within 20m, or use basins |
 | **Surface** | Work tables | 3× tables, heat-resistant mats |
 | **Storage** | Caps, flakes, products | Lockable cabinets (chemicals/blades) |
@@ -64,12 +64,12 @@ You need a room that satisfies ALL of these:
 ## 1.4 Choosing Your Tier
 
 ### CORE ($500-1,000) — Start Here
-**Includes:** Budget heat press (Transmax/Microtec), hand tools, PPE, DIY wooden boxes, manual shredder.
+**Includes:** Budget heat press (Transmax/Microtec), hand tools, PPE, DIY wooden boxes, bought-in flake (add a plastic-rated shredder later).
 **Produces:** Coasters, simple sheets, keychains (basic).
 **Best for:** Primary schools, after-school clubs, pilots.
 
 ### FABLAB ($2,500-5,000) — Scale Up
-**Adds:** Auto-open press (Secabo TC5), Bambu Lab A1 / Prusa MK4S, Arduino sensor kits, GDPR shredder, basic CNC.
+**Adds:** Auto-open press (Secabo TC5), Bambu Lab A1 / Prusa MK4S, Arduino sensor kits, plastic-rated shredder, basic CNC.
 **Produces:** Full product line + custom molds + 3D filament.
 **Best for:** Middle/High, makerspaces, STEM academies.
 
@@ -308,11 +308,13 @@ Rotate every **2 weeks** so all students experience multiple roles.
 
 # CHAPTER 4: EQUIPMENT & SAFETY (Before Equipment Arrives)
 
+> **Draft, not professionally reviewed.** The safety, ventilation, electrical and PPE figures in this chapter and in `04_SAFETY_SOPS_AND_RISK_ASSESSMENT.md` are the authors' starting points. Have your safety lead, fire authority and insurer review them for your room before any student uses a heated or powered machine.
+
 ## 4.1 Procurement Quick Reference
 | Equipment | Budget | Mid-Range | Premium |
 |-----------|--------|-----------|---------|
 | **Heat Press** | Transmax/Microtec | Secabo TC5 | Stahls Hotronix |
-| **Shredder** | Fellowes 99Ci | Bonsaii C266-B | SDS Industrial |
+| **Shredder** | None yet: buy ready-made flake | Plastic-rated shredder (get quotes) | Industrial plastic shredder/granulator |
 | **3D Printer** | Bambu A1 Mini | Flashforge 5M Pro | Prusa MK4S |
 | **Laser** | — | — | Trotec Speedy |
 | **Injection** | — | SDS Injection Mini 2 | SDS/Professional |
@@ -327,7 +329,11 @@ Rotate every **2 weeks** so all students experience multiple roles.
 - **Spain:** "Descuento educativo"
 - **Universal:** "Educational pricing" / "VAT-exempt" / "B2B quote"
 
+> **Shredders:** Office paper shredders (such as the Fellowes and Bonsaii models listed in earlier versions of this kit) are **not** suitable for rigid plastic caps. Use a plastic-rated machine with a guarded hopper and an emergency stop. Plastic-rated shredders usually cost far more than office paper shredders, so re-check your budget with real quotes. A Core-tier program can start with bought-in flake and add a shredder later.
+
 ## 4.3 Ventilation Requirements
+> **[PENDING REVIEW]** These airflow figures are rough starting points with no room-size basis. Have a qualified person (facilities or EHS) set the required air changes for your room, measure the result, and record it in your space assessment.
+
 | Space Type | Minimum | Recommended |
 |------------|---------|-------------|
 | Classroom | 100 CFM exhaust | 200 CFM + HEPA |
@@ -337,7 +343,7 @@ Rotate every **2 weeks** so all students experience multiple roles.
 ## 4.4 PPE Checklist (Per Student at Machines)
 - [ ] Safety goggles (ANSI Z87.1)
 - [ ] Heat-resistant gloves (rated 500°F / 260°C)
-- [ ] VOC respirator (N95 minimum; P100 for frequent use)
+- [ ] Respiratory protection only as specified by your safety lead (an N95 stops particles, not vapors; see the respirator note in doc 04)
 - [ ] Closed-toe shoes
 - [ ] Hair tied back, no loose sleeves
 - [ ] No dangling jewelry
@@ -440,7 +446,7 @@ See Launch Deck Slide 27. Every batch gets a QC sheet (Appendix C).
 The included Google Sheets workbook auto-calculates:
 - Running totals (caps, weight, value)
 - Diversion rate (% of caps kept from landfill)
-- CO₂e avoided (EPA WARM conversion)
+- CO₂e avoided (planning estimate; see 6.5)
 - Participation % and leaderboards
 
 **See `03_COMMAND_CENTER_SHEETS.md` for full structure.**
@@ -491,7 +497,8 @@ IR Sensor on chute opposite a small IR LED (or use reflective)
 ## 6.5 CO₂e Calculation
 ```
 CO₂e avoided = (mass of HDPE diverted in kg) × 1.9 kg CO₂e/kg
-Source: EPA WARM model (conservative estimate for HDPE recycling vs landfill)
+Planning estimate only. Published factors vary by method and region (for example the EPA WARM tool).
+Look up the current factor for your region and cite it before reporting to funders.
 ```
 *Example: 35 kg diverted × 1.9 = 66.5 kg CO₂e avoided ≈ 165 miles not driven.*
 

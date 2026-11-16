@@ -159,7 +159,9 @@ Replace every placeholder URL with your own deployment once it is live.
 ---
 
 ## PRIVACY & SAFETY (IT-facing)
-- Public dashboard = **aggregates only** (counts, weights, %). Never names.
+- Public dashboard = **aggregates only** (counts, weights, %). Never names. The Next.js dashboard enforces this by default: its leaderboard shows "Student 1, Student 2, ..." unless you set `SHOW_STUDENT_NAMES=true`, which you should do only with family consent and IT approval.
+- A published Google Sheet is readable by anyone with the link. Publish only tabs with no personal data, and use student codes (not names) in the Student Roles tab.
+- See `34_DATA_PRIVACY_AND_STUDENT_DATA_GUIDE.md` for the full IT checklist.
 - Internal sheets with student data = access-controlled.
 - Sensor payloads contain no personal data.
 - Everything can run **offline** (manual counting) if IT declines network access.

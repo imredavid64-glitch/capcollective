@@ -2,6 +2,21 @@
 ### Standard Operating Procedures for All Machines & Processes
 **Version 1.0 | Mandatory reading before any student machine access**
 
+> **STATUS: Draft procedures. Not professionally reviewed.**
+> These procedures were written by the kit's authors. They have **not** been reviewed by a
+> safety professional, a fire authority or an insurer. They are a starting point, not a
+> substitute for your local regulations, your school's safety policies, the machine
+> manufacturers' manuals or your insurer's requirements.
+>
+> **Before any student uses a heated or powered machine:**
+> 1. Have your school's safety/EHS lead, or a qualified fire-safety and ventilation
+>    professional, review this document and the room.
+> 2. Get your insurer's written approval.
+> 3. Have trained adults test every machine first and record the settings that work.
+> 4. Confirm your local rules on minors using this equipment.
+>
+> Items marked **[PENDING REVIEW]** are the ones most likely to need changes.
+
 ---
 
 ## SECTION 1: GENERAL SAFETY PRINCIPLES
@@ -26,8 +41,10 @@
 | Laser | ☐ | — | ☐ | — | — |
 | Sander/Saw | ☐ | — | ☐ | ☐ | ☐ |
 
+**Respiratory protection — [PENDING REVIEW]:** Do not issue respirators to students until your safety lead or regulator confirms what is required and whether minors may wear them (many jurisdictions require fit-testing and medical clearance). A dust mask or N95 stops particles, **not** fumes or vapors. The control for fumes is to capture them at the source and ventilate the room, and to stop work if you smell burning, not to rely on masks.
+
 ### 1.3 Emergency Procedures
-**FIRE:** Activate fire blanket/CO₂ extinguisher. Do NOT use water on plastic fires. Evacuate. Call emergency services.
+**FIRE:** Evacuate everyone and call emergency services. Only trained adults may use an extinguisher, and only the type your fire authority specifies for this room. **[PENDING REVIEW]** Agree the extinguisher type and any fire blanket with your fire authority and write it here.
 **BURN:** Cool with running water 10+ min. Do not pop blisters. Report to first aider.
 **CUT:** Apply pressure, elevate, seek first aid. Deep cuts → emergency services.
 **FUME/HEADACHE:** Turn off machine, evacuate room, ventilate 15 min, report.
@@ -47,7 +64,7 @@ Every incident (near-miss or actual) logged within 24 hours using the form in Ap
 ▟▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▟
 ```
 **BEFORE (each session):**
-1. Confirm ventilation is ON (feel airflow, check fan running)
+1. Confirm ventilation is ON (check the fan is running and the airflow check your safety lead specified. **[PENDING REVIEW]** Replace "feel airflow" with a measured check once the required air changes for your room are set)
 2. Don goggles, gloves, respirator, apron
 3. Check cord, plug, no damage
 4. Verify IR thermometer reads room temp
@@ -82,9 +99,11 @@ Every incident (near-miss or actual) logged within 24 hours using the form in Ap
 ▌  SHREDDER — OPERATOR PROCEDURE                      ▐
 ▟▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▟
 ```
+> **Requirements [PENDING REVIEW]:** This SOP assumes a **purpose-built plastic shredder** with a fixed, guarded hopper, an emergency stop and a way to isolate and lock off power. Do **not** use an office paper shredder: it cannot cut rigid caps and will jam or be damaged. Noise, dust and micro-plastic controls and age limits are not yet specified here. Set them with your safety lead.
+
 **BEFORE:**
 1. Don goggles, ear protection, apron
-2. Clear blades of residual plastic
+2. Clear blades of residual plastic (power off and isolated first)
 3. Check emergency stop button works
 4. Verify catch bin is empty
 
@@ -92,7 +111,7 @@ Every incident (near-miss or actual) logged within 24 hours using the form in Ap
 1. Toggle motor — verify correct rotation
 2. **Feed slowly** — a few caps at a time
 3. NEVER use hands to push material — use the plunger
-4. If motor stalls → stop → reverse → clear → restart
+4. If motor stalls → stop → switch off and isolate power → clear → restart
 5. Target flake size: 5-8mm
 6. Sieve through mesh screen
 
@@ -118,10 +137,12 @@ Every incident (near-miss or actual) logged within 24 hours using the form in Ap
 ---
 
 ### 2.4 LASER CUTTER SOP (Center tier)
-**BEFORE:** Extract ventilation ON. Fire extinguisher within reach. Know material (recycled plastic only — no PVC!).
+> **[PENDING REVIEW]:** Laser manufacturers generally advise against cutting polyethylene and polypropylene (HDPE/PP): they melt, burn and give poor cuts. Use the laser only on materials its manufacturer approves, in an enclosed machine with extraction, and get your safety lead's written approval before any student use. If you are unsure, do not laser-cut the recycled sheet: use other methods (saw, CNC, trimming) or other materials.
+
+**BEFORE:** Extract ventilation ON. Fire extinguisher within reach (type per your fire authority). Know material (no PVC, ever; only materials the laser maker approves).
 **OPERATION:**
 1. Focus beam on sheet surface
-2. Set LOW power / HIGH speed for recycled plastic (prevents flaring)
+2. Set power and speed per the manufacturer's settings for the approved material
 3. **NEVER leave laser unattended while cutting**
 4. Watch for flame; pause if ignited
 **⚠️ NEVER:** Cut unknown plastics (PVC releases chlorine gas). Run unattended.
@@ -144,7 +165,7 @@ Every incident (near-miss or actual) logged within 24 hours using the form in Ap
 | HDPE | #2 | 130°C | ✅ YES (primary) |
 | PP | #5 | 160°C | ✅ YES |
 | LDPE | #4 | 110°C | ✅ YES (advanced) |
-| PET | #1 | 260°C | ⚠️ Advanced only |
+| PET | #1 | 260°C | ❌ Not covered (needs more than this kit's 200°C limit) |
 | PVC | #3 | — | ❌ NEVER (toxic fumes) |
 | PS | #6 | — | ❌ Avoid |
 | PLA (3D) | — | 180°C | ✅ For filament only |
@@ -160,8 +181,8 @@ Every incident (near-miss or actual) logged within 24 hours using the form in Ap
 ### 3.3 Temperature Limits
 | Threshold | Action |
 |-----------|--------|
-| HDPE 140°C | Normal |
-| PP 170°C | Normal |
+| HDPE 140°C | Starting value (**[PENDING REVIEW]**: confirm by adult test) |
+| PP 170°C | Starting value (**[PENDING REVIEW]**: confirm by adult test) |
 | **200°C** | **ABSOLUTE MAX — never exceed** |
 | >200°C | Shut down, ventilate, report |
 
@@ -170,6 +191,8 @@ Every incident (near-miss or actual) logged within 24 hours using the form in Ap
 ## SECTION 4: RISK ASSESSMENT MATRIX
 
 ### 4.1 Completed Risk Register
+> **[PENDING REVIEW]** The likelihood, severity and residual ratings below are the authors' estimates. Every residual risk is rated Low on the assumption that all listed controls are actually in place and working. Re-rate each line with your own safety lead for your room, equipment and age group.
+
 | Ref | Hazard | Who | L | S | Risk | Controls | Residual |
 |-----|--------|-----|---|---|------|----------|----------|
 | R1 | Burns from press/molder | Students | Med | High | **HIGH** | Gloves, temp monitor, no-touch rule, supervision, IR thermo | Low |
@@ -257,4 +280,4 @@ Signatures: ________________ (Reporter)  ________________ (Program Lead)
 ```
 
 ---
-*Safety SOPs v1.0 — Review with legal/insurance before launch. Adapt to local regulations.*
+*Safety SOPs v1.0 — Draft. Not professionally reviewed. Review with your safety lead, fire authority, legal and insurer before launch, and adapt to local regulations.*

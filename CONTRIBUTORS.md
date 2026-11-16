@@ -50,9 +50,9 @@ Any merged PR: typo fixes, small improvements, issue reports, testing
 
 ---
 
-## Pilot Schools (Founding Implementers)
+## Schools Using the Kit
 
-*Schools that ran the first pilots and provided critical feedback*
+*Schools that run the kit and share what they learned. Add your school by opening a pull request; the row below is a placeholder, not a real school.*
 
 | School | Location | Tier | Year |
 |--------|----------|------|------|
@@ -79,7 +79,7 @@ Any merged PR: typo fixes, small improvements, issue reports, testing
 - **Arduino & ESP32 Communities** — For firmware libraries and examples
 - **Supabase Team** — For the realtime backend platform
 - **Vercel** — For free hosting for educational projects
-- **All Pilot Teachers & Students** — For testing, breaking, and improving everything
+- **Every teacher and student who tries the kit** — For testing, breaking, and improving everything
 
 ---
 

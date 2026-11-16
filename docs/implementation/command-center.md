@@ -183,13 +183,15 @@ K-2 | Sorting | What Are Plastic Caps? | K-ESS3-3, 2-PS1-1 | 45 min | Cap pile, 
 
 | A | B | C | D | E | F | G | H | I | J |
 |---|---|---|---|---|---|---|---|---|---|
-| Student Name | Grade | Role(s) | Shift | Safety Cert? | Shredder Cert? | Press Cert? | Laser Cert? | Hours Logged | Notes |
+| Student Code | Grade | Role(s) | Shift | Safety Cert? | Shredder Cert? | Press Cert? | Laser Cert? | Hours Logged | Notes |
+
+**Privacy:** use a student code (for example `S-001`) in this tab, not a full name, and keep the code-to-name list in a separate school-approved file. Never publish this tab. Avoid subjective notes about students. See `34_DATA_PRIVACY_AND_STUDENT_DATA_GUIDE.md`.
 
 **Sample rows:**
 ```
-Alex M. | 7 | Collection Captain | Mon | Yes | No | No | No | 12 | Natural leader
-Jordan T. | 8 | Shredder Op | Wed | Yes | Yes | No | No | 8 | 
-Sam R. | 10 | Data Analyst | Fri | Yes | Yes | Yes | Yes | 20 | Builds dashboard
+S-001 | 7 | Collection Captain | Mon | Yes | No | No | No | 12 | 
+S-002 | 8 | Shredder Op | Wed | Yes | Yes | No | No | 8 | 
+S-003 | 10 | Data Analyst | Fri | Yes | Yes | Yes | Yes | 20 | 
 ```
 
 **Certification values:** Yes / No / Pending

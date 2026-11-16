@@ -87,6 +87,23 @@
 | F5 | Every `@capcollective.org` address (support@, security@, conduct@, …) bounces — the domain has no MX records | High | **Fixed** — all addresses replaced with `davidimrekatai@gmail.com`, GitHub Issues, or Discord links |
 | F6 | GitHub Sponsors not enabled on the profile, so the Sponsor button and `FUNDING.yml` do nothing | Medium | **Fixed** — `.github/FUNDING.yml` is disabled (commented template) until Sponsors is actually enabled |
 
+## G. School-readiness review (post v1.1.0)
+
+| # | Gap | Severity | Status |
+|---|-----|----------|--------|
+| G1 | Safety text that was not reviewed: fire guidance said not to use water, N95 listed as vapor protection, no professional-review notice | Critical | **Fixed in text** — wrong instructions replaced by "per your fire authority / safety lead" and a visible draft notice added. **Open:** the content still needs review by a qualified person |
+| G2 | Office paper shredders recommended for rigid plastic caps | High | **Fixed** — replaced with "plastic-rated shredder or bought-in flake" across guides, CSV and deck. **Open:** real plastic-shredder quotes and budgets |
+| G3 | Ventilation, temperature set-points, risk ratings and laser guidance unverified | High | **Flagged** `[PENDING REVIEW]`. **Open:** adult test runs and professional review |
+| G4 | Supabase public read on student/customer tables; inline guide SQL had no RLS; firmware insert would fail or could be forged | High | **Fixed** — public read only on aggregate tables, device-key insert policy, single schema, dashboard column fixed. **Open:** end-to-end test against a real Supabase project |
+| G5 | False compliance claims (FERPA/COPPA/GDPR, DPA signed, encrypted ESP-NOW, locked bootloader) | High | **Fixed** — `SECURITY.md` rewritten, docs page now synced from it. New `34_DATA_PRIVACY_AND_STUDENT_DATA_GUIDE.md` |
+| G6 | Public leaderboard showed student names; templates used realistic names | High | **Fixed** — anonymous by default (`SHOW_STUDENT_NAMES`), student codes in templates |
+| G7 | Invented pilot results; deck and README targets disagreed | High | **Fixed** — pilot claims removed, targets unified as planning targets |
+| G8 | Keychain mold geometry broken; box panels did not close; coaster frame material unsafe/unspecified | High | **Fixed** — geometry corrected and re-exported with OpenSCAD 2021.01; material warnings added. **Open:** print/cut trial pieces |
+| G9 | Forms lacked emergency-treatment, off-site and camera notice; Form 15 contradicted the cameras | Medium | **Fixed** — Forms 18 to 20 added, Form 15 corrected. **Open:** legal review |
+| G10 | License page contradicted `LICENSE` and claimed trademarks, patents, export class | Medium | **Fixed** — page now matches the MIT `LICENSE`. **Decision for the owner:** keep MIT everywhere or add a separate content license |
+| G11 | NGSS code descriptions wrong; unverified "EPA WARM" attribution; km/miles mix-up | Medium | **Fixed** |
+| G12 | No one-hour entry point; stray Freebuff emails; maintainer docs inside school PDF | Medium | **Fixed** — `START_HERE.md`, emails removed, PDF excludes docs 00 and 33 |
+
 ## Recommended next actions (remaining)
 
 1. **Vercel (B6):** if you want a hosted dashboard, set Root Directory

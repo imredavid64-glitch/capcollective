@@ -119,6 +119,7 @@ Then edit `secrets.h`:
 #define SECRET_WIFI_PASS "YourWiFiPassword"
 #define SECRET_SB_URL    "https://your-project.supabase.co"
 #define SECRET_SB_ANON   "your-anon-key"
+#define SECRET_DEVICE_KEY "your-long-random-device-key"   // must match the Supabase insert policy
 ```
 
 `secrets.h` is listed in `.gitignore` — verify with `git status` that it does
@@ -214,7 +215,7 @@ supabase functions deploy dashboard --no-verify-jwt
 |-------|----------|
 | ESP-NOW not receiving | Verify same `RADIO_CHANNEL` on all devices; check Tower MAC |
 | Camera init fails | Ensure PSRAM enabled; check pin definitions match board |
-| Supabase upload fails | Check WiFi credentials; verify anon key; check table permissions |
+| Supabase upload fails | Check WiFi credentials; verify the anon key and that `SECRET_DEVICE_KEY` matches the key in the Supabase insert policy |
 | TFT/OLED not showing | Verify SPI/I2C pins; check display driver initialization |
 | SD card not mounting | Check SD_MMC pins; format as FAT32; try different card |
 

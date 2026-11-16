@@ -142,16 +142,27 @@ export async function fetchLeaderboard(): Promise<StudentLeaderboardEntry[]> {
   }
   
   return data
-    .filter(row => row['Student Name'] || row['Name'])
+    .filter(row => row['Student Code'] || row['Student Name'] || row['Name'])
     .map(row => ({
-      name: row['Student Name'] || row['Name'] || 'Anonymous',
+      name: row['Student Code'] || row['Student Name'] || row['Name'] || 'Anonymous',
       grade: row['Grade'] || 'N/A',
       role: row['Role'] || row['Roles'] || 'Member',
       hours: parseFloat(row['Hours Logged'] || row['Hours'] || '0'),
       capsCollected: parseInt(row['Caps Collected'] || row['Caps_Collected'] || '0'),
     }))
     .sort((a, b) => b.capsCollected - a.capsCollected)
-    .slice(0, 10);
+    .slice(0, 10)
+    .map((entry, index) => ({
+      ...entry,
+      name: leaderboardLabel(entry.name, index),
+    }));
+}
+
+// Student names are NOT shown on the public leaderboard unless the school opts in
+// with SHOW_STUDENT_NAMES=true (server-side env var), after confirming it has
+// family consent and approval from its data-protection officer.
+function leaderboardLabel(name: string, index: number): string {
+  return process.env.SHOW_STUDENT_NAMES === 'true' ? name : `Student ${index + 1}`;
 }
 
 export async function fetchSensorData(): Promise<SensorDataPoint[]> {
@@ -240,14 +251,14 @@ function getMockProductMix(): ProductData[] {
 
 function getMockLeaderboard(): StudentLeaderboardEntry[] {
   return [
-    { name: 'Alex Chen', grade: '11', role: 'Data Analyst', hours: 42, capsCollected: 2340 },
-    { name: 'Maria Rodriguez', grade: '10', role: 'Collection Captain', hours: 38, capsCollected: 1980 },
-    { name: 'James Kim', grade: '9', role: 'Press Operator', hours: 35, capsCollected: 1650 },
-    { name: 'Priya Patel', grade: '11', role: 'Design Engineer', hours: 40, capsCollected: 1520 },
-    { name: 'Sam Thompson', grade: '8', role: 'Shredder Operator', hours: 28, capsCollected: 1200 },
-    { name: 'Emma Wilson', grade: '7', role: 'Wash Station Lead', hours: 25, capsCollected: 980 },
-    { name: 'Carlos Mendez', grade: '10', role: 'Business Manager', hours: 30, capsCollected: 870 },
-    { name: 'Aisha Johnson', grade: '9', role: 'Quality Control', hours: 22, capsCollected: 760 },
+    { name: 'Student 1', grade: '11', role: 'Data Analyst', hours: 42, capsCollected: 2340 },
+    { name: 'Student 2', grade: '10', role: 'Collection Captain', hours: 38, capsCollected: 1980 },
+    { name: 'Student 3', grade: '9', role: 'Press Operator', hours: 35, capsCollected: 1650 },
+    { name: 'Student 4', grade: '11', role: 'Design Engineer', hours: 40, capsCollected: 1520 },
+    { name: 'Student 5', grade: '8', role: 'Shredder Operator', hours: 28, capsCollected: 1200 },
+    { name: 'Student 6', grade: '7', role: 'Wash Station Lead', hours: 25, capsCollected: 980 },
+    { name: 'Student 7', grade: '10', role: 'Business Manager', hours: 30, capsCollected: 870 },
+    { name: 'Student 8', grade: '9', role: 'Quality Control', hours: 22, capsCollected: 760 },
   ];
 }
 

@@ -48,7 +48,7 @@
 ---
 
 ## SLIDE 18-19: TIMELINE & METRICS
-**Say:** "Eighteen weeks. Launch, build, process, product, market, scale. By the end of one semester, we're targeting ten thousand caps diverted, eighty percent student participation, and five hundred dollars in revenue. Those aren't aspirational — they're based on what pilot schools actually achieved."
+**Say:** "Eighteen weeks. Launch, build, process, product, market, scale. By the end of one semester, we're targeting ten thousand caps diverted, eighty percent student participation, and five hundred dollars in revenue. These are planning targets, not guarantees — we'll measure our own baseline in the first month and adjust them."
 
 ---
 

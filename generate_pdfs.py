@@ -41,9 +41,12 @@ REPO_URL = "https://github.com/imredavid64-glitch/capcollective"
 DOCS_URL = "https://imredavid64-glitch.github.io/capcollective"
 VERSION = "v1.1.0"
 
-# The practical implementation kit: the 00-33 guides plus the firmware guide.
+# The school-facing implementation kit: START_HERE, guides 01-32 and 34, plus the
+# firmware guide. Guides 00 (readiness audit) and 33 (remaining gaps / technical
+# debt) are maintainer documents and are intentionally left out of the school PDF.
 KIT_DOCUMENTS = [
-    *(f"{n:02d}_" for n in range(0, 34)),
+    "START_HERE",
+    *(f"{n:02d}_" for n in [*range(1, 33), 34]),
 ]
 
 SKIP_PREFIXES = ("README", "CHANGELOG", "RELEASE_NOTES", "CONTRIBUTING",

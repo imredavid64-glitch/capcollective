@@ -14,3 +14,4 @@
 
 #define SECRET_SB_URL  "https://ci-placeholder.supabase.co"
 #define SECRET_SB_ANON "CI_PLACEHOLDER_ANON_KEY"
+#define SECRET_DEVICE_KEY "CI_PLACEHOLDER_DEVICE_KEY"

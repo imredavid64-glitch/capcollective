@@ -14,6 +14,11 @@
 
 ---
 
+## ⏱️ ONLY HAVE AN HOUR? READ [START_HERE.md](START_HERE.md)
+It gives a 60-minute reading path and a go/no-go list. **Status:** the safety procedures, forms and privacy guidance are drafts that have **not** been reviewed by a safety professional, insurer or lawyer. Get that review before any student uses a heated or powered machine. The impact figures are planning targets, not measured results.
+
+---
+
 ## WHAT IS THIS KIT?
 This is a **complete implementation kit** for bringing the Cap Collective circular recycling program into any school. Students collect HDPE bottle caps, process them through a safe 5-step workflow (Collect → Clean → Shred → Melt → Refine), and manufacture valuable products — all while learning STEM, entrepreneurship, and environmental stewardship.
 
@@ -47,7 +52,7 @@ Everything you need is here: presentations, guides, spreadsheets, safety docs, c
 | 12 | `12_SCHOOL_BUYIN_AND_APPROVAL_PLAYBOOK.md` | Stakeholder map, approvals, insurance, IT, scripts | Program lead, admin |
 | 13 | `13_PROCUREMENT_PAYMENT_AND_FINANCE_PLAYBOOK.md` | Requisitions, POs, invoices, grants, vendors, receiving | Program lead, finance |
 | 14 | `14_ASSET_CAD_AND_TOOLS_INDEX.md` | Physical tools + all digital/CAD assets index | Everyone |
-| 15 | `15_FORMS_AND_PERMISSIONS_PACK.md` | 17 ready-to-use forms & permissions | Program lead |
+| 15 | `15_FORMS_AND_PERMISSIONS_PACK.md` | 20 ready-to-use forms & permission templates | Program lead |
 | 16 | `16_WEBSITE_AND_DASHBOARD_DEPLOYMENT.md` | Stand up the live dashboard/site (no code) | Data analyst, IT |
 | 17 | `17_CERTIFICATION_AND_TRAINING_PACK.md` | Safety quizzes, answer keys, cert cards, video scripts | Trainers, safety |
 | 18 | `18_LESSON_PLAN_LIBRARY.md` | 12 full teachable lesson plans (4 grade bands) | Teachers |
@@ -66,6 +71,8 @@ Everything you need is here: presentations, guides, spreadsheets, safety docs, c
 | 31 | `31_TRAIN_THE_TRAINER_AND_AMBASSADOR_PROGRAM.md` | Student-as-trainer certification + ambassadors | Everyone |
 | 32 | `32_DIGITAL_PRODUCTS_AND_ONLINE_STORE.md` | Online store, digital goods, compliance, batches | Store managers |
 | 33 | `33_REMAINING_GAPS_AND_TECHNICAL_DEBT.md` | Remaining technical gaps + recommended next actions | Maintainers |
+| 34 | `34_DATA_PRIVACY_AND_STUDENT_DATA_GUIDE.md` | Student data, third-party services, cameras, retention, IT checklist | IT, program lead |
+| — | `START_HERE.md` | 60-minute reading path + go/no-go list before any machine use | Teachers, principals |
 | — | `FIRMWARE_AND_IOT_GUIDE.md` | Complete ESP32/ESP32-S3 IoT firmware & integration guide | FabLab+, data leads |
 | — | `OVERVIEW.md` | One-page program overview | Everyone |
 | — | `CAP_COLLECTIVE_SCHOOL_KIT_MASTER_PLAN.md` | Build/roadmap plan for the kit itself | Maintainers |
@@ -253,7 +260,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute, and [CODE_OF_CONDU
 - **Arduino & ESP32 Communities** — Firmware libraries and examples
 - **Supabase Team** — Realtime backend platform
 - **Vercel** — Free hosting for educational projects
-- **All Pilot Teachers & Students** — For testing, breaking, and improving everything
+- **Every teacher and student who tries the kit** — For testing, breaking, and improving everything
 
 ---
 

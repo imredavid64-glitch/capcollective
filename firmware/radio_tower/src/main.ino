@@ -26,6 +26,7 @@ static const char* WIFI_SSID = SECRET_WIFI_SSID;
 static const char* WIFI_PASS = SECRET_WIFI_PASS;
 static const char* SB_URL    = SECRET_SB_URL;
 static const char* SB_ANON   = SECRET_SB_ANON;
+static const char* DEVICE_KEY = SECRET_DEVICE_KEY;   // shared secret checked by the Supabase insert policy
 
 // Optional compile-time override, e.g. from platformio.ini build_flags.
 #ifndef SUPABASE_UPLOAD_ENABLED
@@ -573,6 +574,7 @@ void pumpUploads() {
   http.addHeader("Content-Type", "application/json");
   http.addHeader("apikey", SB_ANON);
   http.addHeader("Authorization", String("Bearer ") + SB_ANON);
+  http.addHeader("x-device-key", DEVICE_KEY);   // the anon key alone cannot insert
   http.addHeader("Prefer", "return=minimal");
   code = http.POST(json);
   http.end();

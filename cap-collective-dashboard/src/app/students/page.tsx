@@ -30,7 +30,7 @@ export default async function StudentsPage() {
       <div className="mb-8">
         <h1 className="text-3xl sm:text-4xl font-display font-bold text-gray-900 tracking-tight">Students</h1>
         <p className="mt-2 text-lg text-gray-600 max-w-2xl">
-          Participation, logged hours, and caps collected. Roles rotate each quarter so every student can lead.
+          Participation, logged hours, and caps collected. Roles rotate each quarter so every student can lead. Student names are hidden by default to protect privacy.
         </p>
       </div>
 
@@ -41,7 +41,7 @@ export default async function StudentsPage() {
           <Leaderboard
             data={data.leaderboard}
             title="Top Student Collectors"
-            description="Ranked by caps collected this semester"
+            description="Ranked by caps collected this semester (anonymous unless your school opts in to showing names)"
             maxEntries={10}
             showHours
           />

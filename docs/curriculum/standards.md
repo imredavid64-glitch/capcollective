@@ -4,7 +4,9 @@ title: Curriculum Standards Mapping
 
 # Cap Collective — Curriculum & Standards Mapping
 ### Full Standards Crosswalk + Assessment Rubrics
-**Aligns to NGSS, Common Core, IB MYP/DP, and adaptable to any national curriculum**
+**Suggested alignment to NGSS, Common Core and IB MYP/DP, adaptable to other national curricula**
+
+> This is the authors' suggested mapping, not an official or certified alignment. NGSS and Common Core are the work of their own organizations. Check each code against the official text and your own state or national standards before you cite it in a lesson plan, report or grant.
 
 ---
 
@@ -23,11 +25,11 @@ title: Curriculum Standards Mapping
 | **MS-PS1-3** | Synthetic materials impact on society | Life Cycle Assessment research | LCA report |
 | **MS-ETS1-1** | Define criteria & constraints | Product design constraints | Design doc |
 | **MS-ETS1-2** | Evaluate competing design solutions | Mold design comparison | Evaluation matrix |
-| **MS-ETS1-4** | Develop a model of a system | Full workflow map | System diagram |
+| **MS-ETS1-4** | Develop a model to generate data for iterative testing and improvement of a design | Model a press cycle, test, and refine | Test data + model |
 | **MS-LS2-5** | Evaluate solutions for ecosystem | Marine debris impact study | Argument essay |
 | **HS-PS2-6** | Communicate material properties | Polymer science presentation | Presentation |
-| **HS-ETS1-3** | Optimize a design solution | Production efficiency study | Optimization report |
-| **HS-ESS3-4** | Evaluate resource management | Circular economy policy | Policy brief |
+| **HS-ETS1-3** | Evaluate a solution against prioritized criteria and trade-offs | Production efficiency study | Evaluation report |
+| **HS-ESS3-4** | Evaluate or refine a technological solution that reduces human impact on natural systems | Circular economy solution | Evaluation brief |
 
 ---
 
@@ -81,7 +83,7 @@ title: Curriculum Standards Mapping
 | Subject | Link |
 |---------|------|
 | **DP ESS** | Topic 8: Human systems & resource use; IA on recycling |
-| **DP Chemistry** | Polymer chemistry, MS-PS1, functional groups |
+| **DP Chemistry** | Polymer chemistry, functional groups |
 | **DP Business** | Operations mgmt, marketing, finance (P&L), break-even |
 | **DP CAS** | All three strands: Creativity (design), Activity (production), Service (community) |
 | **DP Math** | Statistics, modeling, optimization |

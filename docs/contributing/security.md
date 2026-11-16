@@ -1,330 +1,114 @@
+---
+title: Security Policy
+---
+
 # Security Policy
 
 ## Supported Versions
 
-We provide security updates for the following versions:
+We take security seriously. The following versions of Cap Collective are currently supported with security updates:
 
-| Version | Supported | End of Life |
-|---------|-----------|-------------|
-| Dashboard (main branch) | ✅ Yes | Rolling |
-| Dashboard (v1.x) | ✅ Yes | TBD |
-| Firmware (main) | ✅ Yes | Rolling |
-| Firmware (stable tags) | ✅ Yes | 2 years |
-| Documentation | ✅ Yes | Rolling |
-
-**Always use the latest stable release for production deployments.**
-
----
+| Version | Supported          |
+| ------- | ------------------ |
+| 1.x.x   | ✅ Yes             |
+| < 1.0   | ❌ No              |
 
 ## Reporting a Vulnerability
 
-**DO NOT open a public GitHub issue for security vulnerabilities.**
+**Please do NOT report security vulnerabilities through public GitHub issues.**
 
-### Report Privately
-**Email:** davidimrekatai@gmail.com
+Instead, please report them via email to **davidimrekatai@gmail.com** (or through GitHub's private vulnerability reporting).
 
-**Include:**
-- Description of the vulnerability
-- Steps to reproduce (if possible)
-- Affected components (dashboard, firmware, docs, etc.)
-- Potential impact assessment
-- Suggested fix (if known)
-- Your contact information for follow-up
+### What to Include
+
+Please include as much information as possible:
+
+- Type of issue (e.g., buffer overflow, SQL injection, XSS, authentication bypass)
+- Full paths of source file(s) related to the manifestation of the issue
+- The location of the affected source code (tag/branch/commit or direct URL)
+- Any special configuration required to reproduce the issue
+- Step-by-step instructions to reproduce the issue
+- Proof-of-concept or exploit code (if possible)
+- Impact of the issue, including how an attacker might exploit it
 
 ### Response Timeline
-| Phase | Target |
-|-------|--------|
-| **Acknowledgment** | 24 hours |
-| **Initial Assessment** | 72 hours |
-| **Fix Development** | 7-30 days (based on severity) |
-| **Release/Disclosure** | Coordinated with reporter |
 
-### Severity Classification
+Cap Collective is maintained by volunteers, so these are targets, not guarantees:
 
-| Level | Criteria | Response Target |
-|-------|----------|-----------------|
-| **Critical** | RCE, auth bypass, data breach, safety risk | 24-48 hours |
-| **High** | Auth bypass, privilege escalation, major data leak | 1 week |
-| **Medium** | XSS, CSRF, info disclosure, DoS | 2-4 weeks |
-| **Low** | Minor info leak, minor config issue | Next release |
+- **Acknowledgment**: Within about 7 days
+- **Initial Assessment**: Within about 14 days
+- **Fix Development**: Varies by complexity
+- **Disclosure Coordination**: We will coordinate with you on disclosure timing
 
----
+## Security Considerations for Schools
+
+Cap Collective is a set of open-source documents, templates and example code. **It is not a certified or audited product, and nothing in this kit is a statement that your deployment complies with FERPA, COPPA, GDPR, UK GDPR or any other law.** Compliance depends on how your school configures the tools and which agreements it signs with each service provider. Have your school's IT or data-protection officer review your setup first. See `34_DATA_PRIVACY_AND_STUDENT_DATA_GUIDE.md`.
+
+### Student Data Privacy
+- The kit is designed so that no student names need to leave the school: use student codes (for example `S-014`) in any cloud sheet or database.
+- Google Sheets and Supabase are third-party services. Your school is responsible for approving them and for any data-processing agreement they require.
+- A published or link-shared Google Sheet can be read by anyone who has the link. Never put names, photos, emails or other personal data in a sheet that is published.
+- In the Supabase schema, only aggregate tables (`cap_counts`, `impact_metrics`) are publicly readable. The `students`, `sales`, `collection_events` and `finances` tables have no public access. Do not add any.
+- Sensor data is anonymous (node IDs and counts only). Node 1 has a camera used only to judge cap color: it does not store or upload images (verify this in the firmware you flash), and your school should still tell families it is there.
+
+### IoT Device Security
+- ESP-NOW traffic between nodes is **not encrypted** by default. Anyone with an ESP32 nearby could read or spoof it. Only cap counts are sent.
+- The Radio Tower is the only device that connects to Wi-Fi and Supabase. It writes with the public anon key plus a shared device key that the database policy checks, so the public anon key alone cannot add data.
+- Wi-Fi credentials and keys are stored in `secrets.h` in the device firmware (readable by anyone with physical access). Use a dedicated Wi-Fi network or guest VLAN, rotate credentials each deployment, and never put the Supabase `service_role` key on a device.
+- Firmware OTA updates are not implemented (physical access is required to update).
+
+### Dashboard Security
+- The Next.js dashboard reads a published Google Sheet and runs in demo mode with sample data if no sheet is configured. It does not query Supabase.
+- Hosting on Vercel/Netlify enforces HTTPS, but the dashboard has no login. Treat everything it shows as public.
+- Keep keys in environment variables, never in the repository.
+- No authentication by default: add a login before showing anything non-public or running multi-school deployments.
+
+### Physical Safety (Not Cybersecurity)
+See `04_SAFETY_SOPS_AND_RISK_ASSESSMENT.md` for:
+- Machine operation safety
+- Ventilation requirements
+- PPE requirements
+- Emergency procedures
+- Temperature limits (never exceed 200°C)
+
+## Dependency Security
+
+We use automated tools to monitor dependencies:
+
+- **GitHub Dependabot** - Automated PRs for vulnerable dependencies
+- **npm audit** - Run in CI for dashboard dependencies
+- **PlatformIO** - Checks firmware library vulnerabilities
+
+To audit locally:
+```bash
+# Dashboard
+cd cap-collective-dashboard
+npm audit
+
+# Firmware (PlatformIO)
+cd firmware/node1_cap_counter
+pio lib list --outdated
+```
 
 ## Disclosure Policy
 
-### Coordinated Disclosure
-1. **Reporter** submits vulnerability privately
-2. **Team** acknowledges within 24 hours
-3. **Team** validates and assesses severity
-4. **Team** develops fix + tests
-5. **Team** coordinates release date with reporter
-6. **Public disclosure** after fix is deployed
-7. **Credit** given to reporter (if desired)
+When a security vulnerability is confirmed, we will:
 
-### Public Disclosure
-- Security advisories published on GitHub Security Advisories
-- CVE requested for significant vulnerabilities
-- Blog post for critical/high severity
-- Changelog updated with security fixes
+1. Develop and test a fix
+2. Prepare a security advisory
+3. Release a patch version
+4. Publicly disclose after users have time to update (typically 30 days)
+5. Credit the reporter (unless they request anonymity)
 
-### No Surprise Releases
-We will not disclose vulnerabilities before a fix is available, except in cases of active exploitation where immediate mitigation is necessary.
+## Safe Harbor
 
----
+We support safe harbor for security researchers who:
 
-## Security Architecture
-
-### Dashboard (Next.js + Supabase)
-
-#### Authentication & Authorization
-- **Supabase Auth:** Email/password, OAuth (Google, GitHub)
-- **JWT:** Short-lived access tokens (1hr), refresh tokens
-- **RLS:** Row Level Security on all tables
-- **Roles:** `student`, `teacher`, `admin`, `data_analyst`
-- **MFA:** Optional TOTP (recommended for admins)
-
-#### Data Protection
-- **Encryption at rest:** Supabase managed (AES-256)
-- **Encryption in transit:** TLS 1.3 (enforced)
-- **PII Minimization:** No SSN, DOB, addresses stored
-- **Student Data:** FERPA-compliant, school-scoped
-- **Secrets:** Environment variables (never in code)
-
-#### Network Security
-- **CSP:** Strict Content Security Policy
-- **HSTS:** Enforced via Vercel
-- **CORS:** Restricted to known origins
-- **Rate Limiting:** Vercel Edge + Supabase
-- **WAF:** Vercel managed
-
-#### Dependency Management
-- **Dependabot:** Automated PRs for updates
-- **Audit:** `npm audit` in CI
-- **SBOM:** Generated on release
-- **License Check:** Only permissive licenses
-
-### Firmware (ESP32/ESP32-S3)
-
-#### Device Security
-- **Unique Keys:** Per-device certificates (production)
-- **OTA:** Signed firmware only (ECDSA)
-- **Bootloader:** Locked, verified boot
-- **Debug:** Disabled in production builds
-- **JTAG:** Disabled (efuse)
-
-#### Communication Security
-- **ESP-NOW:** Encryption enabled (PMK/LMK)
-- **WiFi:** WPA3 where supported
-- **HTTPS:** TLS 1.2+ for Supabase
-- **Cert Pinning:** Root CA pinned in firmware
-- **No Plaintext:** No secrets in flash (NVS encrypted)
-
-#### Physical Security
-- **GPIO:** Unused pins disabled
-- **UART:** Disabled in production
-- **JTAG:** Fused off
-- **Boot Mode:** Strapping pins secured
-
-### Data Privacy (FERPA/COPPA/GDPR)
-
-#### Student Data
-- **Minimization:** Only collect what's needed
-- **Consent:** Parental consent for <13 (COPPA)
-- **Access:** School-scoped (RLS)
-- **Retention:** 1 year post-graduation (configurable)
-- **Deletion:** Automated on request/graduation
-- **Export:** JSON/CSV on request (GDPR Art. 20)
-
-#### Data Processing Agreement
-- Supabase DPA signed
-- Subprocessors listed
-- SCCs for international transfers
-- Breach notification: 72 hours
-
-#### Consent Management
-- Granular consent (analytics, photos, data sharing)
-- Granular withdrawal
-- Age verification (<13 → parental)
-- Audit trail
+- Make a good faith effort to avoid privacy violations, destruction of data, and interruption of services
+- Only interact with accounts you own or with explicit permission
+- Do not exploit vulnerabilities beyond what's needed to prove concept
+- Report findings promptly through our security email
 
 ---
 
-## Secure Development Practices
-
-### Code Review Requirements
-- [ ] 2 approvals required (1 for docs)
-- [ ] Security checklist passed
-- [ ] No secrets in diff
-- [ ] Dependencies reviewed
-- [ ] Tests pass
-- [ ] Linting passes
-
-### CI/CD Security
-```yaml
-# GitHub Actions
-- secrets: only in repository/organization secrets
-- permissions: minimal (contents: read, id-token: write)
-- supply chain: npm provenance, SLSA level 2 target
-- container: distroless, non-root, read-only rootfs
-```
-
-### Secrets Management
-| Secret Type | Storage | Rotation |
-|-------------|---------|----------|
-| Supabase Keys | GitHub Secrets / Vercel Env | 90 days |
-| JWT Secrets | GitHub Secrets | 90 days |
-| OTA Signing Keys | Hardware Secure Element | Annual |
-| WiFi Credentials | NVS (encrypted) | Per deployment |
-| Third-party API Keys | GitHub Secrets | Per provider policy |
-
-**Never commit secrets.** Use `git-secrets` pre-commit hook.
-
----
-
-## Incident Response Plan
-
-### Phases
-
-#### 1. Detection
-- Automated alerts (Sentry, Supabase, Vercel)
-- User reports (security@, conduct@)
-- Log anomalies (automated)
-- External notifications (CERT, vendors)
-
-#### 2. Triage (0-1 hour)
-- Severity assessment
-- Team assembly (Security Lead + 2)
-- Communication channel opened (Slack/War Room)
-- Initial containment
-
-#### 3. Containment (1-4 hours)
-- Isolate affected systems
-- Preserve evidence
-- Implement mitigations
-- Notify stakeholders (internal)
-
-#### 4. Eradication (4-24 hours)
-- Root cause analysis
-- Remove threat actors
-- Patch vulnerabilities
-- Verify clean state
-
-#### 5. Recovery (24-72 hours)
-- Restore from clean backups
-- Validate integrity
-- Monitor for recurrence
-- Gradual traffic restoration
-
-#### 6. Post-Incident (1-2 weeks)
-- Post-mortem (blameless)
-- Action items with owners
-- Documentation updates
-- Process improvements
-- Customer communication (if needed)
-
-### Communication Plan
-
-| Audience | Channel | Timing |
-|----------|---------|--------|
-| **Internal Team** | Slack #security-incident | Immediate |
-| **Leadership** | Email + Slack | 1 hour |
-| **Affected Users** | Email + Dashboard banner | 4 hours (if data breach) |
-| **Public** | Blog + GitHub Advisory | After fix deployed |
-| **Regulators** | Legal team | 72 hours (GDPR) |
-
----
-
-## Security Checklist for Contributors
-
-### Before Submitting PR
-- [ ] No secrets, keys, tokens in code
-- [ ] No hardcoded IPs, passwords, URLs
-- [ ] Input validation on all user inputs
-- [ ] Parameterized queries (no SQL injection)
-- [ ] XSS prevention (escape output, CSP)
-- [ ] CSRF protection (SameSite cookies, tokens)
-- [ ] Proper error handling (no stack traces to user)
-- [ ] Logging: no PII, no secrets
-- [ ] Dependencies: latest, no critical CVEs
-- [ ] Tests: security-relevant paths covered
-
-### For Firmware Changes
-- [ ] No debug logs in production build
-- [ ] Stack protection enabled
-- [ ] Buffer overflow protections
-- [ ] Integer overflow checks
-- [ ] Crypto: use libsodium/mbedTLS, not custom
-- [ ] RNG: hardware RNG for keys
-- [ ] OTA: signed, verified, rollback capable
-
----
-
-## Bug Bounty Program
-
-### Scope
-| In Scope | Out of Scope |
-|----------|--------------|
-| Dashboard (production) | Third-party services |
-| Firmware (OTA, comms) | Social engineering |
-| API endpoints | Physical attacks |
-| Auth/Authorization | DoS (volumetric) |
-| Data handling | Self-XSS (no impact) |
-
-### Rewards (USD)
-| Severity | Reward |
-|----------|--------|
-| Critical | $500-2,000 |
-| High | $200-500 |
-| Medium | $50-200 |
-| Low | $25-50 |
-| **Bonus:** First reporter, quality report, suggested fix | +50% |
-
-### Rules
-- One reward per vulnerability
-- First valid report gets reward
-- No double-dipping (CVE + bounty)
-- Must follow coordinated disclosure
-- No testing on production without permission
-- Respect privacy, don't access other users' data
-
-### Submission
-Email: davidimrekatai@gmail.com with:
-- Vulnerability details
-- Proof of concept (safe)
-- Impact assessment
-- Your payment info (PayPal/GitHub Sponsors)
-
----
-
-## Security Resources
-
-### Training (Required for Core Team)
-- **OWASP Top 10** (annual)
-- **Secure Code Review** (annual)
-- **Incident Response** (annual)
-- **Threat Modeling** (bi-annual)
-
-### Tools
-- **SAST:** GitHub CodeQL (enabled)
-- **DAST:** Not currently (planned)
-- **SCA:** Dependabot + npm audit
-- **Secrets:** GitHub Secret Scanning + git-secrets
-- **Container:** Trivy (planned)
-
-### Standards
-- **OWASP ASVS** Level 2 target
-- **NIST CSF** aligned
-- **CIS Benchmarks** for infrastructure
-- **SLSA Level 2** target for supply chain
-
----
-
-## Contact
-
-- **Security Issues:** davidimrekatai@gmail.com
-- **Bug Bounty:** davidimrekatai@gmail.com
-- **General Security Questions:** davidimrekatai@gmail.com
-
----
-
-*Last updated: October 2024 | Version 1.0*
+**For immediate safety concerns (fire, injury, chemical exposure), contact local emergency services first.**

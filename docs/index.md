@@ -6,6 +6,10 @@ Welcome to the **Cap Collective** documentation. This is a complete, open-source
 
 ---
 
+> **Only have an hour?** Read [Start Here (60 Minutes)](start-here.md). **Status:** the safety procedures, forms and privacy guidance are drafts that have not been reviewed by a safety professional, insurer or lawyer. Get that review before any student uses a heated or powered machine. Impact figures are planning targets, not measured results.
+
+---
+
 ## 🎯 What Is Cap Collective?
 
 Cap Collective is a **student-led circular recycling program** that captures discarded plastic bottle caps and transforms them into useful products (coasters, keychains, organizers, tiles) while funding school gardens and grants.
@@ -73,8 +77,8 @@ Cap Collective is a **student-led circular recycling program** that captures dis
 
 | Tier | Cost | Equipment | Best For |
 |------|------|-----------|----------|
-| **Core** | $500–$1,000 | Budget heat press, hand tools, PPE, DIY boxes, manual shredder | Primary schools, clubs, pilots |
-| **FabLab** | $2,500–$5,000 | Auto-open press, 3D printer, Arduino sensors, GDPR shredder, basic CNC | Middle/High, makerspaces |
+| **Core** | $500–$1,000 | Budget heat press, hand tools, PPE, DIY boxes, bought-in flake | Primary schools, clubs, pilots |
+| **FabLab** | $2,500–$5,000 | Auto-open press, 3D printer, Arduino sensors, plastic-rated shredder, basic CNC | Middle/High, makerspaces |
 | **Center** | $10,000+ | Premium press, injection molder, Trotec laser, precision molds, ventilation | Tech schools, district hubs |
 
 ---
@@ -133,6 +137,6 @@ This project is licensed under the **MIT License** — free to use, modify, and 
 
 ## 🙏 Acknowledgments
 
-Built by educators, makers, and students worldwide. Special thanks to pilot schools and the open-source community.
+Built by educators, makers, and students worldwide. Special thanks to the open-source community and every teacher and student who sends feedback.
 
 **Join the Bridge. Create the Impact.** 🌉♻️

@@ -72,7 +72,7 @@ Prepared by: ______________  Date: ______
 ```
 
 ## Section 1 — Executive Summary (½ page)
-> "In [term], [X] students collected [Y] caps ([Z] kg), produced [N] products, and generated $[R]. We diverted [Z] kg from landfill and avoided [C] kg of CO₂e — equivalent to planting [C/21] trees or driving [C/0.4] km less."
+> "In [term], [X] students collected [Y] caps ([Z] kg), produced [N] products, and generated $[R]. We diverted [Z] kg from landfill and avoided [C] kg of CO₂e — roughly equivalent to planting [C/21] trees or driving [C/0.4] miles ([C/0.25] km) less. These equivalents are approximate."
 
 ## Section 2 — By the Numbers
 | Metric | Goal | Actual | % of goal |

@@ -155,8 +155,8 @@ A complete, scalable K-12 circular economy program where students collect HDPE b
 
 | Tier | Est. Cost (USD) | Equipment | Best For |
 |------|-----------------|-----------|----------|
-| **Core** | $500-1,000 | Heat press (budget), hand tools, PPE, DIY boxes, shredder (manual/basic) | Primary, clubs, pilot |
-| **FabLab** | $2,500-5,000 | Auto-open press, Bambu/Prusa 3D printer, Arduino sensors, GDPR shredder, basic CNC | Middle/High, makerspaces |
+| **Core** | $500-1,000 | Heat press (budget), hand tools, PPE, DIY boxes, bought-in flake | Primary, clubs, pilot |
+| **FabLab** | $2,500-5,000 | Auto-open press, Bambu/Prusa 3D printer, Arduino sensors, plastic-rated shredder, basic CNC | Middle/High, makerspaces |
 | **Center** | $10,000+ | Premium press, injection molder, Trotec laser, precision molds, ventilation, multiple printers | Tech schools, hubs, districts |
 
 *All costs have regional supplier mappings in Sheets Tab 2*

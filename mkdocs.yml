@@ -96,6 +96,7 @@ extra:
 
 nav:
   - Home: index.md
+  - Start Here (60 Minutes): start-here.md
   - Getting Started:
       - Quick Start: getting-started/quick-start.md
       - Implementation Readiness: getting-started/readiness-audit.md
@@ -139,6 +140,7 @@ nav:
       - Supplier Directory: resources/suppliers.md
       - FAQ & Troubleshooting: resources/faq.md
       - Accessibility Guide: resources/accessibility.md
+      - Data Privacy & Student Data: resources/data-privacy.md
   - Contributing:
       - Contribution Guide: contributing/guide.md
       - Code of Conduct: contributing/conduct.md

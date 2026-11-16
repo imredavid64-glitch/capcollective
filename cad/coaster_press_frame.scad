@@ -4,14 +4,20 @@
 // A 2x2 frame that molds 4 round coasters per press cycle.
 // Export: Top view (numpad 7) -> File -> Export -> Export as DXF
 // Units: millimeters
+//
+// MATERIAL WARNING: this frame sits in a heat press at about 140 C. Do NOT cut it
+// from acrylic or plywood (acrylic softens near 100 C; wood chars). Use a metal
+// plate (for example aluminum) cut by waterjet, CNC or a fabricator, and have your
+// safety lead approve the design before students use it with heat.
 // ============================================================
 
 SHOW_LABELS = false;
 
 // ---- Parameters (EDIT THESE) ----
 coaster_d = 90;    // coaster diameter
-frame     = 200;   // outer frame size (square)
-wall      = 12;    // frame border width
+wall      = 12;    // frame border width AND web between coasters
+// outer frame size (square) is derived: 2 coasters + 3 walls
+frame     = 2*coaster_d + 3*wall;
 handle_w  = 25;    // side handle width (for lift-out)
 
 // ---- Derived ----
@@ -21,14 +27,14 @@ module coaster_hole(cx, cy) {
 
 module screws(cx, cy, size) {
     // clamp screw holes in the four corners of the frame
-    for (x = [cx - size/2 + 6, cx + size/2 - 6])
-        for (y = [cy - size/2 + 6, cy + size/2 - 6])
+    for (x = [cx - size/2 + wall/2, cx + size/2 - wall/2])
+        for (y = [cy - size/2 + wall/2, cy + size/2 - wall/2])
             translate([x, y]) circle(d = 4);
 }
 
 // 2x2 grid centers
-c1 = frame/4;
-c2 = 3*frame/4;
+c1 = wall + coaster_d/2;
+c2 = wall + coaster_d + wall + coaster_d/2;
 
 difference() {
     union() {
