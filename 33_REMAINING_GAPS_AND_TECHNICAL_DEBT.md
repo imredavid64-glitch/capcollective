@@ -4,7 +4,7 @@
 > school implementation. This document lists the **remaining technical/developer gaps**
 > found during a deeper audit, with severity and recommended action.
 >
-> Last reviewed: 2026-11-09 (v1.1.0 cleanup pass).
+> Last reviewed: 2026-11-16 (v1.1.1 school-readiness review).
 
 ## How to read
 

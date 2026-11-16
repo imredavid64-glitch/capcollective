@@ -1,6 +1,6 @@
 # Cap Collective — Implementation Readiness Audit
 ### An Honest End-to-End Walkthrough: "Can this actually be deployed in a real school?"
-**Auditor:** Cap Collective Kit Review | **Version 1.0**
+**Auditor:** Cap Collective Kit Review | **Version 1.1.1**
 
 ---
 
@@ -177,6 +177,6 @@ These require you/your school, and the kit now flags them clearly:
 The kit was strong on **what to do** and **why**, but weak on **how institutions actually work** (approvals, money, procurement, IT) and on the **digital/physical tools** (CAD, dashboard). Those gaps are now documented. A school can follow the kit without outside coaching, but it still needs its **own safety, legal, insurance and IT sign-offs** before any student uses a heated or powered machine.
 
 ---
-*Readiness Audit v1.0 — re-run this audit after adding CAD files and real quotes.*
+*Readiness Audit v1.1.1 — re-run this audit after adding CAD files and real quotes.*
 
 > **Update (post-fix pass):** Technical debt items (firmware restructure, dashboard backends, missing CSVs, sync_docs portability, CI) tracked in `33_REMAINING_GAPS_AND_TECHNICAL_DEBT.md`. Most have now been addressed; remaining external dependencies (CAD files, real quotes, insurance, IT approval, live URLs) still apply.

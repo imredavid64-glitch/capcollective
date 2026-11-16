@@ -5,7 +5,7 @@ description: Standard operating procedures for all machines and processes
 
 # Cap Collective — Safety SOPs & Risk Assessment
 ### Standard Operating Procedures for All Machines & Processes
-**Version 1.0 | Mandatory reading before any student machine access**
+**Version 1.1.1 | Mandatory reading before any student machine access**
 
 > **STATUS: Draft procedures. Not professionally reviewed.**
 > These procedures were written by the kit's authors. They have **not** been reviewed by a
@@ -285,4 +285,4 @@ Signatures: ________________ (Reporter)  ________________ (Program Lead)
 ```
 
 ---
-*Safety SOPs v1.0 — Draft. Not professionally reviewed. Review with your safety lead, fire authority, legal and insurer before launch, and adapt to local regulations.*
+*Safety SOPs v1.1.1 — Draft. Not professionally reviewed. Review with your safety lead, fire authority, legal and insurer before launch, and adapt to local regulations.*

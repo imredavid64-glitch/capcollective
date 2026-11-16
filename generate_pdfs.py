@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parent
 PDF_DIR = ROOT / "pdf"
 REPO_URL = "https://github.com/imredavid64-glitch/capcollective"
 DOCS_URL = "https://imredavid64-glitch.github.io/capcollective"
-VERSION = "v1.1.0"
+VERSION = "v1.1.1"
 
 # The school-facing implementation kit: START_HERE, guides 01-32 and 34, plus the
 # firmware guide. Guides 00 (readiness audit) and 33 (remaining gaps / technical

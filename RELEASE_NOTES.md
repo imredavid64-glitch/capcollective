@@ -1,3 +1,28 @@
+## Cap Collective v1.1.1 - School-Readiness Review
+
+Fixes from a school-adoption review covering safety, privacy, accuracy and CAD.
+The safety procedures, forms and privacy guidance are still **drafts**: your school's
+safety lead, legal, insurance and IT teams must review them before use with students.
+
+### Action needed if you already deployed the firmware or database
+- **Supabase:** re-run `supabase_schema.sql` with your own device key. It removes the old
+  public-read policies on student, sales and collection tables.
+- **Radio Tower:** add `#define SECRET_DEVICE_KEY "..."` to your local `secrets.h`
+  (same value as the Supabase policy) and re-flash.
+
+### What Changed
+- **Privacy:** anonymous leaderboard by default, aggregate-only public reads, device-key
+  inserts, new Data Privacy guide (doc 34), forms 18 to 20.
+- **Safety:** removed incorrect fire and respirator statements, plastic-rated shredders
+  instead of paper shredders, draft and `[PENDING REVIEW]` markers.
+- **CAD:** keychain mold, collection box and coaster frame geometry fixed and re-exported.
+- **Claims:** removed unsupported compliance claims and invented pilot results.
+- **Packaging:** new `START_HERE.md`; the school PDF excludes maintainer documents.
+
+See `CHANGELOG.md` for the full list.
+
+---
+
 ## Cap Collective v1.1.0 — Cleanup & Finalization
 
 This release makes the kit safe to publish and honest about what it does. There

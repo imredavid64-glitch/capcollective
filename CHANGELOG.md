@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [Unreleased] - School-readiness review
+## [1.1.1] - 2026-11-16 - School-readiness review
 
 Fixes from a school-adoption review (safety, privacy, legal, accuracy). Nothing here
 makes the kit professionally reviewed: the safety procedures, forms and privacy guidance

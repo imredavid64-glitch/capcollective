@@ -5,7 +5,7 @@ description: Complete 8-chapter playbook for running Cap Collective
 
 # Cap Collective — Teacher Implementation Guide
 ### The Complete Playbook for Running a Student-Led Plastic Recycling Program
-**Version 1.0 | For Teachers, Club Advisors & Makerspace Coordinators | ~50 pages equivalent**
+**Version 1.1.1 | For Teachers, Club Advisors & Makerspace Coordinators | ~50 pages equivalent**
 
 ---
 
@@ -670,5 +670,5 @@ WEEK 16-18:Reflect → document → train next cohort → grants
 ```
 
 ---
-*Cap Collective Teacher Implementation Guide v1.0 — Open Source, free to adapt.*
+*Cap Collective Teacher Implementation Guide v1.1.1 — Open Source, free to adapt.*
 *Contact: davidimrekatai@gmail.com*
