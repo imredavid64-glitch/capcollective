@@ -30,11 +30,11 @@ Cap Collective scales with students from kindergarten through high school.
 | Activity | Standards | Time |
 |----------|-----------|------|
 | Build collection boxes | 3-5-ETS1-1 | 90 min |
-| Wash → shred (supervised) → press | 5-PS1-3 | 60 min |
+| Wash caps; watch a teacher shred-and-press demo | 5-PS1-3 | 60 min |
 | Tinkercad coaster design | 3-5-ETS1-2 | 60 min |
 | Weigh, graph, calculate yield | 5.MD.B.2 | 30 min |
 
-**Products:** Coasters, simple injection keychains
+**Products:** Coasters and keychains made by the teacher or older students; Grades 3-5 observe machines and never operate them
 **Tech:** Google Forms, simple charts, Tinkercad
 **Outcome:** "Cap Engineer" certificate
 

@@ -12,11 +12,12 @@ Most programs die not from bad ideas but from **skipped institutional steps**. W
 │  1. SPONSOR      → Find an admin champion (Principal/AP)      │
 │  2. INFORM       → Brief leadership with the Launch Deck      │
 │  3. VALIDATE     → Risk/Insurance reviews the risk register   │
-│  4. RESOURCE     → Facilities confirms space/power/venting    │
+│  4. SPACE        → Facilities confirms space/power/venting    │
 │  5. FUND         → Finance approves budget / picks source     │
-│  6. FORMALIZE    → Sign the MOU + program charter            │
-│  7. COMMUNICATE  → Staff, parents, students                  │
-│  8. LAUNCH       → Execute                              │
+│  6. IT & PRIVACY → IT/data-protection sign off on data use    │
+│  7. FORMALIZE    → Sign the MOU + program charter            │
+│  8. COMMUNICATE  → Staff, parents, students                  │
+│  →  LAUNCH       → Execute once steps 1-8 are approved       │
 └─────────────────────────────────────────────────────────────┘
 ```
 **Time to approval:** typically **3–8 weeks** depending on meeting cadence.
@@ -41,7 +42,7 @@ You need **one senior advocate**. Without it, nothing moves.
 **Prepare:**
 - Launch Deck (Slides 1-24 for admin audience)
 - Admin Quick-Start Checklist (printed, one per person)
-- The one-line outcome: *"10,000 caps diverted, 50 students certified, $500 revenue, $1,000 startup."*
+- The one-line outcome: *"10,000 caps diverted, 50 students certified, $500 revenue, about $1,000 startup (Core tier)."*
 
 **Ask for:** in-principle approval to explore + a named finance/risk contact.
 
@@ -198,7 +199,7 @@ Assembly + application form + first "Cap Drop" ceremony.
 
 | Objection | Response |
 |-----------|----------|
-| "Too expensive" | "$500-1,000 startup; self-funding after; grants available." |
+| "Too expensive" | "Core tier is about $1,000 or less (see doc 13); product revenue offsets running costs; grants available." |
 | "Too risky" | "Certified operators, capped temps, supervision and a risk register. Insurance sign-off and a safety review come before any student runs a machine." |
 | "No space" | "One vented room, one period/week; rotates through existing rooms." |
 | "No time" | "Pre-written lessons; student-led; 2-4 hrs/week for the lead." |

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Recycle, Leaf, Github, MessageSquare, Mail } from 'lucide-react';
+import { Recycle, Leaf, Code, MessageSquare, Mail } from 'lucide-react';
 
 const DOCS_BASE = 'https://imredavid64-glitch.github.io/capcollective';
 const REPO_URL = 'https://github.com/imredavid64-glitch/capcollective';
@@ -31,12 +31,12 @@ const footerLinks: Record<string, { name: string; href: string; external?: boole
     { name: 'Dashboard Settings', href: '/settings' },
     { name: 'Documentation', href: DOCS_BASE, external: true },
     { name: 'Contributing', href: `${REPO_URL}/blob/master/CONTRIBUTING.md`, external: true },
-    { name: 'MIT License', href: `${REPO_URL}/blob/master/LICENSE`, external: true },
+    { name: 'License', href: `${REPO_URL}/blob/master/LICENSE`, external: true },
   ],
 };
 
 const socialLinks = [
-  { name: 'GitHub', href: REPO_URL, icon: Github, external: true },
+  { name: 'GitHub', href: REPO_URL, icon: Code, external: true },
   { name: 'Discord', href: 'https://discord.gg/MpYwN3Kyg', icon: MessageSquare, external: true },
   { name: 'Email', href: `mailto:${EMAIL}`, icon: Mail, external: false },
 ];
@@ -143,7 +143,7 @@ export function Footer() {
         <div className="mt-12 border-t border-gray-200 pt-8">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-sm text-gray-500">
-              © {currentYear} Cap Collective. Open source under MIT License. Built by students, for students.
+              © {currentYear} Cap Collective. Open source (code under MIT). Built by students, for students.
             </p>
             <div className="flex items-center gap-6 text-sm text-gray-500">
               <div className="flex items-center gap-1.5">

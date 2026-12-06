@@ -31,7 +31,7 @@ Only about **3% of bottle caps** are recycled globally. The rest end up in landf
 2. CLEAN     →  Remove liners · wash · air-dry 24 hours
 3. SHRED     →  Uniform 5-8 mm flakes
 4. MELT      →  Heat press: HDPE 140°C · PP 170°C  (never above 200°C)
-5. REFINE    →  Laser-cut · injection-mold · press into finished goods
+5. REFINE    →  Press · injection-mold · saw/CNC-finish into finished goods
 ```
 
 **Closed loop:** When a product breaks, it goes right back to Step 3. 100% recyclable, forever.

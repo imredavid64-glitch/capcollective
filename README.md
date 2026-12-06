@@ -7,7 +7,7 @@
 
 ## 🏷️ Version & Status
 [![Version](https://img.shields.io/github/v/release/imredavid64-glitch/capcollective?label=Latest%20Release)](https://github.com/imredavid64-glitch/capcollective/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY--SA%204.0%20%2F%20CERN--OHL--S-yellow.svg)](LICENSE)
 [![Build Status](https://github.com/imredavid64-glitch/capcollective/actions/workflows/ci.yml/badge.svg)](https://github.com/imredavid64-glitch/capcollective/actions)
 [![Contributors](https://img.shields.io/github/contributors/imredavid64-glitch/capcollective)](https://github.com/imredavid64-glitch/capcollective/graphs/contributors)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?logo=discord)](https://discord.gg/MpYwN3Kyg)
@@ -30,8 +30,10 @@ Everything you need is here: presentations, guides, spreadsheets, safety docs, c
 
 | # | File | What It Is | Audience |
 |---|------|-----------|----------|
-| — | `LICENSE` | MIT License | Everyone |
-| — | `CONTRIBUTING.md` | Contribution guidelines | Contributors |
+| — | `LICENSE-CODE` | MIT License (code, firmware, dashboard, scripts) | Developers |
+| — | `LICENSE-CONTENT` | CC BY-SA 4.0 (guides, curriculum, forms, spreadsheets, PDFs, PPTX) | Educators |
+| — | `LICENSE-HARDWARE` | CERN-OHL-S v2 (CAD, BOMs, mechanical designs) | Makers |
+| — | `CONTRIBUTING.md` | Contribution guidelines (includes license map) | Contributors |
 | — | `CODE_OF_CONDUCT.md` | Community standards | Everyone |
 | — | `SECURITY.md` | Security policy & reporting | Everyone |
 | — | `CHANGELOG.md` | Version history | Everyone |
@@ -72,6 +74,8 @@ Everything you need is here: presentations, guides, spreadsheets, safety docs, c
 | 32 | `32_DIGITAL_PRODUCTS_AND_ONLINE_STORE.md` | Online store, digital goods, compliance, batches | Store managers |
 | 33 | `33_REMAINING_GAPS_AND_TECHNICAL_DEBT.md` | Remaining technical gaps + recommended next actions | Maintainers |
 | 34 | `34_DATA_PRIVACY_AND_STUDENT_DATA_GUIDE.md` | Student data, third-party services, cameras, retention, IT checklist | IT, program lead |
+| — | `BUSINESS_MODEL.md` | Draft 3-year revenue, cost and funding model (modeled assumptions, not results) | Maintainers |
+| — | `SURVEY_QUESTIONS_EN.md` / `SURVEY_QUESTIONS_HU.md` | Hungarian school survey (23 items) and English mirror | Maintainers |
 | — | `START_HERE.md` | 60-minute reading path + go/no-go list before any machine use | Teachers, principals |
 | — | `FIRMWARE_AND_IOT_GUIDE.md` | Complete ESP32/ESP32-S3 IoT firmware & integration guide | FabLab+, data leads |
 | — | `OVERVIEW.md` | One-page program overview | Everyone |
@@ -156,7 +160,7 @@ Everything you need is here: presentations, guides, spreadsheets, safety docs, c
 2. CLEAN    →  Remove liners, wash, air-dry 24 hrs
 3. SHRED    →  5-8mm uniform flakes
 4. MELT     →  Heat press: HDPE 140°C / PP 170°C (never >200°C)
-5. REFINE   →  Laser cut / injection mold / 3D filament
+5. REFINE   →  Press / injection mold / saw-CNC finish / 3D filament
 ```
 **Closed loop:** Products are themselves recyclable → back to Step 3.
 
@@ -237,7 +241,15 @@ See `FIRMWARE_AND_IOT_GUIDE.md` for complete hardware specs, wiring, configurati
 
 ## LICENSE & REUSE
 
-This kit is **open source** under the [MIT License](LICENSE) — free to use, modify, and distribute for any school. Change names, colors, and local suppliers as needed. If you improve it, share it back with the network.
+This kit is **open source** under three licenses, one per kind of work (see [LICENSE](LICENSE)):
+
+| Work | License |
+|------|---------|
+| Code, firmware, dashboard, scripts | [MIT](LICENSE-CODE) |
+| Guides, curriculum, forms, spreadsheets, PDFs, slides | [CC BY-SA 4.0](LICENSE-CONTENT) |
+| CAD files and hardware designs | [CERN-OHL-S v2](LICENSE-HARDWARE) |
+
+All three allow any school to use, modify and share the kit, including selling what students make. Change names, colors, and local suppliers as needed. The content and hardware licenses are share-alike: if you distribute an improved version, share it under the same license. See the license files for the exact terms.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute, and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community standards.
 

@@ -1,0 +1,87 @@
+CERN Open Hardware Licence Version 2 — Strongly Reciprocal (CERN-OHL-S v2)
+
+This license applies to all hardware designs in this repository:
+
+- All CAD files in `cad/` (OpenSCAD `.scad`, exported `.stl`, `.dxf`)
+- All PCB designs, schematics and wiring diagrams
+- All mechanical drawings, enclosure designs, mold designs
+
+Bills of materials and equipment lists that appear inside the guides and CSV templates are
+part of those documents and are covered by LICENSE-CONTENT. The hardware designs they
+describe are covered by this license.
+
+---
+
+### Summary of CERN-OHL-S v2
+
+**You are free to:**
+
+- **Use** the design for any purpose, including commercial
+- **Study** the design and learn from it
+- **Modify** the design
+- **Distribute** the design, modified or unmodified
+- **Manufacture** products based on the design
+- **Distribute** products based on the design
+
+**Under the following terms (Strongly Reciprocal):**
+
+- **Attribution** — You must give appropriate credit, provide a link to the license, and indicate if changes were made.
+- **ShareAlike (Strong)** — If you distribute modified designs or products based on them, you must license the **complete design documentation** (including modifications) under CERN-OHL-S v2 or a later version. This applies to the entire design, not just the modified parts.
+- **No additional restrictions** — You may not impose further restrictions on the rights granted.
+- **Notice** — You must retain all copyright, trademark, and license notices.
+
+This summary is not the license. The legal text below is what applies.
+
+---
+
+### Full Legal Text
+
+See: https://ohwr.org/cern_ohl_s_v2
+
+---
+
+### Attribution Requirement for This Project
+
+When distributing designs or products based on them:
+
+> "Hardware design based on Cap Collective (https://github.com/imredavid64-glitch/capcollective) — licensed under CERN-OHL-S v2"
+
+And retain in all design files:
+
+> Copyright (c) 2026 Cap Collective
+> Licensed under CERN-OHL-S v2
+
+---
+
+### Why CERN-OHL-S for Hardware?
+
+- **Strong reciprocity** — modifications to molds, presses, shredders must be shared back
+- **Product coverage** — extends to manufactured products, not just design files
+- **International** — used by CERN, Open Source Hardware Association, recognized in EU
+- **Manufacturing-friendly** — allows commercial production, protects the design commons
+
+CERN-OHL-S v2, MIT and CC BY-SA 4.0 are separate licenses. Each one covers only the files
+listed for it. If you combine hardware, code and content in one package, follow each license
+for the files it covers. Ask a lawyer if you are unsure how they interact for your use.
+
+---
+
+### Does NOT Apply To
+
+- Source code (see LICENSE-CODE — MIT)
+- Guides, curriculum, forms, templates, spreadsheets (see LICENSE-CONTENT — CC BY-SA 4.0)
+- The name "Cap Collective". No trademark registration is claimed.
+- Third-party components referenced in BOMs (each under its own license)
+
+---
+
+### Practical Notes for Schools & Makers
+
+- You **can** 3D-print molds, build presses, sell coasters — no royalty, no permission needed
+- You **must** share your mold/press/shredder design changes under CERN-OHL-S v2 if you distribute them
+- You **don't need** to share your production process, customer lists, or business model
+- If you distribute a complete kit (hardware + code + guides), each part keeps its own license
+
+---
+
+*Version: 1.1 | Date: 2026-12-05*

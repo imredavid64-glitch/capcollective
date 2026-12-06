@@ -2,6 +2,18 @@
 
 Thank you for your interest in contributing to Cap Collective! This project is a complete K-12 circular economy program where students turn bottle caps into valuable products. We welcome contributions from educators, makers, engineers, designers, and students.
 
+## License Structure (Three Licenses)
+
+This repository uses **three licenses** for different types of work. Your contribution inherits the license of the file(s) you modify.
+
+| License | File | Applies To |
+|---------|------|------------|
+| **MIT** | `LICENSE-CODE` | All source code, config, firmware, dashboard, scripts, test files, docs code blocks |
+| **CC BY-SA 4.0** | `LICENSE-CONTENT` | Guides, curriculum, forms, templates, spreadsheets, PDFs, PPTX, markdown content |
+| **CERN-OHL-S v2** | `LICENSE-HARDWARE` | CAD files (`.scad`, `.stl`, `.dxf`, `.step`), BOMs, PCB designs, mechanical drawings, mold designs |
+
+**Before contributing:** Check which license covers the files you're changing. Your PR will be licensed under the same terms.
+
 ## Ways to Contribute
 
 ### 📚 Documentation & Curriculum

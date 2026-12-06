@@ -1,5 +1,5 @@
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/Card';
-import { ExternalLink, Github } from 'lucide-react';
+import { ExternalLink, Code } from 'lucide-react';
 
 const DOCS_BASE = 'https://imredavid64-glitch.github.io/capcollective';
 const REPO_URL = 'https://github.com/imredavid64-glitch/capcollective';
@@ -135,7 +135,7 @@ export default function GetStartedPage() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <Github className="h-4 w-4" /> Get the kit on GitHub
+          <Code className="h-4 w-4" /> Get the kit on GitHub
         </a>
         <a href={`mailto:${EMAIL}`} className="text-cap-700 hover:text-cap-800 underline">
           Email {EMAIL}

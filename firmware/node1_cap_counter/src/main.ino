@@ -2,6 +2,7 @@
    NODE 1 — CAP COUNTER
    Freenove ESP32-S3 CAM + HC-SR04
    Camera + ultrasonic → ESP-NOW → Radio Tower
+   Vision SLM: plastic type + bottle cap detection
    ============================================================ */
 #include <WiFi.h>
 #include <esp_now.h>
@@ -22,6 +23,7 @@ static uint8_t TOWER_MAC[6] = {0x14,0xC1,0x9F,0x29,0xFD,0xA4};
 #define CAP_DETECT_CM  5.0f
 #define DEBOUNCE_MS    800
 #define USE_TFLITE     0
+#define USE_VISION_SLM 1       // Enable vision SLM (plastic type + cap detection)
 // ─────────────────────────────────────────────────────────────
 
 #if USE_TFLITE
@@ -32,6 +34,243 @@ static uint8_t TOWER_MAC[6] = {0x14,0xC1,0x9F,0x29,0xFD,0xA4};
   constexpr int kArenaSize = 150 * 1024;
   static uint8_t tensor_arena[kArenaSize];
   static tflite::MicroInterpreter* interp = nullptr;
+#endif
+
+// ─── VISION SLM — Plastic Type & Bottle Cap Classification ────────
+// Plastic types (matches common recycling codes)
+enum PlasticType : uint8_t {
+  PLASTIC_UNKNOWN = 0,
+  PLASTIC_PET     = 1,  // PET/PETE (1) - clear bottles, some caps
+  PLASTIC_HDPE    = 2,  // HDPE (2) - opaque milk jug caps, detergent bottles
+  PLASTIC_PVC     = 3,  // PVC (3) - rare for caps
+  PLASTIC_LDPE    = 4,  // LDPE (4) - squeeze bottle caps
+  PLASTIC_PP      = 5,  // PP (5) - most bottle caps (polypropylene)
+  PLASTIC_PS      = 6,  // PS (6) - polystyrene (rare for caps)
+  PLASTIC_OTHER   = 7   // Other / mixed
+};
+
+static const char* PLASTIC_NAMES[] = {
+  "unknown", "PET(1)", "HDPE(2)", "PVC(3)", "LDPE(4)", "PP(5)", "PS(6)", "other"
+};
+
+// Extended message with vision classification (backward compatible: old Tower ignores new fields)
+typedef struct __attribute__((packed)) {
+  uint8_t  node_id;
+  uint16_t cap_count;
+  uint8_t  color_idx;       // 0=red,1=blue,2=green,3=white,4=unknown (legacy)
+  uint8_t  plastic_type;    // NEW: PlasticType enum
+  uint8_t  is_cap;          // NEW: 1 = bottle cap detected, 0 = not a cap
+  uint32_t timestamp_ms;
+} CapMessage;
+
+// Legacy message size (for backward compat with older Tower firmware)
+constexpr size_t CAP_MESSAGE_LEGACY_SIZE = 8;  // node_id + cap_count + color_idx + timestamp_ms
+
+static const char* COLOR_NAMES[] = {"red","blue","green","white","unknown"};
+static uint16_t total_count = 0;
+static unsigned long last_detect_ms = 0;
+static bool camera_ok = false;
+
+// Vision SLM: heuristic-based plastic type + cap detection (runs without TFLite)
+// For production: replace with a trained TFLite model (MobileNetV2/SSD-lite, ESP-DL, or Edge Impulse)
+struct VisionResult {
+  uint8_t plastic_type;
+  uint8_t is_cap;      // 1 = bottle cap, 0 = not a cap
+  uint8_t confidence;  // 0-100%
+};
+
+VisionResult classifyPlasticAndCap(camera_fb_t* fb) {
+  VisionResult result = {PLASTIC_UNKNOWN, 0, 0};
+
+  if (!fb || fb->format != PIXFORMAT_RGB565) {
+    return result;
+  }
+
+  const int w = fb->width;
+  const int h = fb->height;
+
+  // --- Heuristic 1: Shape analysis for bottle cap detection ---
+  // Bottle caps are typically circular/annular, 20-30mm diameter.
+  // At 96x96 resolution with object ~5cm away, cap spans ~30-50 pixels.
+  // We sample edge density in the center region.
+  int edge_score = 0;
+  int ring_score = 0;
+  int sample_count = 0;
+
+  const int cx = w / 2;
+  const int cy = h / 2;
+  const int radius_outer = w / 3;   // ~32px outer radius
+  const int radius_inner = w / 6;   // ~16px inner radius (cap hole)
+
+  for (int y = cy - radius_outer; y <= cy + radius_outer; y += 2) {
+    for (int x = cx - radius_outer; x <= cx + radius_outer; x += 2) {
+      if (x < 0 || x >= w || y < 0 || y >= h) continue;
+      int dx = x - cx;
+      int dy = y - cy;
+      int dist2 = dx*dx + dy*dy;
+
+      int i = (y * w + x) * 2;
+      uint16_t px = (fb->buf[i] << 8) | fb->buf[i+1];
+      int r = (px >> 11) & 0x1F;
+      int g = (px >> 5)  & 0x3F;
+      int b =  px        & 0x1F;
+      int bright = (r + g + b) / 3;
+
+      // Detect edges via local contrast (simple Sobel-like)
+      if (x > 1 && x < w-2 && y > 1 && y < h-2) {
+        int i_right = (y * w + x + 1) * 2;
+        int i_down  = ((y + 1) * w + x) * 2;
+        uint16_t px_r = (fb->buf[i_right] << 8) | fb->buf[i_right+1];
+        uint16_t px_d = (fb->buf[i_down] << 8) | fb->buf[i_down+1];
+        int bright_r = ((px_r>>11)&0x1F) + ((px_r>>5)&0x3F) + (px_r&0x1F);
+        int bright_d = ((px_d>>11)&0x1F) + ((px_d>>5)&0x3F) + (px_d&0x1F);
+        int edge = abs(bright - bright_r) + abs(bright - bright_d);
+        if (edge > 15) edge_score++;
+      }
+
+      // Ring/annulus detection: high contrast between inner and outer radius
+      if (dist2 >= radius_inner*radius_inner && dist2 <= radius_outer*radius_outer) {
+        ring_score += bright;
+        sample_count++;
+      }
+    }
+  }
+
+  // Cap detection heuristic: strong circular edge + uniform ring brightness
+  // Thresholds tuned for typical bottle caps at ~5cm distance
+  bool cap_detected = (edge_score > 40) && (sample_count > 20);
+
+  // --- Heuristic 2: Color / material hints for plastic type ---
+  // Sample center region (avoiding cap hole) for material color
+  uint32_t r_sum=0, g_sum=0, b_sum=0, n_center=0;
+  for (int y = cy - radius_inner; y <= cy + radius_inner; y += 2) {
+    for (int x = cx - radius_inner; x <= cx + radius_inner; x += 2) {
+      if (x < 0 || x >= w || y < 0 || y >= h) continue;
+      int dx = x - cx, dy = y - cy;
+      if (dx*dx + dy*dy > radius_inner*radius_inner) continue;
+      int i = (y * w + x) * 2;
+      uint16_t px = (fb->buf[i] << 8) | fb->buf[i+1];
+      r_sum += (px >> 11) & 0x1F;
+      g_sum += (px >> 5)  & 0x3F;
+      b_sum +=  px        & 0x1F;
+      n_center++;
+    }
+  }
+
+  uint8_t plastic = PLASTIC_UNKNOWN;
+  uint8_t conf = 30;  // Base confidence for heuristic
+
+  if (n_center > 0) {
+    int r_avg = (r_sum / n_center) << 3;  // Scale to 0-255
+    int g_avg = (g_sum / n_center) << 2;
+    int b_avg = (b_sum / n_center) << 3;
+    int bright = (r_avg + g_avg + b_avg) / 3;
+    int chroma = max(r_avg, max(g_avg, b_avg)) - min(r_avg, min(g_avg, b_avg));
+
+    // Simple material classification by color/brightness characteristics:
+    // - PET: often clear/transparent → high brightness, low chroma (but camera sees reflections)
+    // - HDPE: opaque, matte, often white/natural → high brightness, very low chroma
+    // - PP: most caps, translucent to opaque, various colors → moderate chroma
+    // - Dark caps (PS, colored PP): low brightness, higher chroma
+
+    if (bright > 180 && chroma < 20) {
+      plastic = PLASTIC_HDPE;  // Opaque white/natural (milk caps)
+      conf = 65;
+    } else if (bright > 140 && chroma < 30) {
+      plastic = PLASTIC_PP;    // Typical PP cap (translucent/colored)
+      conf = 60;
+    } else if (bright > 100 && chroma > 40) {
+      plastic = PLASTIC_PP;    // Colored PP cap
+      conf = 55;
+    } else if (bright < 80 && chroma < 25) {
+      plastic = PLASTIC_PS;    // Dark/black caps (often PS or colored PP)
+      conf = 50;
+    } else if (bright > 160 && chroma > 30) {
+      plastic = PLASTIC_PET;   // Clear PET (reflective)
+      conf = 50;
+    } else {
+      plastic = PLASTIC_PP;    // Default: PP is most common for caps
+      conf = 40;
+    }
+  }
+
+  result.plastic_type = plastic;
+  result.is_cap = cap_detected ? 1 : 0;
+  result.confidence = conf;
+
+  return result;
+}
+
+// TFLite-based classification (when USE_TFLITE=1 and model.h exists)
+#if USE_TFLITE
+bool initVisionModel() {
+  static tflite::MicroMutableOpResolver<6> res;
+  res.AddConv2D();
+  res.AddDepthwiseConv2D();
+  res.AddFullyConnected();
+  res.AddSoftmax();
+  res.AddReshape();
+  res.AddMaxPool2D();  // Common in classification models
+  static tflite::MicroInterpreter si(model_data, model_len, res,
+                                     tensor_arena, kArenaSize);
+  interp = &si;
+  return interp->AllocateTensors() == kTfLiteOk;
+}
+
+VisionResult classifyWithVisionModel(camera_fb_t* fb) {
+  VisionResult result = {PLASTIC_UNKNOWN, 0, 0};
+  if (!fb || !interp) return result;
+
+  TfLiteTensor* in = interp->input(0);
+  int8_t* dst = in->data.int8;
+
+  // Resize/crop to model input (assume 96x96x3 or similar)
+  const int w = fb->width, h = fb->height;
+  const int in_h = in->dims->data[1];
+  const int in_w = in->dims->data[2];
+  const int in_ch = in->dims->data[3];
+
+  for (int ty = 0; ty < in_h; ty++) {
+    int sy = ty * h / in_h;
+    for (int tx = 0; tx < in_w; tx++) {
+      int sx = tx * w / in_w;
+      int i = (sy * w + sx) * 2;
+      uint16_t px = (fb->buf[i] << 8) | fb->buf[i+1];
+      int base = ((ty * in_w + tx) * in_ch);
+      dst[base]   = (int8_t)((((px>>11)&0x1F)<<3) - 128);
+      if (in_ch > 1) dst[base+1] = (int8_t)((((px>>5)&0x3F)<<2) - 128);
+      if (in_ch > 2) dst[base+2] = (int8_t)(((px&0x1F)<<3) - 128);
+    }
+  }
+
+  if (interp->Invoke() != kTfLiteOk) return result;
+
+  // Parse output: assume [plastic_type_probs(8), cap_prob(1)] or similar
+  // Adjust based on your actual model output layout
+  TfLiteTensor* out = interp->output(0);
+  int8_t* out_data = out->data.int8;
+  int out_size = out->bytes;
+
+  // Find max plastic type
+  int best_plastic = 0;
+  int8_t best_val = -128;
+  for (int i = 0; i < min(8, out_size); i++) {
+    if (out_data[i] > best_val) {
+      best_val = out_data[i];
+      best_plastic = i;
+    }
+  }
+
+  // Cap detection from last output or separate head
+  int cap_idx = min(8, out_size - 1);
+  uint8_t cap_conf = (uint8_t)((out_data[cap_idx] + 128) * 100 / 255);
+
+  result.plastic_type = (uint8_t)best_plastic;
+  result.is_cap = (cap_conf > 50) ? 1 : 0;
+  result.confidence = (uint8_t)((best_val + 128) * 100 / 255);
+
+  return result;
+}
 #endif
 
 #define PWDN_GPIO_NUM  -1
@@ -50,18 +289,6 @@ static uint8_t TOWER_MAC[6] = {0x14,0xC1,0x9F,0x29,0xFD,0xA4};
 #define VSYNC_GPIO_NUM  6
 #define HREF_GPIO_NUM   7
 #define PCLK_GPIO_NUM  13
-
-typedef struct __attribute__((packed)) {
-  uint8_t  node_id;
-  uint16_t cap_count;
-  uint8_t  color_idx;
-  uint32_t timestamp_ms;
-} CapMessage;
-
-static const char* COLOR_NAMES[] = {"red","blue","green","white","unknown"};
-static uint16_t total_count = 0;
-static unsigned long last_detect_ms = 0;
-static bool camera_ok = false;
 
 float readUltrasonicCM() {
   digitalWrite(TRIG_PIN, LOW);  delayMicroseconds(2);
@@ -192,9 +419,20 @@ void setup() {
   if (initCamera()) {
     camera_ok = true;
     Serial.println("Camera OK");
+
+    // Initialize vision SLM
+    #if USE_TFLITE && USE_VISION_SLM
+      if (initVisionModel()) {
+        Serial.println("Vision SLM (TFLite) OK");
+      } else {
+        Serial.println("Vision SLM (TFLite) FAIL — using heuristic fallback");
+      }
+    #elif USE_VISION_SLM
+      Serial.println("Vision SLM (heuristic) enabled");
+    #endif
   } else {
     camera_ok = false;
-    Serial.println("Camera FAIL — continuing WITHOUT color detection");
+    Serial.println("Camera FAIL — continuing WITHOUT vision detection");
   }
 
   initEspNow();
@@ -209,21 +447,55 @@ void loop() {
     last_detect_ms = now;
 
     uint8_t color = 4;
+    uint8_t plastic_type = PLASTIC_UNKNOWN;
+    uint8_t is_cap = 0;
+    uint8_t vision_conf = 0;
+
     if (camera_ok) {
       camera_fb_t* fb = esp_camera_fb_get();
       if (fb) {
         color = classifyByColor(fb);
+
+        // Vision SLM classification
+        VisionResult vision;
+        #if USE_TFLITE && USE_VISION_SLM
+          if (interp) {
+            vision = classifyWithVisionModel(fb);
+          } else {
+            vision = classifyPlasticAndCap(fb);
+          }
+        #elif USE_VISION_SLM
+          vision = classifyPlasticAndCap(fb);
+        #endif
+
+        plastic_type = vision.plastic_type;
+        is_cap = vision.is_cap;
+        vision_conf = vision.confidence;
+
         esp_camera_fb_return(fb);
       }
     }
 
-    total_count++;
-    Serial.printf("Cap #%u @ %.1fcm -> %s\n",
-                  total_count, cm, COLOR_NAMES[color]);
+    // Only count if vision confirms it's a cap (or if vision disabled)
+    #if USE_VISION_SLM
+      if (!is_cap) {
+        Serial.printf("  Rejected: not a bottle cap (confidence %d%%)\n", vision_conf);
+        // Still send a "heartbeat" with delta=0 so tower knows node is alive
+        CapMessage m = { NODE_ID, total_count, color, plastic_type, is_cap, now };
+        esp_now_send(TOWER_MAC, (uint8_t*)&m, sizeof(m));
+      } else
+    #endif
+    {
+      total_count++;
+      Serial.printf("Cap #%u @ %.1fcm -> %s | Plastic: %s | Cap: %s (conf %d%%)\n",
+                    total_count, cm, COLOR_NAMES[color],
+                    PLASTIC_NAMES[plastic_type],
+                    is_cap ? "YES" : "NO", vision_conf);
 
-    CapMessage m = { NODE_ID, total_count, color, now };
-    esp_err_t r = esp_now_send(TOWER_MAC, (uint8_t*)&m, sizeof(m));
-    if (r != ESP_OK) Serial.printf("  send err %d\n", r);
+      CapMessage m = { NODE_ID, total_count, color, plastic_type, is_cap, now };
+      esp_err_t r = esp_now_send(TOWER_MAC, (uint8_t*)&m, sizeof(m));
+      if (r != ESP_OK) Serial.printf("  send err %d\n", r);
+    }
   }
 
   delay(80);

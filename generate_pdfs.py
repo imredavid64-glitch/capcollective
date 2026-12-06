@@ -263,7 +263,7 @@ def cover_html(title: str, subtitle: str, extra_meta: str = "") -> str:
         <strong>Version {html.escape(VERSION)}</strong> &middot; {today}<br>
         {html.escape(REPO_URL)}<br>
         Documentation: {html.escape(DOCS_URL)}<br>
-        MIT License
+        Content: CC BY-SA 4.0 &middot; Code: MIT &middot; Hardware: CERN-OHL-S v2
       </p>
       {extra_meta}
     </section>

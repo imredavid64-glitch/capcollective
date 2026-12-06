@@ -23,14 +23,15 @@ Complete ESP32/ESP32-S3 firmware for the Cap Collective IoT bottle cap counting 
 
 ```
 firmware/
-├── node1_cap_counter/          # ESP32-S3 CAM + Ultrasonic + Color Detection
-│   ├── node1_cap_counter.ino   # Minimal version (from deepseek_cpp_20261011_4d43bc.cpp)
-│   └── node1_full.ino          # Full version with camera + TFLite (from deepseek_cpp_20261011_f5da65.cpp)
-├── node2_cap_counter/          # Simpler ESP32 cap counter
-│   ├── node2_cap_counter.ino   # Main firmware (from deepseek_cpp_20261011_9cd370.cpp)
-│   └── node2_config.h          # Configuration (from deepseek_cpp_20261011_945e28.cpp)
-├── radio_tower/                # Central hub receiver
-│   └── radio_tower.ino         # Full hub firmware (from deepseek_cpp_20261011_dae55a.cpp)
+├── node1_cap_counter/          # ESP32-S3 CAM + ultrasonic + color detection (NODE_ID 1)
+│   ├── src/main.ino
+│   └── platformio.ini
+├── node2_cap_counter/          # Same firmware as Node 1, NODE_ID 2
+│   ├── src/main.ino
+│   └── platformio.ini
+├── radio_tower/                # Central hub receiver (touch screen, OLED, SD, WiFi upload)
+│   ├── src/main.ino
+│   └── platformio.ini
 └── libraries/                  # Required Arduino libraries (see below)
 ```
 
@@ -52,11 +53,16 @@ firmware/
 | **Sensor** | IR Beam-break (FC-51) or Ultrasonic |
 | **Radio** | ESP-NOW on WiFi Channel 1 |
 
+> **Wiring warning (HC-SR04):** the sensor's ECHO pin outputs **5 V**, but ESP32-S3 pins
+> are **3.3 V only**. Put a divider between ECHO and GPIO 1 (about 1 kΩ from ECHO to the
+> pin, 2 kΩ from the pin to GND), or use an HC-SR04P / level shifter. Power the sensor
+> from 5 V. Without the divider the pin can be damaged.
+
 ### Radio Tower — Central Hub (ESP32-S3)
 | Component | Pin / Spec |
 |-----------|------------|
 | **MCU** | ESP32-S3 (with PSRAM) |
-| **TFT Display** | ST7735 160×128: SCK=21, MOSI=14, CS=47, DC=41, RST=-1 |
+| **TFT Display** | ILI9341 2.8" 240×320 + XPT2046 touch: SCK=21, MOSI=14, CS=47, DC=41, RST=42, T_CS=44, T_DO=48 (display SKO left unconnected, LED to 3V3) |
 | **OLED Display** | SSD1306 128×64: SDA=1, SCL=2 |
 | **SD Card** | SD_MMC: CLK=39, CMD=38, D0=40 |
 | **Camera** | OV2640 (presence prompt only - skin-tone heuristic, not biometric) |
@@ -72,7 +78,8 @@ ESP-NOW (built-in)
 WiFi (built-in)
 esp_camera (built-in for ESP32)
 Adafruit GFX Library
-Adafruit ST7735 and ST7789 Library
+Adafruit ILI9341
+XPT2046_Touchscreen
 Adafruit SSD1306
 SD_MMC (built-in for ESP32)
 HTTPClient (built-in; used for the Supabase PostgREST upload)
@@ -221,7 +228,8 @@ supabase functions deploy dashboard --no-verify-jwt
 
 ## License
 
-MIT — Open source for educational use.
+The firmware is MIT (`LICENSE-CODE` in the main kit). Enclosure and other hardware designs in
+`cad/` are CERN-OHL-S v2 (`LICENSE-HARDWARE`).
 
 ## Related Documentation
 

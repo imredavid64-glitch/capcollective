@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Licensing
+- Split into three licenses: MIT for code, CC BY-SA 4.0 for content, CERN-OHL-S v2 for hardware. `LICENSE` is now an index.
+- README, MkDocs license page, dashboard footer, firmware docs and PDF cover text updated to match.
+
+### Maintainer documents
+- Added `BUSINESS_MODEL.md`, `SURVEY_QUESTIONS_EN.md` and `SURVEY_QUESTIONS_HU.md` (not part of the school kit or PDFs).
+- Removed unverified compliance claims, recomputed the cost and cash-flow tables, and marked planned files as planned.
+- Linked them from the README, `sync_docs.py` and the MkDocs nav.
+
+### Docs
+- Refreshed `33_REMAINING_GAPS_AND_TECHNICAL_DEBT.md` with this pass and the open items.
+
+---
+
 ## [1.1.1] - 2026-11-16 - School-readiness review
 
 Fixes from a school-adoption review (safety, privacy, legal, accuracy). Nothing here

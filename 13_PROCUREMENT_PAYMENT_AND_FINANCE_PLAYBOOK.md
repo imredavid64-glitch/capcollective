@@ -16,7 +16,7 @@ There are **5 ways** a school can pay for Cap Collective. Most schools use a mix
 | **D. Donation / Sponsorship** | 2-8 wks | Medium | Community ties |
 | **E. Revenue pre-sales** | 4-6 wks | Low | Kickstart, low capital |
 
-> **Strategy:** Ask for **Path A or B for $500-1,000 now**, and run **Path C (grants) in parallel** to fund the scale-up.
+> **Strategy:** Ask for **Path A or B for the Core tier (about $1,000 or less, see the budget in Part 2)**, and run **Path C (grants) in parallel** to fund the scale-up.
 
 ---
 
@@ -40,17 +40,23 @@ There are **5 ways** a school can pay for Cap Collective. Most schools use a mix
 ```
 CAP COLLECTIVE — BUDGET JUSTIFICATION
 
-Requested: $1,120 (Core tier startup)
+Requested: $993 (Core tier startup, estimate; EUR lines at 1 EUR = 1.10 USD)
 Budget code: [ask finance]
 Alignment: [STEM / Sustainability / Curriculum]
 
 Items:
-  Heat press ...................... $350
-  Hand tools & PPE ................ $250
-  Collection box materials ........ $150
-  Shredder ........................ $220
-  Sensor kits (ESP32+IR ×5) ....... $50
-  Consumables ..................... $100
+  Heat press ...................... $352
+  Hand tools & workshop kit ....... $275
+  PPE set ......................... $170
+  Collection box materials (3) .... $66
+  Bought-in plastic flake (20 kg) . $70   (ESTIMATE ~$3.50/kg: get a quote)
+  Consumables ..................... $60
+  --------------------------------------
+  Total ........................... $993
+
+Not included: a plastic-rated shredder (Core uses bought-in flake),
+ESP32 sensor kits (optional, +$45), respirators (only if your safety
+lead specifies them), shipping/tax, and any local price differences.
 
 Rationale: One-time startup. Product revenue (~$500/semester)
 offsets recurring costs. Reduces waste-management spend by ~[X].
@@ -59,6 +65,14 @@ Expected outcomes: 10,000+ caps diverted, 50+ students certified,
 $500+ revenue, curriculum for [X] students.
 ```
 *(Itemized costs auto-generate from Command Center → Procurement tab.)*
+
+**Tier totals used across this kit** (USD estimates from `csv/02_Equipment_Procurement.csv`; EUR converted at an assumed 1.10; all need local quotes):
+
+| Tier | Added cost | Cumulative | Notes |
+|------|-----------|------------|-------|
+| Core | about $993 | about $993 | Bought-in flake, no shredder |
+| FabLab | about $1,419 | about $2,412 + shredder | Press, 3D printer, sensors. A **plastic-rated shredder is not priced**: get quotes. With it, the cumulative total lands in the $2,500-5,000 range quoted elsewhere |
+| Center | about $19,855 | about $22,267 + shredder | Injection molder, laser, molds, ventilation. Kit-wide wording is "$10,000+" |
 
 ### Purchase Requisition (what finance needs)
 See **Forms Pack (`15_...`)**: Purchase Requisition Form. Fields usually required: item, qty, unit cost, vendor, total, budget code, justification, approvals.
@@ -217,6 +231,9 @@ Sell products/pledges before you have everything:
 |--------|------|----------|
 | Capi Spain | ppcapispain.com | Standard molds |
 | DME | dmeeu.com | Custom CNC aluminum molds |
+
+### Bought-in Plastic Flake (Core tier)
+Core tier buys clean HDPE/PP flake instead of shredding caps. Sources: local plastic recyclers or regrind suppliers, and Precious Plastic community collectives. Budget roughly $3-4 per kg as an **estimate only** (price varies by region, color sorting, cleanliness and shipping), and get at least two quotes. Ask for HDPE/PP (recycling codes 2 and 5), cleaned and food-contact history stated.
 
 ### Shredders (plastic-rated only)
 Office paper shredders (for example the Fellowes 99Ci or Hama Premium M10+ listed in earlier versions of this kit) are **not** suitable for rigid plastic caps. Request quotes from suppliers of plastic shredders or granulators (see doc 30), and ask each one for the guarding, emergency-stop and noise specifications. Do not budget from the old paper-shredder prices.

@@ -4,7 +4,7 @@
 > school implementation. This document lists the **remaining technical/developer gaps**
 > found during a deeper audit, with severity and recommended action.
 >
-> Last reviewed: 2026-11-16 (v1.1.1 school-readiness review).
+> Last reviewed: 2026-12-05 (license split, maintainer-doc scrub).
 
 ## How to read
 
@@ -100,9 +100,21 @@
 | G7 | Invented pilot results; deck and README targets disagreed | High | **Fixed** — pilot claims removed, targets unified as planning targets |
 | G8 | Keychain mold geometry broken; box panels did not close; coaster frame material unsafe/unspecified | High | **Fixed** — geometry corrected and re-exported with OpenSCAD 2021.01; material warnings added. **Open:** print/cut trial pieces |
 | G9 | Forms lacked emergency-treatment, off-site and camera notice; Form 15 contradicted the cameras | Medium | **Fixed** — Forms 18 to 20 added, Form 15 corrected. **Open:** legal review |
-| G10 | License page contradicted `LICENSE` and claimed trademarks, patents, export class | Medium | **Fixed** — page now matches the MIT `LICENSE`. **Decision for the owner:** keep MIT everywhere or add a separate content license |
+| G10 | License page contradicted `LICENSE` and claimed trademarks, patents, export class | Medium | **Fixed** — three-license split: MIT for code (`LICENSE-CODE`), CC BY-SA 4.0 for content (`LICENSE-CONTENT`), CERN-OHL-S v2 for hardware (`LICENSE-HARDWARE`). `LICENSE` is an index, and the docs page, README, footer and firmware text match. **Open:** a lawyer should confirm the split. Third-party files in the repo root (the Instructables PDF and similar) are not ours to relicense: review or remove them |
 | G11 | NGSS code descriptions wrong; unverified "EPA WARM" attribution; km/miles mix-up | Medium | **Fixed** |
 | G12 | No one-hour entry point; stray Freebuff emails; maintainer docs inside school PDF | Medium | **Fixed** — `START_HERE.md`, emails removed, PDF excludes docs 00 and 33 |
+
+## H. Maintainer-document pass (2026-12-05)
+
+| # | Gap | Severity | Status |
+|---|-----|----------|--------|
+| H1 | `BUSINESS_MODEL.md` and survey files claimed GDPR compliance, a live survey domain and an 18-month cash-flow break-even | High | **Fixed** — claims replaced by neutral wording. Costs recomputed: the model peaks at about 28M HUF cumulative deficit at the end of Y2 and turns cash-flow positive in Y3. **Open:** the funding ask must be set again by the founder, and an accountant and a lawyer must review the model |
+| H2 | Survey sample arithmetic was inconsistent (letters, response counts, totals) | Medium | **Fixed** — about 2,800 letters, about 250 responses, phone follow-up to about 300. School counts are rough estimates: **Open:** verify against the KIR register |
+| H3 | Hungarian survey had machine-translation errors | Medium | **Fixed** for obvious errors. **Open:** native-speaker review before use |
+| H4 | New maintainer docs were not linked from README, MkDocs or `sync_docs.py` | Low | **Fixed** — README rows, `sync_docs.py` step 35 and MkDocs nav added. They stay out of the school PDF |
+| H5 | `firmware/node2_cap_counter/huge_app.csv` was untracked but referenced by its `platformio.ini` | Medium | **Open** — commit the file (identical to node1) or the node2 CI build fails |
+
+**Still needs people (not closable from this repo):** safety-professional review, adult test runs, Supabase end-to-end test, CAD trial prints, legal and DPO review, a pilot school, firmware compile on a machine with PlatformIO, rotating any WiFi passwords that were ever committed.
 
 ## Recommended next actions (remaining)
 

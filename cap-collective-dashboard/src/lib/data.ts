@@ -13,29 +13,73 @@ export const SHEETS_CONFIG = {
   },
 };
 
-// Tracks whether the most recent impact fetch actually reached the sheet.
-// Used to label the dashboard honestly instead of always claiming "live".
-let impactTabWasLive = false;
-
 // Build CSV export URLs
 export function buildCsvUrl(gid: string): string {
   const base = `https://docs.google.com/spreadsheets/d/${SHEETS_CONFIG.sheetId}/export`;
   return `${base}?format=csv&gid=${gid}`;
 }
 
-// Parse CSV text to array of objects
+// RFC 4180 style CSV parser: handles quoted cells containing commas, doubled
+// quotes ("") and line breaks, plus CRLF. Google Sheets quotes formatted values
+// such as "1,234" or "$2,847.50", so a plain split(',') would corrupt them.
+function parseCsvRows(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let cell = '';
+  let inQuotes = false;
+  let wasQuoted = false;
+
+  const endCell = () => {
+    row.push(cell.trim());
+    cell = '';
+    wasQuoted = false;
+  };
+  const endRow = () => {
+    endCell();
+    if (row.some(c => c !== '')) rows.push(row);
+    row = [];
+  };
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') {
+          cell += '"';
+          i++;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        cell += ch;
+      }
+    } else if (ch === '"' && !wasQuoted && cell.trim() === '') {
+      cell = '';
+      inQuotes = true;
+      wasQuoted = true;
+    } else if (ch === ',') {
+      endCell();
+    } else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      endRow();
+    } else {
+      cell += ch;
+    }
+  }
+  endRow();
+  return rows;
+}
+
+// Parse CSV text to array of objects keyed by the header row.
+// Rows whose cell count differs from the header are dropped.
 export function parseCsv(csvText: string): Record<string, string>[] {
-  const lines = csvText.trim().split('\n');
-  if (lines.length < 2) return [];
+  const all = parseCsvRows(csvText);
+  if (all.length < 2) return [];
 
-  // Strip surrounding quotes, then trim: handles ` " value " ` correctly.
-  const cleanCell = (cell: string) => cell.trim().replace(/^"|"$/g, '').trim();
-
-  const headers = lines[0].split(',').map(cleanCell);
+  const headers = all[0];
   const rows: Record<string, string>[] = [];
-
-  for (let i = 1; i < lines.length; i++) {
-    const values = lines[i].split(',').map(cleanCell);
+  for (let i = 1; i < all.length; i++) {
+    const values = all[i];
     if (values.length === headers.length) {
       const row: Record<string, string> = {};
       headers.forEach((header, index) => {
@@ -45,6 +89,28 @@ export function parseCsv(csvText: string): Record<string, string>[] {
     }
   }
   return rows;
+}
+
+// Header matching ignores case, spaces and punctuation, so "Role(s)", "Roles"
+// and "role" are the same column, and "Cap Count" can stand in for "Count".
+function norm(s: string): string {
+  return s.toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function pick(row: Record<string, string>, ...names: string[]): string | undefined {
+  const wanted = names.map(norm);
+  for (const key of Object.keys(row)) {
+    if (wanted.includes(norm(key)) && row[key] !== '') return row[key];
+  }
+  return undefined;
+}
+
+// Parses "1,234", "$2,847.50", "70%" and "12" safely. Anything unreadable becomes 0.
+// Note: European decimal commas ("2,5") are read as thousands separators.
+function num(value: string | undefined): number {
+  if (!value) return 0;
+  const n = parseFloat(value.replace(/[^0-9.\-]/g, ''));
+  return Number.isFinite(n) ? n : 0;
 }
 
 // Fetch and parse a CSV tab
@@ -64,6 +130,11 @@ async function fetchSheetTab(gid: string): Promise<Record<string, string>[]> {
     }
     
     const text = await response.text();
+    // A sheet that is not published returns an HTML sign-in page, not CSV.
+    if (/^\s*<(!doctype|html)/i.test(text)) {
+      console.warn(`Sheet tab ${gid} returned HTML; publish the sheet to the web as CSV.`);
+      return [];
+    }
     return parseCsv(text);
   } catch (error) {
     console.error(`Error fetching sheet tab ${gid}:`, error);
@@ -71,28 +142,62 @@ async function fetchSheetTab(gid: string): Promise<Record<string, string>[]> {
   }
 }
 
-// Transform raw sheet data to typed structures
-export async function fetchImpactMetrics(): Promise<ImpactMetrics> {
-  const data = await fetchSheetTab(SHEETS_CONFIG.tabs.impactDashboard);
-  
-  if (data.length === 0) {
-    // Return mock data for development/testing
-    impactTabWasLive = false;
-    return getMockImpactMetrics();
-  }
-  
-  impactTabWasLive = true;
-  // Expecting a single row with these columns
-  const row = data[0];
-  return {
-    capsCollected: parseInt(row['Caps Collected'] || row['caps_collected'] || '0'),
-    weightKg: parseFloat(row['Weight (kg)'] || row['weight_kg'] || '0'),
-    co2eAvoided: parseFloat(row['CO2e Avoided (kg)'] || row['co2e_avoided'] || '0'),
-    productsMade: parseInt(row['Products Made'] || row['products_made'] || '0'),
-    revenue: parseFloat(row['Revenue ($)'] || row['revenue'] || '0'),
-    studentsEngaged: parseInt(row['Students Engaged'] || row['students_engaged'] || '0'),
-    lastUpdated: row['Last Updated'] || row['last_updated'] || new Date().toISOString(),
+// Metric names accepted for each impact figure, in either sheet layout.
+const IMPACT_FIELDS = {
+  capsCollected: ['Caps Collected', 'caps_collected'],
+  weightKg: ['Weight (kg)', 'Weight Diverted (kg)', 'weight_kg'],
+  co2eAvoided: ['CO2e Avoided (kg)', 'co2e_avoided'],
+  productsMade: ['Products Made', 'products_made'],
+  revenue: ['Revenue ($)', 'Revenue (USD)', 'Revenue', 'revenue'],
+  studentsEngaged: ['Students Engaged', 'students_engaged'],
+  lastUpdated: ['Last Updated', 'last_updated'],
+};
+
+// Reads either layout: one wide row (a column per metric) or the Command Center
+// template's vertical Metric / Value rows. Returns null if no metric is recognised.
+function parseImpactRows(data: Record<string, string>[]): ImpactMetrics | null {
+  const first = data[0];
+  const vertical = Object.keys(first).some(k => norm(k) === 'metric');
+  const lookup = (names: string[]): string | undefined => {
+    if (!vertical) return pick(first, ...names);
+    const wanted = names.map(norm);
+    const hit = data.find(r => wanted.includes(norm(pick(r, 'Metric') || '')));
+    return hit ? pick(hit, 'Value') : undefined;
   };
+
+  const raw = {
+    capsCollected: lookup(IMPACT_FIELDS.capsCollected),
+    weightKg: lookup(IMPACT_FIELDS.weightKg),
+    co2eAvoided: lookup(IMPACT_FIELDS.co2eAvoided),
+    productsMade: lookup(IMPACT_FIELDS.productsMade),
+    revenue: lookup(IMPACT_FIELDS.revenue),
+    studentsEngaged: lookup(IMPACT_FIELDS.studentsEngaged),
+  };
+  if (Object.values(raw).every(v => v === undefined)) return null;
+
+  return {
+    capsCollected: Math.round(num(raw.capsCollected)),
+    weightKg: num(raw.weightKg),
+    co2eAvoided: num(raw.co2eAvoided),
+    productsMade: Math.round(num(raw.productsMade)),
+    revenue: num(raw.revenue),
+    studentsEngaged: Math.round(num(raw.studentsEngaged)),
+    lastUpdated: lookup(IMPACT_FIELDS.lastUpdated) || new Date().toISOString(),
+  };
+}
+
+// "live" only when the impact tab was reachable AND its columns were recognised.
+async function loadImpact(): Promise<{ metrics: ImpactMetrics; live: boolean }> {
+  const data = await fetchSheetTab(SHEETS_CONFIG.tabs.impactDashboard);
+  const parsed = data.length > 0 ? parseImpactRows(data) : null;
+  if (!parsed) {
+    return { metrics: getMockImpactMetrics(), live: false };
+  }
+  return { metrics: parsed, live: true };
+}
+
+export async function fetchImpactMetrics(): Promise<ImpactMetrics> {
+  return (await loadImpact()).metrics;
 }
 
 export async function fetchCollectionTrend(): Promise<CollectionDataPoint[]> {
@@ -103,12 +208,12 @@ export async function fetchCollectionTrend(): Promise<CollectionDataPoint[]> {
   }
   
   return data
-    .filter(row => row['Date'] && row['Count'])
+    .filter(row => pick(row, 'Date') && pick(row, 'Count', 'Cap Count', 'Caps'))
     .map(row => ({
-      date: row['Date'],
-      count: parseInt(row['Count'] || '0'),
-      weightKg: parseFloat(row['Weight (kg)'] || row['Weight_kg'] || '0'),
-      location: row['Location'] || 'Unknown',
+      date: pick(row, 'Date') as string,
+      count: Math.round(num(pick(row, 'Count', 'Cap Count', 'Caps'))),
+      weightKg: num(pick(row, 'Weight (kg)', 'Weight_kg')),
+      location: pick(row, 'Location') || 'Unknown',
     }))
     .slice(-52); // Last 52 weeks
 }
@@ -121,17 +226,30 @@ export async function fetchProductMix(): Promise<ProductData[]> {
   }
   
   return data
-    .filter(row => row['SKU'] && row['Product'])
-    .map(row => ({
-      sku: row['SKU'],
-      name: row['Product'],
-      quantityMade: parseInt(row['Qty Made'] || row['Quantity Made'] || '0'),
-      quantitySold: parseInt(row['Qty Sold'] || row['Quantity Sold'] || '0'),
-      price: parseFloat(row['Price'] || '0'),
-      revenue: parseFloat(row['Revenue'] || '0'),
-      materialCost: parseFloat(row['Material Cost'] || row['Material_Cost'] || '0'),
-      margin: parseFloat(row['Margin'] || '0'),
-    }));
+    .filter(row => pick(row, 'SKU') && pick(row, 'Product'))
+    .map(row => {
+      const quantitySold = Math.round(num(pick(row, 'Qty Sold', 'Quantity Sold')));
+      const price = num(pick(row, 'Price'));
+      const materialCost = num(pick(row, 'Material Cost', 'Material_Cost'));
+      // The template's Revenue and Margin % are formulas; derive them if blank.
+      const revenueCell = pick(row, 'Revenue');
+      const marginCell = pick(row, 'Margin', 'Margin %');
+      return {
+        sku: pick(row, 'SKU') as string,
+        name: pick(row, 'Product') as string,
+        quantityMade: Math.round(num(pick(row, 'Qty Made', 'Quantity Made'))),
+        quantitySold,
+        price,
+        revenue: revenueCell !== undefined ? num(revenueCell) : quantitySold * price,
+        materialCost,
+        margin:
+          marginCell !== undefined
+            ? num(marginCell)
+            : price > 0
+              ? Math.round(((price - materialCost) / price) * 100)
+              : 0,
+      };
+    });
 }
 
 export async function fetchLeaderboard(): Promise<StudentLeaderboardEntry[]> {
@@ -142,15 +260,16 @@ export async function fetchLeaderboard(): Promise<StudentLeaderboardEntry[]> {
   }
   
   return data
-    .filter(row => row['Student Code'] || row['Student Name'] || row['Name'])
+    .filter(row => pick(row, 'Student Code', 'Student Name', 'Name'))
     .map(row => ({
-      name: row['Student Code'] || row['Student Name'] || row['Name'] || 'Anonymous',
-      grade: row['Grade'] || 'N/A',
-      role: row['Role'] || row['Roles'] || 'Member',
-      hours: parseFloat(row['Hours Logged'] || row['Hours'] || '0'),
-      capsCollected: parseInt(row['Caps Collected'] || row['Caps_Collected'] || '0'),
+      name: pick(row, 'Student Code', 'Student Name', 'Name') || 'Anonymous',
+      grade: pick(row, 'Grade') || 'N/A',
+      role: pick(row, 'Role', 'Roles') || 'Member',
+      hours: num(pick(row, 'Hours Logged', 'Hours')),
+      capsCollected: Math.round(num(pick(row, 'Caps Collected', 'Caps_Collected'))),
     }))
-    .sort((a, b) => b.capsCollected - a.capsCollected)
+    // The template has no per-student cap count, so fall back to hours logged.
+    .sort((a, b) => b.capsCollected - a.capsCollected || b.hours - a.hours)
     .slice(0, 10)
     .map((entry, index) => ({
       ...entry,
@@ -173,22 +292,25 @@ export async function fetchSensorData(): Promise<SensorDataPoint[]> {
   }
   
   return data
-    .filter(row => row['Timestamp'] && row['Bin ID'])
-    .map(row => ({
-      timestamp: row['Timestamp'],
-      binId: row['Bin ID'],
-      count: parseInt(row['Count'] || '0'),
-      fillPercent: parseFloat(row['Fill %'] || row['Fill_Percent'] || '0'),
-      temperature: parseFloat(row['Temperature'] || '22'),
-      status: row['Status'] || 'OK',
-    }))
+    .filter(row => pick(row, 'Timestamp') && pick(row, 'Bin ID'))
+    .map(row => {
+      const temp = pick(row, 'Temperature', 'Temperature (C)');
+      return {
+        timestamp: pick(row, 'Timestamp') as string,
+        binId: pick(row, 'Bin ID') as string,
+        count: Math.round(num(pick(row, 'Count'))),
+        fillPercent: num(pick(row, 'Fill %', 'Fill_Percent')),
+        temperature: temp !== undefined ? num(temp) : 22,
+        status: pick(row, 'Status') || 'OK',
+      };
+    })
     .slice(-100);
 }
 
 // Fetch all dashboard data in parallel
 export async function fetchDashboardData(): Promise<DashboardData> {
-  const [impact, collectionTrend, productMix, leaderboard, sensorData] = await Promise.all([
-    fetchImpactMetrics(),
+  const [{ metrics: impact, live }, collectionTrend, productMix, leaderboard, sensorData] = await Promise.all([
+    loadImpact(),
     fetchCollectionTrend(),
     fetchProductMix(),
     fetchLeaderboard(),
@@ -201,7 +323,7 @@ export async function fetchDashboardData(): Promise<DashboardData> {
     productMix,
     leaderboard,
     sensorData,
-    dataSource: impactTabWasLive ? 'live' : 'demo',
+    dataSource: live ? 'live' : 'demo',
   };
 }
 

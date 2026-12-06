@@ -81,4 +81,4 @@ misleading claim.
 - Students: Grades 3–12 (K-2 with teacher assistance)
 - Time: 18-week (one semester) implementation program
 
-MIT License | https://github.com/imredavid64-glitch/capcollective
+MIT (code) / CC BY-SA 4.0 (content) / CERN-OHL-S v2 (hardware) | https://github.com/imredavid64-glitch/capcollective

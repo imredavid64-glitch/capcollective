@@ -1,16 +1,18 @@
 Item,Tier,Qty,Unit Cost,Currency,Est. Total (USD),Regional Supplier,Link,Status,Lead Time (wks)
-Heat Press (Transmax),Core,1,320,EUR,,YOW! (DE),,Ordered,2
-Hand Tool Kit,Core,2,45,EUR,,ronixtools,,Received,1
-PPE Bundle (10x),Core,1,180,EUR,,Amazon.de,,Ordered,1
-DIY Box Materials,Core,5,20,EUR,,Local hardware,,Received,1
-Secabo TC5 Press,FabLab,1,950,EUR,,YOW! (DE),,Research,3
-Bambu Lab A1,FabLab,1,299,EUR,,Bambu,,Research,2
-Arduino/ESP32 Sensor Kit,FabLab,5,9,USD,,Amazon,,Ordered,1
-Plastic-rated shredder (PLACEHOLDER price: get quotes),FabLab,1,220,EUR,,Plastic equipment supplier,,Research,2
-SDS Injection Mini 2,Center,1,3200,EUR,,SDS UK,,Research,6
-Trotec Speedy 50,Center,1,12000,EUR,,Trotec,,Research,8
-Precision Aluminum Molds,Center,3,450,EUR,,DME,,Research,4
-Industrial Ventilation,Center,1,1500,EUR,,Local HVAC,,Research,3
+Heat Press (Transmax),Core,1,320,EUR,352,YOW! (DE),,Ordered,2
+Hand tool and workshop kit (doc 14 section 1.1),Core,1,275,USD,275,Local hardware / ronixtools,,Received,1
+PPE set (doc 14 section 1.2; respirators only as your safety lead specifies),Core,1,170,USD,170,Safety supplier,,Ordered,1
+DIY Box Materials,Core,3,20,EUR,66,Local hardware,,Received,1
+"Bought-in plastic flake HDPE/PP, per kg (ESTIMATE - get a quote)",Core,20,3.5,USD,70,Plastic recycler / Precious Plastic community,,Research,2
+"Consumables (parchment, wash supplies)",Core,1,60,USD,60,Local supplier,,Research,1
+Secabo TC5 Press,FabLab,1,950,EUR,1045,YOW! (DE),,Research,3
+Bambu Lab A1,FabLab,1,299,EUR,328.9,Bambu,,Research,2
+Arduino/ESP32 Sensor Kit,FabLab,5,9,USD,45,Amazon,,Ordered,1
+Plastic-rated shredder (NOT PRICED - get quotes),FabLab,1,,USD,0,Plastic equipment supplier,,Needs quote,2
+SDS Injection Mini 2,Center,1,3200,EUR,3520,SDS UK,,Research,6
+Trotec Speedy 50,Center,1,12000,EUR,13200,Trotec,,Research,8
+Precision Aluminum Molds,Center,3,450,EUR,1485,DME,,Research,4
+Industrial Ventilation,Center,1,1500,EUR,1650,Local HVAC,,Research,3
 ,,,,,,,,,
 Core Total,,,,,,"=SUMIF($B$2:$B$100,""Core"",$F$2:$F$100)",,,
 FabLab Total,,,,,,"=SUMIF($B$2:$B$100,""FabLab"",$F$2:$F$100)",,,

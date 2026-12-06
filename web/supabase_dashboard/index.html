@@ -12,9 +12,18 @@
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--fg);
        font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:1.5rem}
-  h1{font-size:1.3rem;margin:0 0 1.2rem;display:flex;align-items:center;gap:.5rem}
+  h1{font-size:1.3rem;margin:0;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
   h2{font-size:.75rem;color:var(--muted);text-transform:uppercase;
      letter-spacing:.08em;margin:0 0 .6rem}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;
+          flex-wrap:wrap;margin:0 0 1.2rem}
+  .topbar nav{display:flex;align-items:center;gap:.6rem}
+  .topbar a{color:var(--accent);font-size:.85rem;text-decoration:none}
+  .topbar a:hover{text-decoration:underline}
+  .lang{display:inline-flex;border:1px solid #2a3555;border-radius:8px;overflow:hidden}
+  .lang button{background:transparent;color:var(--muted);border:0;padding:.3rem .7rem;
+               font:inherit;font-size:.78rem;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:#222b45;color:var(--fg)}
   .pulse{width:9px;height:9px;border-radius:50%;background:var(--green);
          box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:p 2s infinite}
   @keyframes p{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}
@@ -37,40 +46,168 @@
   canvas{max-height:260px}
   .tag{display:inline-block;padding:.15rem .5rem;border-radius:6px;font-size:.7rem;
        background:#222b45;color:#9fb0d0;margin-left:.4rem}
+
+  /* About section */
+  .about{margin-top:2rem}
+  .about h3{font-size:1.05rem;margin:1.6rem 0 .5rem;color:var(--fg)}
+  .about h3:first-of-type{margin-top:.4rem}
+  .about p,.about li{font-size:.92rem;line-height:1.6;color:#c9d3e6;margin:.5rem 0}
+  .about ul{padding-left:1.2rem;margin:.4rem 0}
+  .about b{color:var(--fg)}
+  .about .meta{background:#101629;border:1px solid #222b45;border-radius:10px;
+               padding:.8rem 1rem;margin:.4rem 0 1rem;font-size:.88rem;line-height:1.7}
+  .about .meta div{color:#c9d3e6}
+  .about .formula{font-size:1.05rem;text-align:center;padding:.7rem;margin:.7rem 0;
+                  background:#101629;border-radius:10px;font-family:Georgia,"Times New Roman",serif}
+  .about ol.refs{padding-left:1.4rem}
+  .about ol.refs li{font-size:.82rem;color:#9fb0d0}
+  html[lang="hu"] .en, html:not([lang="hu"]) .hu{display:none}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1><span class="pulse"></span> Bottle Cap Analytics <span class="tag" id="conn">connecting…</span></h1>
+  <div class="topbar">
+    <h1><span class="pulse"></span> <span data-i18n="title">Bottle Cap Analytics</span>
+        <span class="tag" id="conn">…</span></h1>
+    <nav>
+      <a href="#about" data-i18n="nav_about">About the project</a>
+      <span class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="hu" aria-pressed="false">HU</button>
+      </span>
+    </nav>
+  </div>
 
   <div class="row">
     <div class="card stat"><div class="val" id="s1">0</div>
-      <div class="lbl">Node 1 total</div><div class="sub" id="s1sub">—</div></div>
+      <div class="lbl"><span data-i18n="node">Node</span> 1 <span data-i18n="total">total</span></div><div class="sub" id="s1sub">—</div></div>
     <div class="card stat"><div class="val" id="s2">0</div>
-      <div class="lbl">Node 2 total</div><div class="sub" id="s2sub">—</div></div>
+      <div class="lbl"><span data-i18n="node">Node</span> 2 <span data-i18n="total">total</span></div><div class="sub" id="s2sub">—</div></div>
     <div class="card stat"><div class="val" id="st">0</div>
-      <div class="lbl">All-time total</div><div class="sub" id="stsub">—</div></div>
+      <div class="lbl" data-i18n="alltime">All-time total</div><div class="sub" id="stsub">—</div></div>
     <div class="card stat"><div class="val" id="stoday">0</div>
-      <div class="lbl">Today</div><div class="sub" id="stodaysub">—</div></div>
+      <div class="lbl" data-i18n="today">Today</div><div class="sub" id="stodaysub">—</div></div>
   </div>
 
   <div class="row row-2">
-    <div class="card"><h2>Caps per hour (last 24h)</h2><canvas id="lineChart"></canvas></div>
-    <div class="card"><h2>Color distribution</h2><canvas id="pieChart"></canvas></div>
+    <div class="card"><h2 data-i18n="h_hourly">Caps per hour (last 24h)</h2><canvas id="lineChart"></canvas></div>
+    <div class="card"><h2 data-i18n="h_colors">Color distribution</h2><canvas id="pieChart"></canvas></div>
   </div>
   <div class="row row-2">
-    <div class="card"><h2>Caps per node</h2><canvas id="barChart"></canvas></div>
-    <div class="card"><h2>Node health</h2>
-      <table><thead><tr><th>Node</th><th>Last seen</th><th>Status</th></tr></thead>
+    <div class="card"><h2 data-i18n="h_pernode">Caps per node</h2><canvas id="barChart"></canvas></div>
+    <div class="card"><h2 data-i18n="h_health">Node health</h2>
+      <table><thead><tr><th data-i18n="th_node">Node</th><th data-i18n="th_lastseen">Last seen</th><th data-i18n="th_status">Status</th></tr></thead>
       <tbody id="healthBody"></tbody></table>
     </div>
   </div>
 
   <div class="card">
-    <h2>Recent events</h2>
-    <table><thead><tr><th>Time</th><th>Node</th><th>Count</th><th>Color</th></tr></thead>
-    <tbody id="events"><tr><td colspan="4" style="color:#7f8ba5">Loading…</td></tr></tbody></table>
+    <h2 data-i18n="h_events">Recent events</h2>
+    <table><thead><tr><th data-i18n="th_time">Time</th><th data-i18n="th_node2">Node</th><th data-i18n="th_count">Count</th><th data-i18n="th_color">Color</th></tr></thead>
+    <tbody id="events"><tr><td colspan="4" style="color:#7f8ba5" data-i18n="loading">Loading…</td></tr></tbody></table>
   </div>
+
+  <!-- ============================ ABOUT / A PROJEKTRŐL ============================ -->
+  <section class="card about" id="about">
+
+    <!-- ---------- Hungarian ---------- -->
+    <div class="hu">
+      <h2>A projektről</h2>
+      <h3>Cap Collective: IoT-alapú zárt láncú iskolai HDPE-újrahasznosító rendszer</h3>
+      <div class="meta">
+        <div><b>Pályázó neve:</b> David I.K.</div>
+        <div><b>Intézmény:</b> American International School of Budapest (AISB) (2094 Nagykovácsi, Nagykovácsi út 1–3.)</div>
+        <div><b>Felkészítő tanár / Konzulens:</b> Waller János-Hefkő</div>
+        <div><b>Kategória:</b> Környezetvédelem, Anyagtudomány &amp; Informatika</div>
+        <div><b>Célverseny:</b> 36. OTIO 2026</div>
+      </div>
+
+      <h3>1. Bevezetés és Célkitűzés</h3>
+      <p><b>A projekt előzményei és motivációja:</b> Az ötlet az iskolai étkezőben és folyosókon naponta felhalmozódó, szelektálatlanul kidobott műanyag palackkupakok megfigyeléséből született, amelyek helyi újrahasznosításával kézzelfogható módon szerettem volna bemutatni a körforgásos gazdaság működését a diáktársaimnak.</p>
+      <p><b>Helyi alapadatok (N=100):</b> Az AISB-ben végzett N=100-as kérdőíves felmérésben a válaszadók 57%-a jelezte, hogy a kupakot kommunális hulladékba dobja, és 88%-uk nem rendelkezett biztos ismerettel a HDPE anyagjelöléséről. A nem megfelelően kezelt szintetikus polimerek a környezetben UV-sugárzás hatására mikroműanyaggá (d&lt;5&nbsp;mm) aprózódnak [1, 2].</p>
+      <p><b>Célkitűzés és fő kutatási kérdés:</b> A projekt célja egy alacsony költségű, zárt láncú iskolai mikro-újrahasznosító rendszer alternatív megoldásának tesztelése. Kutatási kérdés: Vajon egy IoT-alapú, gamifikált okosgyűjtő és a helyi 140&nbsp;°C-os hőtani feldolgozás milyen mértékben növeli a szelektíven visszanyert, tiszta HDPE műanyag mennyiségét és minőségét egy hagyományos gyűjtési alapméréshez (baseline) képest?</p>
+      <p><b>Tisztaság mérése:</b> A visszanyert „tiszta HDPE” arányát minden gyűjtési ciklus végén kézi gyantakód-ellenőrzéssel (HDPE #2 jelölés azonosítása), valamint az elkülönített tiszta HDPE és a teljes begyűjtött tömeg pontos tömegarányának meghatározásával mérjük.</p>
+      <p><b>Polimer szelektivitás:</b> A helyi megmunkálás előfeltétele a tiszta High-Density Polyethylene (HDPE #2, 0,95&nbsp;g/cm³, T<sub>m</sub> ∈ [130, 150]&nbsp;°C) [3]. A 140&nbsp;°C-os hőtani munkapont a HDPE jelentős termikus bomlási tartománya alatt van, miközben a PET (#1, T<sub>m</sub> ≈ 250&nbsp;°C) szilárd marad, a PP (#5, T<sub>m</sub> ≈ 160&nbsp;°C) pedig nem olvad meg teljesen.</p>
+
+      <h3>2. Projekt leírása és elvégzett munka</h3>
+      <ul>
+        <li><b>Alapmérés &amp; Felmérés (N=100):</b> A 2 hetes digitális pilotot egy 1 hetes hagyományos gyűjtési alapmérés (baseline) előzi meg. A már lezárt N=100 fős kérdőíves felmérés igazolta az ismerethiányt és a diákok 70%-os használati hajlandóságát.</li>
+        <li><b>IoT Szenzoros Kapu &amp; Validáció (Elkészült):</b> A 3,8&nbsp;mm-es lézerrel vágott nyírfakuka csatornájában a HC-SR04 ultrahangos érzékelő (d&lt;12&nbsp;cm, 50&nbsp;ms) és az optikai egység érzékeli a behelyezett tárgyat, majd validálás után a szervomotoros csapóajtó beengedi a kupakot. A szenzoros kapu validációs tesztkészlete (N=150) 93,33%-os pontosságot igazolt (140/150 sikeres validáció; standard HDPE: 96,25%, érvénytelen tárgy elutasítása: 80%).</li>
+        <li><b>Szoftver &amp; Gamifikáció (Elkészült):</b> Az ESP32 mikrokontroller HTTPS PATCH-kérésekkel valós időben frissíti a Supabase adatbázist, táplálva a Vercel-en futó webes ranglistát (bottle-cap-tracker) [5].</li>
+        <li><b>Mikrogyári Feldolgozás (Elkészült):</b> Gyűjtés → Mosás → Aprítás (3–5&nbsp;mm) → Préselés (140&nbsp;°C-os PID-vezérelt présben). Biztonsági protokoll: hőálló védőfelszerelés, elszívóernyős szellőztetés, aprítóvédőkapcsoló.</li>
+        <li><b>Tervezett fejlesztések:</b> A 2 hetes iskolai pilot lefuttatása, a gyűjtési modell kalibrálása, valamint egy különálló, TFLite Micro CNN-alapú ESP32-CAM vizuális alak- és típusosztályozó modul integrálása és önálló tesztelése.</li>
+      </ul>
+
+      <h3>3. Újdonságtartalom és Innováció</h3>
+      <p><b>Zárt láncú integráció:</b> Egyesíti a forrásoldali IoT-telemetriát, a gamifikációt és a hőtani mikro-újrahasznosítást egyetlen lokalizált iskolai ökoszisztémában.</p>
+      <p><b>Gyűjtési Dinamikai Modell:</b> A kumulatív volumen modellt korlátozott logisztikus egyenlettel írjuk le:</p>
+      <div class="formula"><i>C</i>(<i>t</i>) = <i>C</i><sub>∞</sub> + <i>a</i>·<i>e</i><sup>−<i>rt</i></sup></div>
+      <p>A paramétereket (<i>a</i>, <i>r</i>) a pilot idősoros adataira illesztett nem-lineáris regresszió határozza meg.</p>
+      <p><b>Elméleti Energiabecslés:</b> Szakirodalmi életciklus-adatok alapján a szűz HDPE gyártása 80&nbsp;MJ/kg, míg a helyi mechanikai aprítás és préselés 10&nbsp;MJ/kg energiát igényel [4]. Ezen irodalmi becslés alapján 10&nbsp;000&nbsp;db kupak (25&nbsp;kg) helyi feldolgozása körülbelül <i>E</i><sub>saved</sub> = 25·(80 − 10) = 1750&nbsp;MJ ≈ 1,75&nbsp;GJ elméleti energiamegtakarítást jelenthet a szűz alapanyaghoz képest, emellett csökkentheti a hulladékszállítási igényt és az ahhoz kapcsolódó kibocsátást (Scope 3).</p>
+
+      <h3>4. Hasznosíthatóság, Hatás és Következtetés</h3>
+      <p><b>Hasznosíthatóság &amp; Hatás:</b> Nyílt forráskódú, moduláris architektúra. A 140&nbsp;°C-on préselt HDPE-lapokból CNC és lézeres megmunkálással közvetlenül az iskolában használható tárgyak (vonalzók, diákigazolvány-tartók, trófeák) készülnek.</p>
+      <p><b>Következtetés:</b> A prototípus igazolja az IoT-alapú szenzoros szelekció és a 140&nbsp;°C-os hőtani mikrofeldolgozás műszaki megvalósíthatóságát. A rendszer kvantitatív környezeti hasznosságának pontos igazolása a tervezett 2 hetes iskolai pilot feladata.</p>
+
+      <h3>5. Szakirodalom</h3>
+      <ol class="refs">
+        <li>PlasticsEurope, <i>Thermodynamic Properties of Polyolefins and PET</i>, Tech. Rep., 2022.</li>
+        <li>A. L. Andrady, <i>Microplastics in the marine environment</i>, Mar. Pollut. Bull., 2011.</li>
+        <li>M. F. Ashby, <i>Materials and the Environment</i>, Butterworth-Heinemann, 2021.</li>
+        <li>Franklin Associates, <i>LCA of Virgin High-Density Polyethylene Resin</i>, Research Report, 2011.</li>
+        <li>Supabase Inc., <i>Realtime Database Architecture &amp; Telemetry</i>, 2023.</li>
+      </ol>
+    </div>
+
+    <!-- ---------- English ---------- -->
+    <div class="en">
+      <h2>About the project</h2>
+      <h3>Cap Collective: an IoT-based closed-loop school HDPE recycling system</h3>
+      <div class="meta">
+        <div><b>Applicant:</b> David I.K.</div>
+        <div><b>Institution:</b> American International School of Budapest (AISB) (2094 Nagykovácsi, Nagykovácsi út 1–3.)</div>
+        <div><b>Supervising teacher / Consultant:</b> János Waller-Hefkő</div>
+        <div><b>Category:</b> Environmental Protection, Materials Science &amp; Informatics</div>
+        <div><b>Target competition:</b> 36th OTIO 2026</div>
+      </div>
+
+      <h3>1. Introduction and Objectives</h3>
+      <p><b>Background and motivation:</b> The idea came from observing the plastic bottle caps that pile up every day in the school canteen and corridors and are thrown away unsorted. By recycling them locally I wanted to show my fellow students, in a tangible way, how the circular economy works.</p>
+      <p><b>Local baseline data (N=100):</b> In a questionnaire survey of N=100 at AISB, 57% of respondents said they put caps in general (municipal) waste, and 88% had no reliable knowledge of the HDPE material marking. Improperly handled synthetic polymers break down into microplastics (d&lt;5&nbsp;mm) in the environment under UV radiation [1, 2].</p>
+      <p><b>Objective and main research question:</b> The aim of the project is to test an alternative, low-cost, closed-loop school micro-recycling system. Research question: to what extent does an IoT-based, gamified smart collector combined with local 140&nbsp;°C thermal processing increase the quantity and quality of selectively recovered, clean HDPE plastic compared with a conventional collection baseline?</p>
+      <p><b>Measuring purity:</b> At the end of every collection cycle, the share of recovered “clean HDPE” is measured by manual resin-code inspection (identifying the HDPE #2 marking) and by determining the exact mass ratio of the separated clean HDPE to the total collected mass.</p>
+      <p><b>Polymer selectivity:</b> Local processing requires clean High-Density Polyethylene (HDPE #2, 0.95&nbsp;g/cm³, T<sub>m</sub> ∈ [130, 150]&nbsp;°C) [3]. The 140&nbsp;°C thermal working point lies below the significant thermal decomposition range of HDPE, while PET (#1, T<sub>m</sub> ≈ 250&nbsp;°C) stays solid and PP (#5, T<sub>m</sub> ≈ 160&nbsp;°C) does not melt completely.</p>
+
+      <h3>2. Project Description and Work Completed</h3>
+      <ul>
+        <li><b>Baseline &amp; survey (N=100):</b> The 2-week digital pilot is preceded by a 1-week conventional collection baseline. The completed N=100 questionnaire survey confirmed the lack of knowledge and a 70% willingness among students to use the system.</li>
+        <li><b>IoT sensor gate &amp; validation (completed):</b> In the channel of the 3.8&nbsp;mm laser-cut birch-plywood chute, an HC-SR04 ultrasonic sensor (d&lt;12&nbsp;cm, 50&nbsp;ms) and the optical unit detect the inserted object; after validation, a servo-driven trapdoor lets the cap in. The sensor gate’s validation test set (N=150) showed 93.33% accuracy (140/150 successful validations; standard HDPE: 96.25%, rejection of invalid objects: 80%).</li>
+        <li><b>Software &amp; gamification (completed):</b> The ESP32 microcontroller updates the Supabase database in real time with HTTPS PATCH requests, feeding the web leaderboard running on Vercel (bottle-cap-tracker) [5].</li>
+        <li><b>Micro-factory processing (completed):</b> Collection → Washing → Shredding (3–5&nbsp;mm) → Pressing (in a 140&nbsp;°C PID-controlled press). Safety protocol: heat-resistant protective equipment, ventilation with an extraction hood, shredder safety interlock.</li>
+        <li><b>Planned developments:</b> Running the 2-week school pilot, calibrating the collection model, and integrating and independently testing a separate TFLite Micro CNN-based ESP32-CAM visual shape and type classifier module.</li>
+      </ul>
+
+      <h3>3. Novelty and Innovation</h3>
+      <p><b>Closed-loop integration:</b> It combines source-side IoT telemetry, gamification and thermal micro-recycling in a single localised school ecosystem.</p>
+      <p><b>Collection dynamics model:</b> The cumulative volume model is described by a bounded logistic equation:</p>
+      <div class="formula"><i>C</i>(<i>t</i>) = <i>C</i><sub>∞</sub> + <i>a</i>·<i>e</i><sup>−<i>rt</i></sup></div>
+      <p>The parameters (<i>a</i>, <i>r</i>) are determined by non-linear regression fitted to the pilot’s time-series data.</p>
+      <p><b>Theoretical energy estimate:</b> Based on literature life-cycle data, producing virgin HDPE takes 80&nbsp;MJ/kg, while local mechanical shredding and pressing takes 10&nbsp;MJ/kg [4]. On this literature estimate, processing 10,000 caps (25&nbsp;kg) locally could theoretically save about <i>E</i><sub>saved</sub> = 25·(80 − 10) = 1750&nbsp;MJ ≈ 1.75&nbsp;GJ of energy compared with virgin material, and could also reduce waste-transport needs and the associated emissions (Scope 3).</p>
+
+      <h3>4. Applicability, Impact and Conclusion</h3>
+      <p><b>Applicability &amp; impact:</b> Open-source, modular architecture. From HDPE sheets pressed at 140&nbsp;°C, objects usable directly in the school (rulers, ID-card holders, trophies) are made by CNC and laser machining.</p>
+      <p><b>Conclusion:</b> The prototype confirms the technical feasibility of IoT-based sensor selection and 140&nbsp;°C thermal micro-processing. Precisely proving the system’s quantitative environmental benefit is the task of the planned 2-week school pilot.</p>
+
+      <h3>5. References</h3>
+      <ol class="refs">
+        <li>PlasticsEurope, <i>Thermodynamic Properties of Polyolefins and PET</i>, Tech. Rep., 2022.</li>
+        <li>A. L. Andrady, <i>Microplastics in the marine environment</i>, Mar. Pollut. Bull., 2011.</li>
+        <li>M. F. Ashby, <i>Materials and the Environment</i>, Butterworth-Heinemann, 2021.</li>
+        <li>Franklin Associates, <i>LCA of Virgin High-Density Polyethylene Resin</i>, Research Report, 2011.</li>
+        <li>Supabase Inc., <i>Realtime Database Architecture &amp; Telemetry</i>, 2023.</li>
+      </ol>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -79,18 +216,97 @@ const SB_URL  = 'https://YOUR_PROJECT.supabase.co';
 const SB_ANON = 'YOUR_ANON_KEY';
 const sb = window.supabase.createClient(SB_URL, SB_ANON);
 
+// ---------------------------------------------------------------- language
+const I18N = {
+  en: {
+    title:'Bottle Cap Analytics', nav_about:'About the project',
+    node:'Node', total:'total', alltime:'All-time total', today:'Today',
+    h_hourly:'Caps per hour (last 24h)', h_colors:'Color distribution',
+    h_pernode:'Caps per node', h_health:'Node health', h_events:'Recent events',
+    th_node:'Node', th_lastseen:'Last seen', th_status:'Status',
+    th_time:'Time', th_node2:'Node', th_count:'Count', th_color:'Color',
+    loading:'Loading…', nodata:'No data', last:'Last:', lastevent:'Last event:',
+    since_utc:'since 00:00 UTC', never:'never',
+    st_active:'active', st_idle:'idle', st_none:'no data',
+    conn_connecting:'connecting…', conn_live:'live', conn_error:'error',
+    ago_s:n=>n+'s ago', ago_m:n=>n+'m ago', ago_h:n=>n+'h ago', ago_d:n=>n+'d ago',
+    c_red:'red', c_blue:'blue', c_green:'green', c_white:'white', c_unknown:'unknown',
+    locale:'en-GB'
+  },
+  hu: {
+    title:'Kupakszámláló analitika', nav_about:'A projektről',
+    node:'Csomópont', total:'összesen', alltime:'Összesen (eddig)', today:'Ma',
+    h_hourly:'Kupakok óránként (utolsó 24 óra)', h_colors:'Színeloszlás',
+    h_pernode:'Kupakok csomópontonként', h_health:'Csomópontok állapota', h_events:'Legutóbbi események',
+    th_node:'Csomópont', th_lastseen:'Utoljára látva', th_status:'Állapot',
+    th_time:'Idő', th_node2:'Csomópont', th_count:'Darab', th_color:'Szín',
+    loading:'Betöltés…', nodata:'Nincs adat', last:'Utolsó:', lastevent:'Utolsó esemény:',
+    since_utc:'00:00 UTC óta', never:'soha',
+    st_active:'aktív', st_idle:'tétlen', st_none:'nincs adat',
+    conn_connecting:'csatlakozás…', conn_live:'élő', conn_error:'hiba',
+    ago_s:n=>n+' mp-cel ezelőtt', ago_m:n=>n+' perce', ago_h:n=>n+' órája', ago_d:n=>n+' napja',
+    c_red:'piros', c_blue:'kék', c_green:'zöld', c_white:'fehér', c_unknown:'ismeretlen',
+    locale:'hu-HU'
+  }
+};
+
+function pickLang() {
+  let l = new URLSearchParams(location.search).get('lang');
+  if (!l) { try { l = localStorage.getItem('lang'); } catch (e) {} }
+  if (!l) l = navigator.language || 'en';
+  l = String(l).slice(0, 2).toLowerCase();
+  return I18N[l] ? l : 'en';
+}
+let LANG = pickLang();
+const t = k => (I18N[LANG][k] !== undefined ? I18N[LANG][k] : I18N.en[k]);
+
+let connState = 'connecting';
+function setConn(state) {
+  connState = state;
+  document.getElementById('conn').textContent = t('conn_' + state);
+}
+
 const HEX = {red:'#ef4444',blue:'#3b82f6',green:'#22c55e',white:'#e5e7eb',unknown:'#7f8ba5'};
 const HUES = ['red','blue','green','white','unknown'];
 
 let lineChart, pieChart, barChart;
+let lastData = null;       // last successful dashboard data, re-rendered on language change
 
+function applyLang() {
+  document.documentElement.lang = LANG;
+  document.title = t('title');
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('.lang button').forEach(b =>
+    b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
+  setConn(connState);
+  if (lineChart) {
+    lineChart.data.datasets[0].label = t('node') + ' 1';
+    lineChart.data.datasets[1].label = t('node') + ' 2';
+    lineChart.update('none');
+    pieChart.data.labels = HUES.map(h => t('c_' + h));
+    pieChart.update('none');
+    barChart.data.labels = [t('node') + ' 1', t('node') + ' 2'];
+    barChart.update('none');
+  }
+  if (lastData) render(lastData);
+}
+function setLang(l) {
+  if (!I18N[l]) return;
+  LANG = l;
+  try { localStorage.setItem('lang', l); } catch (e) {}
+  applyLang();
+}
+document.querySelectorAll('.lang button').forEach(b =>
+  b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+// ------------------------------------------------------------------ charts
 function initCharts() {
   lineChart = new Chart(document.getElementById('lineChart'), {
     type:'line',
     data:{labels:[],datasets:[
-      {label:'Node 1',data:[],borderColor:'#22c55e',backgroundColor:'rgba(34,197,94,.15)',
+      {label:t('node')+' 1',data:[],borderColor:'#22c55e',backgroundColor:'rgba(34,197,94,.15)',
        tension:.3,fill:true},
-      {label:'Node 2',data:[],borderColor:'#38bdf8',backgroundColor:'rgba(56,189,248,.15)',
+      {label:t('node')+' 2',data:[],borderColor:'#38bdf8',backgroundColor:'rgba(56,189,248,.15)',
        tension:.3,fill:true}
     ]},
     options:{responsive:true,plugins:{legend:{labels:{color:'#9fb0d0'}}},
@@ -100,15 +316,15 @@ function initCharts() {
 
   pieChart = new Chart(document.getElementById('pieChart'), {
     type:'doughnut',
-    data:{labels:HUES,datasets:[{data:[0,0,0,0,0],
+    data:{labels:HUES.map(h=>t('c_'+h)),datasets:[{data:[0,0,0,0,0],
       backgroundColor:HUES.map(h=>HEX[h]),borderColor:'#151b2e',borderWidth:2}]},
     options:{plugins:{legend:{position:'bottom',labels:{color:'#9fb0d0'}}}}
   });
 
   barChart = new Chart(document.getElementById('barChart'), {
     type:'bar',
-    data:{labels:['Node 1','Node 2'],
-      datasets:[{label:'Caps',data:[0,0],
+    data:{labels:[t('node')+' 1',t('node')+' 2'],
+      datasets:[{label:'',data:[0,0],
         backgroundColor:['#22c55e','#38bdf8'],borderRadius:8}]},
     options:{plugins:{legend:{display:false}},
       scales:{x:{ticks:{color:'#7f8ba5'},grid:{display:false}},
@@ -117,100 +333,107 @@ function initCharts() {
 }
 
 function timeAgo(iso) {
-  const s = Math.floor((Date.now() - new Date(iso).getTime()) / 1000);
-  if (s < 60)   return s + 's ago';
-  if (s < 3600) return Math.floor(s/60) + 'm ago';
-  if (s < 86400) return Math.floor(s/3600) + 'h ago';
-  return Math.floor(s/86400) + 'd ago';
+  const s = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+  if (s < 60)    return t('ago_s')(s);
+  if (s < 3600)  return t('ago_m')(Math.floor(s/60));
+  if (s < 86400) return t('ago_h')(Math.floor(s/3600));
+  return t('ago_d')(Math.floor(s/86400));
 }
 
-async function refresh() {
-  const { data, error } = await sb.from('cap_counts')
-    .select('*').order('recorded_at',{ascending:false}).limit(2000);
-  if (error) {
-    console.error(error);
-    document.getElementById('conn').textContent = 'error';
-    return;
-  }
-  document.getElementById('conn').textContent = 'live';
-
-  const totalN1 = data.filter(r=>r.node_id===1).reduce((a,r)=>a+r.cap_count,0);
-  const totalN2 = data.filter(r=>r.node_id===2).reduce((a,r)=>a+r.cap_count,0);
-  const lastN1  = data.find(r=>r.node_id===1)?.recorded_at;
-  const lastN2  = data.find(r=>r.node_id===2)?.recorded_at;
+// ------------------------------------------------------------------- render
+function render(d) {
+  const { s, events } = d;
+  const byNode = s.by_node || {}, byColor = s.by_color || {}, lastBy = s.last_by_node || {};
+  const totalN1 = Number(byNode['1'] || 0), totalN2 = Number(byNode['2'] || 0);
+  const lastN1 = lastBy['1'], lastN2 = lastBy['2'];
 
   document.getElementById('s1').textContent = totalN1;
   document.getElementById('s2').textContent = totalN2;
   document.getElementById('st').textContent = totalN1 + totalN2;
-  document.getElementById('s1sub').textContent = lastN1 ? 'Last: '+timeAgo(lastN1) : 'No data';
-  document.getElementById('s2sub').textContent = lastN2 ? 'Last: '+timeAgo(lastN2) : 'No data';
-  document.getElementById('stsub').textContent = data.length
-    ? 'Last event: '+timeAgo(data[0].recorded_at) : 'No data';
+  document.getElementById('s1sub').textContent = lastN1 ? t('last')+' '+timeAgo(lastN1) : t('nodata');
+  document.getElementById('s2sub').textContent = lastN2 ? t('last')+' '+timeAgo(lastN2) : t('nodata');
+  document.getElementById('stsub').textContent = s.last_event
+    ? t('lastevent')+' '+timeAgo(s.last_event) : t('nodata');
 
-  const midnight = new Date(); midnight.setHours(0,0,0,0);
-  const todayRows = data.filter(r => new Date(r.recorded_at) >= midnight);
-  const todaySum  = todayRows.reduce((a,r)=>a+r.cap_count,0);
-  document.getElementById('stoday').textContent = todaySum;
-  document.getElementById('stodaysub').textContent = todayRows.length + ' events today';
+  document.getElementById('stoday').textContent = Number(s.today || 0);
+  document.getElementById('stodaysub').textContent = t('since_utc');
 
+  // Hourly buckets for the last 24 h (rows are already summed per hour and node)
   const labels = [], n1h = [], n2h = [];
   const nowH = new Date(); nowH.setMinutes(0,0,0);
+  const hourly = s.hourly || [];
   for (let i = 23; i >= 0; i--) {
     const start = new Date(nowH.getTime() - i*3600*1000);
-    const end   = new Date(start.getTime() + 3600*1000);
     labels.push(start.getHours().toString().padStart(2,'0') + ':00');
-    let s1=0,s2=0;
-    for (const r of data) {
-      const t = new Date(r.recorded_at).getTime();
-      if (t >= start.getTime() && t < end.getTime()) {
-        if (r.node_id===1) s1+=r.cap_count; else s2+=r.cap_count;
+    let a=0, b=0;
+    for (const h of hourly) {
+      if (new Date(h.hour).getTime() === start.getTime()) {
+        if (h.node_id === 1) a += Number(h.caps); else if (h.node_id === 2) b += Number(h.caps);
       }
     }
-    n1h.push(s1); n2h.push(s2);
+    n1h.push(a); n2h.push(b);
   }
   lineChart.data.labels = labels;
   lineChart.data.datasets[0].data = n1h;
   lineChart.data.datasets[1].data = n2h;
   lineChart.update('none');
 
-  const colorSum = {red:0,blue:0,green:0,white:0,unknown:0};
-  for (const r of data) {
-    const k = r.cap_color && colorSum.hasOwnProperty(r.cap_color) ? r.cap_color : 'unknown';
-    colorSum[k] += r.cap_count;
-  }
-  pieChart.data.datasets[0].data = HUES.map(h => colorSum[h]);
+  pieChart.data.datasets[0].data = HUES.map(h => Number(byColor[h] || 0));
   pieChart.update('none');
 
   barChart.data.datasets[0].data = [totalN1, totalN2];
   barChart.update('none');
 
+  // "Last event" only: a node that is idle sends no events, and the tower does
+  // not upload heartbeats, so online/offline cannot be inferred from the database.
   const health = document.getElementById('healthBody');
   health.innerHTML = '';
   [1,2].forEach(n => {
     const last = n===1 ? lastN1 : lastN2;
-    const online = last && (Date.now() - new Date(last).getTime()) < 120000;
-    health.innerHTML += `<tr>
-      <td>Node ${n}</td>
-      <td>${last ? timeAgo(last) : 'never'}</td>
-      <td><span class="dot" style="background:${online?'#22c55e':'#ef4444'}"></span>
-          ${online?'online':'offline'}</td></tr>`;
+    const recent = last && (Date.now() - new Date(last).getTime()) < 300000;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td></td><td></td><td><span class="dot" style="background:${recent?'#22c55e':'#7f8ba5'}"></span><span></span></td>`;
+    tr.children[0].textContent = t('node') + ' ' + n;
+    tr.children[1].textContent = last ? timeAgo(last) : t('never');
+    tr.children[2].lastChild.textContent = last ? (recent ? t('st_active') : t('st_idle')) : t('st_none');
+    health.appendChild(tr);
   });
 
   const tbody = document.getElementById('events');
   tbody.innerHTML = '';
-  data.slice(0, 40).forEach(r => {
-    const c = r.cap_color || 'unknown';
+  events.forEach(r => {
+    const c = HUES.includes(r.cap_color) ? r.cap_color : 'unknown';
     const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td>${new Date(r.recorded_at).toLocaleString()}</td>
-      <td>Node ${r.node_id}</td>
-      <td>${r.cap_count}</td>
-      <td><span class="dot" style="background:${HEX[c]}"></span>${c}</td>`;
+    tr.innerHTML = `<td></td><td></td><td></td><td><span class="dot" style="background:${HEX[c]}"></span><span></span></td>`;
+    tr.children[0].textContent = new Date(r.recorded_at).toLocaleString(t('locale'));
+    tr.children[1].textContent = t('node') + ' ' + Number(r.node_id);
+    tr.children[2].textContent = Number(r.cap_count);
+    tr.children[3].lastChild.textContent = t('c_' + c);
     tbody.appendChild(tr);
   });
 }
 
+async function refresh() {
+  // Totals come from the cap_summary() database function (exact sums over ALL
+  // rows); only the 40 most recent events are downloaded for the table.
+  const [sum, ev] = await Promise.all([
+    sb.rpc('cap_summary'),
+    sb.from('cap_counts')
+      .select('node_id,cap_count,cap_color,recorded_at')
+      .order('recorded_at', {ascending:false}).limit(40)
+  ]);
+  if (sum.error || ev.error) {
+    console.error(sum.error || ev.error);
+    setConn('error');
+    return;
+  }
+  setConn('live');
+  lastData = { s: sum.data || {}, events: ev.data || [] };
+  render(lastData);
+}
+
 initCharts();
+applyLang();
 refresh();
 setInterval(refresh, 15000);
 

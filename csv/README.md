@@ -10,7 +10,7 @@ in `03_COMMAND_CENTER_SHEETS.md` (File → Import → Replace current sheet).
 | File | Tab / Purpose |
 |------|----------------|
 | `01_Collection_Tracker.csv` | Weekly collection log (date, location, count, weight) |
-| `02_Equipment_Procurement.csv` | Equipment list, vendors, quotes, purchase status |
+| `02_Equipment_Procurement.csv` | Equipment list, vendors, quotes, purchase status. Unit Cost is in the Currency column; Est. Total (USD) is Qty x Unit Cost, with EUR converted at an assumed 1 EUR = 1.10 USD (update it to your rate). Flake and shredder rows are placeholders: get quotes |
 | `03_Student_Roles.csv` | Student roster, roles, hours, caps collected |
 | `04_Product_Inventory.csv` | Product SKUs, quantities, pricing, margin |
 | `05_Impact_Dashboard.csv` | Single-row impact summary used by the dashboard |

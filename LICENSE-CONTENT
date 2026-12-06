@@ -1,0 +1,71 @@
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+
+This license applies to all non-code, non-hardware creative works in this repository:
+
+- All numbered guides (`00_` to `34_`) and `START_HERE.md`
+- All curriculum documents, lesson plans, worksheets
+- All forms, templates, permission slips
+- All spreadsheets/CSV templates in `csv/`
+- All PDF exports in `pdf/`
+- All PPTX exports (launch deck, teacher PD, launch week run-of-show, grant pitch)
+- All documentation in `docs/` (markdown content, not code blocks)
+- `OVERVIEW.md`, `README.md`, `CHANGELOG.md`, `RELEASE_NOTES.md`
+- `CAP_COLLECTIVE_SCHOOL_KIT_MASTER_PLAN.md`
+- `BUSINESS_MODEL.md`, `SURVEY_QUESTIONS_HU.md`, `SURVEY_QUESTIONS_EN.md`
+
+---
+
+### Summary of CC BY-SA 4.0
+
+**You are free to:**
+
+- **Share** — copy and redistribute the material in any medium or format
+- **Adapt** — remix, transform, and build upon the material for any purpose, even commercially
+
+**Under the following terms:**
+
+- **Attribution** — You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.
+- **ShareAlike** — If you remix, transform, or build upon the material, you must distribute your contributions under the same license as the original.
+- **No additional restrictions** — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.
+
+This summary is not the license. The legal text below is what applies.
+
+---
+
+### Full Legal Text
+
+See: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+---
+
+### Attribution Requirement for This Project
+
+When using substantial portions, include:
+
+> "Based on Cap Collective (https://github.com/imredavid64-glitch/capcollective) — licensed under CC BY-SA 4.0"
+
+And retain the copyright notice:
+
+> Copyright (c) 2026 Cap Collective
+
+---
+
+### Why CC BY-SA for Content?
+
+- Ensures improvements to guides/curriculum flow back to the community
+- Allows commercial use (schools can sell student-made products, trainers can charge for courses)
+- Recognized internationally, including Hungary
+
+CC BY-SA 4.0, MIT and CERN-OHL-S v2 are separate licenses. Each one covers only the files
+listed for it. If you combine content, code and hardware designs in one package, follow each
+license for the files it covers. Ask a lawyer if you are unsure how they interact for your use.
+
+---
+
+### Does NOT Apply To
+
+- Source code (see LICENSE-CODE — MIT)
+- CAD files and hardware designs (see LICENSE-HARDWARE — CERN-OHL-S v2)
+- The name "Cap Collective". No trademark registration is claimed.
+- Third-party material that is not authored by this project. Check the license of anything you
+  copy in, such as the reference documents kept in the repository root.

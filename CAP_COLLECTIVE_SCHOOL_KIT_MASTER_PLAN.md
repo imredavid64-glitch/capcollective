@@ -120,8 +120,8 @@ A complete, scalable K-12 circular economy program where students collect HDPE b
 
 ### Grades 3-5: "Cap Engineers"
 - **Focus:** Process understanding, measurement, basic design
-- **Activities:** Build collection boxes, wash/shred (supervised), press sheets, design coasters in Tinkercad
-- **Products:** Coasters, simple keychains (injection)
+- **Activities:** Build collection boxes, wash caps, watch teacher shredding and pressing demos (no machine operation), design coasters in Tinkercad
+- **Products:** Coasters and keychains made by the teacher or older students (Grades 3-5 observe only)
 - **Tech:** Google Forms data entry, simple charts
 
 ### Grades 6-8: "Cap Innovators"

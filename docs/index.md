@@ -67,7 +67,7 @@ Cap Collective is a **student-led circular recycling program** that captures dis
 | Grade Band | Program Name | Focus | Key Activities |
 |------------|--------------|-------|----------------|
 | **K-2** | Cap Detectives | Observation, sorting, storytelling | Cap hunts, color sorting, decorate coasters |
-| **3-5** | Cap Engineers | Measurement, building, basic design | Build boxes, wash/shred (supervised), Tinkercad |
+| **3-5** | Cap Engineers | Measurement, building, basic design | Build boxes, wash caps, watch teacher demos, Tinkercad |
 | **6-8** | Cap Innovators | Data, sensors, entrepreneurship | Arduino programming, Fusion 360, business plan |
 | **9-12** | Cap Systems Designers | Systems engineering, LCA, policy, scale | Python analysis, CNC molds, grant writing, B2B |
 
@@ -131,7 +131,7 @@ We welcome contributions! See our [Contribution Guide](contributing/guide.md) fo
 
 ## 📄 License
 
-This project is licensed under the **MIT License** — free to use, modify, and distribute for any school. See [LICENSE](contributing/license.md) for details.
+Code is **MIT**, content is **CC BY-SA 4.0**, and hardware designs are **CERN-OHL-S v2**. All three are free to use, modify, and share for any school. See [License](contributing/license.md) for details.
 
 ---
 

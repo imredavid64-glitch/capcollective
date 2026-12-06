@@ -13,11 +13,11 @@
 ---
 
 ## SLIDE 2: THE PROBLEM — VISUAL IMPACT
-**One Image, One Statistic**
-- **Visual:** Photo of marine life affected by bottle caps OR local school litter
-- **Stat:** "Only 3% of bottle caps are recycled globally. 60 billion caps produced annually in the US alone."
+**One Image, One Question**
+- **Question:** "How many bottle caps does our school throw away in a week?"
+- **Fact:** Caps are small, colorful and easy to lose in recycling streams, so many are never recycled.
 - **Caption:** "The distance between an idea and its impact is the bridge we build today."
-**Presenter Notes:** This isn't a distant problem. It's in our cafeteria, our playground, our community. Bottle caps are among the top 5 deadliest marine debris items — small, colorful, mistaken for food.
+**Presenter Notes:** This isn't a distant problem. It's in our cafeteria, our playground, our community. Suggested visual: a photo of local school litter. Add one sourced local or national statistic of your own before presenting; the kit does not supply one.
 
 ---
 
@@ -49,7 +49,7 @@
                                                     ↓
 [Dashboard shows progress] ← [Data uploaded] ← [Weekly collection]
                                                     ↓
-[Caps washed & shredded] → [Heat press → sheets] → [Laser cut products]
+[Caps washed & shredded] → [Heat press → sheets] → [Mold / cut / finish products]
                                                     ↓
 [School store sales] → [Funds garden/grants] → [Cycle repeats]
 ```
@@ -84,7 +84,7 @@ STEP 1: COLLECT     →  Source-separated HDPE/PP caps
 STEP 2: CLEAN       →  Warm soapy water, remove liners, dry 24hrs
 STEP 3: SHRED       →  5-8mm uniform flakes (critical for quality)
 STEP 4: MELT        →  Heat press 140°C (HDPE) / 170°C (PP) — parchment sandwich
-STEP 5: REFINE      →  Laser cut / injection mold / 3D print filament
+STEP 5: REFINE      →  Mold / saw or CNC cut / 3D print filament (adult-run machines)
 ```
 **Presenter Notes:** Each step has a student role. Safety protocols at every stage.
 
@@ -105,15 +105,15 @@ STEP 5: REFINE      →  Laser cut / injection mold / 3D print filament
 **Real Products, Real Value**
 | Product | Grade Band | Tools Needed | Sell Price | Margin |
 |---------|------------|--------------|------------|--------|
-| Coasters (set of 4) | K-12 | Heat press, laser | $8-12 | 70% |
-| Desk Organizers | 3-12 | Heat press, laser | $12-18 | 65% |
-| Plant Pot / Seedling Tray | K-8 | Injection molder | $5-8 | 75% |
-| Keychains / Badges | 3-12 | Injection molder | $3-5 | 80% |
+| Coasters (set of 4) | K-12 | Heat press, saw/sander | $8-12 | 70% |
+| Desk Organizers | 3-12 | Heat press, saw/sander | $12-18 | 65% |
+| Plant Pot / Seedling Tray | K-8 | Injection molder (adult/Gr 9+ run) | $5-8 | 75% |
+| Keychains / Badges | 3-12 | Injection molder (adult/Gr 9+ run) | $3-5 | 80% |
 | Outdoor Tiles (12×12") | 6-12 | Heat press, large mold | $15-25 | 60% |
 | 3D Printer Filament (1kg) | 9-12 | Filament extruder | $20-30 | 50% |
-| Custom School Signage | 9-12 | Laser cutter | $25-50 | 55% |
+| Custom School Signage | 9-12 | CNC router or saw (adult-run) | $25-50 | 55% |
 
-**Visual:** Photos of each product (use Instructables examples)
+*Grade band = who takes part (design, finishing, selling). Students under Grade 9 never run the injection molder.*
 
 ---
 
@@ -142,10 +142,10 @@ STEP 5: REFINE      →  Laser cut / injection mold / 3D print filament
 ## SLIDE 13: GRADE-BAND PROGRAMS — 3-5 "CAP ENGINEERS"
 **Focus: Process, Measurement, Design**
 - **Build:** Laser-cut collection boxes (assembly)
-- **Process:** Wash → shred (supervised) → press sheets
-- **Design:** Tinkercad → coaster designs → laser cut
+- **Process:** Wash and sort; observe teacher shredding and pressing demos (Grades 3-5 never operate machines)
+- **Design:** Tinkercad → coaster designs → adults cut or mold the finished pieces
 - **Math:** Weigh flakes, calculate yield %, graph collection
-- **Product:** Coasters, simple injection keychains
+- **Product:** Finish and decorate coasters; watch a teacher injection-keychain demo
 
 ---
 
@@ -153,7 +153,7 @@ STEP 5: REFINE      →  Laser cut / injection mold / 3D print filament
 **Focus: Data, Product Dev, Entrepreneurship**
 - **Sensors:** Program Arduino/ESP32 IR counters
 - **Dashboard:** Build Google Sheets/Looker Studio dashboards
-- **Design:** Fusion 360 → 3D print molds → injection mold
+- **Design:** Fusion 360 → 3D print molds → teacher-run injection mold (student operation from Grade 9)
 - **Biz:** Cost analysis, pricing, school store management
 - **Product:** Full line + custom orders for events
 
@@ -251,7 +251,6 @@ STEP 5: REFINE      →  Laser cut / injection mold / 3D print filament
 **Professional Development Included**
 - **Teacher PD workshop materials** — facilitator notes and slide deck
 - **Discord community** — peer support and shared fixes
-- **Discord community** — peer support and shared fixes
 - **Lesson plans ready Day 1** — zero prep for first month
 - **Substitute-friendly** — written procedures and checklists for every machine operation
 
@@ -270,7 +269,7 @@ STEP 5: REFINE      →  Laser cut / injection mold / 3D print filament
 
 ## SLIDE 25: IMPLEMENTATION CHECKLIST — TEACHER VIEW
 **☐ 1. Review Teacher Guide Chapters 1-3**
-**☐ 2. Complete Safety Certification** (2-hour online module)
+**☐ 2. Complete Safety Certification** (see `17_CERTIFICATION_AND_TRAINING_PACK.md`)
 **☐ 3. Map Collection Zones** with students
 **☐ 4. Build First Box** (class activity)
 **☐ 5. Set Up Dashboard** (see `16_WEBSITE_AND_DASHBOARD_DEPLOYMENT.md`)
@@ -285,8 +284,8 @@ STEP 5: REFINE      →  Laser cut / injection mold / 3D print filament
 |------|----------------|---------------|--------|
 | **Collection Captain** | Zone mapping, box monitoring, Friday pickup | Safety + Data Entry | 3+ |
 | **Wash Station Lead** | Cleaning protocol, liner removal, drying logs | Hygiene + Material ID | 3+ |
-| **Shredder Operator** | Feeding, sieving, flake quality check | Shredder Safety (14+) | 6+ |
-| **Press Operator** | Temp monitoring, parchment sandwich, timing | Heat Press Safety (14+) | 6+ |
+| **Shredder Operator** | Feeding, sieving, flake quality check | Shredder Safety (supervised) | 6+ |
+| **Press Operator** | Temp monitoring, parchment sandwich, timing | Heat Press Safety (supervised) | 6+ |
 | **Design Engineer** | Fusion 360/Tinkercad, mold design, QC | Design Software | 6+ |
 | **Data Analyst** | Dashboard maintenance, trend reports, alerts | Sheets/Arduino | 6+ |
 | **Business Manager** | Inventory, pricing, sales, marketing | Financial Literacy | 9+ |
@@ -310,21 +309,20 @@ QC CHECKLIST (student-signed per batch):
 ---
 
 ## SLIDE 28: FIRST-YEAR SUCCESS METRICS
-**What "Good" Looks Like**
-- ✅ 10+ schools implementing (district or network)
-- ✅ 100,000+ caps diverted from landfill
-- ✅ 500+ students directly engaged (certified roles)
-- ✅ $5,000+ product revenue reinvested
-- ✅ 3+ grant applications submitted
-- ✅ Curriculum adopted by 2+ districts
-- ✅ Open-source kit downloaded 500+ times
+**What "Good" Looks Like (planning targets, not results)**
+- ☐ 10+ schools implementing (district or network)
+- ☐ 100,000+ caps diverted from landfill
+- ☐ 500+ students directly engaged (certified roles)
+- ☐ $5,000+ product revenue reinvested
+- ☐ 3+ grant applications submitted
+- ☐ Curriculum adopted by 2+ districts
 
 ---
 
 ## SLIDE 29: NEXT STEPS — YOUR ACTION PLAN
 **This Week:**
 1. **Share this deck** with admin/STEM lead
-2. **Schedule 30-min discovery call** (Calendly link)
+2. **Hold a 30-min planning meeting** with your admin and STEM lead
 3. **Identify your space & budget tier**
 4. **Nominate 2 Teacher Champions**
 
@@ -341,8 +339,8 @@ QC CHECKLIST (student-signed per batch):
 - **Website:** https://imredavid64-glitch.github.io/capcollective
 - **Dashboard:** self-hosted from `cap-collective-dashboard/`
 - **Instructables:** 12-step build guide
-- **Community:** Discord / Slack (invite on request)
-- **Contact:** [email] | [phone] | QR Code to calendar
+- **Community:** Discord (invite link in the README)
+- **Contact:** GitHub Issues at github.com/imredavid64-glitch/capcollective/issues
 
 **Final Quote:** *"Don't just watch the bridge being built. Cross it with us."*
 
@@ -361,4 +359,4 @@ QC CHECKLIST (student-signed per batch):
 ---
 
 ## SPEAKER NOTES MASTER DOCUMENT
-*See separate file: `LAUNCH_DECK_SPEAKER_NOTES.md` for detailed talking points, anticipated questions, and demo scripts for each slide.*
+*See separate file: `11_LAUNCH_DECK_SPEAKER_NOTES.md` for detailed talking points, anticipated questions, and demo scripts for each slide.*

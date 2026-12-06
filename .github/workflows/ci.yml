@@ -126,9 +126,9 @@ jobs:
           - firmware_dir: firmware/node1_cap_counter
             env: freenove_esp32_s3_wroom
           - firmware_dir: firmware/node2_cap_counter
-            env: esp32dev
+            env: freenove_esp32_s3_wroom
           - firmware_dir: firmware/radio_tower
-            env: esp32-s3-devkitm-1
+            env: freenove_esp32_s3_wroom
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

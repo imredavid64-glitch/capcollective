@@ -12,20 +12,20 @@ Date,Item,Category,Amount (USD)
 ,,,,,
 # Section C - P&L by Product
 Product,Units Made,Units Sold,Price,Revenue,Material Cost,Margin %
-Coaster (set),60,40,10,=C2*D2,=C2*2.5,"=IF(E2=0,0,(E2-F2)/E2)"
-Desk Organizer,30,18,15,=C3*D3,=C3*3,"=IF(E3=0,0,(E3-F3)/E3)"
-Keychain,120,95,4,=C4*D4,=C4*0.6,"=IF(E4=0,0,(E4-F4)/E4)"
+Coaster (set),60,40,10,=C15*D15,=C15*2.5,"=IF(E15=0,0,(E15-F15)/E15)"
+Desk Organizer,30,18,15,=C16*D16,=C16*3,"=IF(E16=0,0,(E16-F16)/E16)"
+Keychain,120,95,4,=C17*D17,=C17*0.6,"=IF(E17=0,0,(E17-F17)/E17)"
 ,,,,,
 # Section D - Break-Even Calculator
 Metric,Value
-Fixed Costs (total),=SUM(B6:B8)
-Avg Margin per Unit,=AVERAGE(G2:G4)
-Break-Even Units,"=ROUNDUP(B10/B11,0)"
-Break-Even Revenue,=B12*AVERAGE(D2:D4)
+Fixed Costs (equipment),"=SUMIF(C9:C11,""Equipment"",D9:D11)"
+Avg Margin per Unit (USD),"=(SUM(E15:E17)-SUM(F15:F17))/SUM(C15:C17)"
+Break-Even Units,"=ROUNDUP(B21/B22,0)"
+Break-Even Revenue (USD),"=B23*(SUM(E15:E17)/SUM(C15:C17))"
 ,,,,,
 # Section E - Net Position
 Metric,Value
-Total Income,=SUM(D2:D4)
-Total Expenses,=SUM(D10:D12)
-Net Balance,=B17-B18
-Reinvestment to Garden,=B19*0.5
+Total Income,=SUM(D3:D5)
+Total Expenses,=SUM(D9:D11)
+Net Balance,=B28-B29
+Reinvestment to Garden,=B30*0.5

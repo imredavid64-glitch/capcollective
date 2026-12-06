@@ -70,7 +70,7 @@ Every incident (near-miss or actual) logged within 24 hours using the form in Ap
 ```
 **BEFORE (each session):**
 1. Confirm ventilation is ON (check the fan is running and the airflow check your safety lead specified. **[PENDING REVIEW]** Replace "feel airflow" with a measured check once the required air changes for your room are set)
-2. Don goggles, gloves, respirator, apron
+2. Don goggles, heat-resistant gloves, apron (respiratory protection only if your safety lead specifies it; see section 1.2)
 3. Check cord, plug, no damage
 4. Verify IR thermometer reads room temp
 
@@ -175,6 +175,8 @@ Every incident (near-miss or actual) logged within 24 hours using the form in Ap
 | PS | #6 | — | ❌ Avoid |
 | PLA (3D) | — | 180°C | ✅ For filament only |
 
+> **[PENDING REVIEW]:** The "Melt Temp" column is an approximate melting point for identifying materials. It is not an operating temperature. The press set points in section 2.1 (HDPE 140°C, PP 170°C) are higher so the plastic flows during pressing. Confirm both in an adult test run with your safety lead, and never exceed 200°C.
+
 ### 3.2 Cleaning Checklist (Prevents Toxic Fumes)
 - [ ] Remove all silicone/foam liners
 - [ ] Wash in warm soapy water
@@ -201,7 +203,7 @@ Every incident (near-miss or actual) logged within 24 hours using the form in Ap
 | Ref | Hazard | Who | L | S | Risk | Controls | Residual |
 |-----|--------|-----|---|---|------|----------|----------|
 | R1 | Burns from press/molder | Students | Med | High | **HIGH** | Gloves, temp monitor, no-touch rule, supervision, IR thermo | Low |
-| R2 | Toxic fumes from overheating | All | Low | High | **MED** | Ventilation, temp limits, clean material, respirators | Low |
+| R2 | Toxic fumes from overheating | All | Low | High | **MED** | Ventilation and source capture, temp limits, clean material, stop work on any smell | Low |
 | R3 | Cuts from shredder blades | Students | Med | Med | **MED** | Guards, plunger tool, training, first aid | Low |
 | R4 | Cuts from saw/sander/laser | Students | Med | Med | **MED** | Guards, clamps, training, PPE | Low |
 | R5 | Electrical shock | All | Low | High | **MED** | RCD/GFCI, 16A circuit, no water near machines, inspection | Low |
@@ -243,6 +245,8 @@ Step 6: Receive color-coded Certification Card
 | 🟢 Green | + Laser | 8 | 13 |
 | 🔵 Blue | + Injection Molder | 9 | 14 |
 | 🟣 Purple | + Saw/Sander | 9 | 14 |
+
+> **One rule for all documents:** Grades K-5 do not operate the shredder, heat press, injection molder, saws or laser. They may wash and sort caps, and watch teacher demonstrations from a safe distance.
 
 ### 5.3 Recertification
 Every 6 months, or after any safety incident, or start of new school year.

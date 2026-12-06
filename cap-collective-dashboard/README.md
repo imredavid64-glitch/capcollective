@@ -170,7 +170,8 @@ in `firmware/` — use that for the Center tier; the two are independent.
 
 ## License
 
-MIT — Open source for schools worldwide. See `LICENSE` in main kit.
+The dashboard code is MIT (`LICENSE-CODE` in the main kit). The kit's content and hardware
+designs use other licenses; see `LICENSE` in the main kit.
 
 ## Support
 

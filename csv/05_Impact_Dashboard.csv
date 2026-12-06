@@ -1,10 +1,10 @@
 Metric,Value,Formula Reference
-Caps Collected,,='Collection Tracker'!K7
-Weight Diverted (kg),,='Collection Tracker'!K8
+Caps Collected,,='Collection Tracker'!K2
+Weight Diverted (kg),,='Collection Tracker'!K3
 Products Made,,=SUM('Product Inventory'!D2:D1000)
 Products Sold,,=SUM('Product Inventory'!E2:E1000)
 Revenue (USD),,=SUM('Product Inventory'!H2:H1000)
-Students Engaged,,='Student Roles'!K7
-Students Certified,,='Student Roles'!K8
-CO2e Avoided (kg),,='Collection Tracker'!K11
-Est. Recycling Value (EUR),,='Collection Tracker'!K8*0.35
+Students Engaged,,='Student Roles'!L2
+Students Certified,,='Student Roles'!L3
+CO2e Avoided (kg),,='Collection Tracker'!K6
+Est. Recycling Value (EUR),,='Collection Tracker'!K3*0.35

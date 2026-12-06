@@ -40,7 +40,7 @@ AWARD: Certification Card
 ### MODULE 1 — GENERAL SAFETY (30 min)
 **Objectives:** Identify hazards; don correct PPE; know emergency procedures.
 **Deliver:**
-1. PPE fitting (10 min) — goggles, gloves, respirator, apron (fit check each student).
+1. PPE fitting (10 min) — goggles, gloves, apron (fit check each student). Respiratory protection only if your safety lead specifies it (see Doc 04 section 1).
 2. Hazards walk (10 min) — point out hot surfaces, blades, cables, water/electrical separation.
 3. Emergency drill (10 min) — fire, burn, cut, fume. Practice "Stop, Tell, Help."
 **Check:** Student states the response to a burn and where the fire blanket is.
@@ -58,9 +58,11 @@ AWARD: Certification Card
 **Deliver per machine following its SOP (Safety file Section 2):**
 - Heat Press (Grade 6+, Red card)
 - Shredder (Grade 6+, Orange card)
-- Laser (Grade 8+, Green card)
+- Laser (Grade 8+, Green card; Center tier only, never on HDPE/PP, see Doc 04 section 2.4)
 - Injection Molder (Grade 9+, Blue card)
 - Saws/Sander (Grade 9+, Purple card)
+
+Grades K-5 do not operate the shredder, heat press, injection molder, saws or laser. They may wash and sort caps, and watch teacher demonstrations from a safe distance.
 
 ### MODULE 4 — SUPERVISED PRACTICE (30 min per machine)
 Student performs the full operation twice under supervision; trainer signs off on each step.
@@ -78,7 +80,7 @@ Student performs the full operation twice under supervision; trainer signs off o
  a) 140°C  b) 180°C  c) 200°C  d) 260°C
 
 **2.** Which PPE is required at the heat press? (circle all)
- Goggles / Heat gloves / VOC respirator / Apron / Ear protection
+ Goggles / Heat gloves / Respirator (only if your safety lead requires it) / Apron / Ear protection
 
 **3.** True or False: You may operate a machine if a friend supervises you.
 
@@ -102,7 +104,7 @@ Student performs the full operation twice under supervision; trainer signs off o
 
 **10.** True or False: You should report a near-miss even if no one was hurt.
 
-**Quiz A Answer Key:** 1-c; 2-all four (goggles, gloves, respirator, apron — not ear pro); 3-False; 4-Shut off machine / evacuate / ventilate / tell adult; 5-c; 6-They don't melt and ruin the product/contaminate it; 7-It burns/scorches, discolors and weakens the product; 8-Collect, Clean, Shred, Melt, Refine; 9-[school-specific]; 10-True.
+**Quiz A Answer Key:** 1-c; 2-goggles, heat gloves, apron (ear protection is for the shredder; a respirator only if your safety lead specifies it); 3-False; 4-Shut off machine / evacuate / ventilate / tell adult; 5-c; 6-They don't melt and ruin the product/contaminate it; 7-It burns/scorches, discolors and weakens the product; 8-Collect, Clean, Shred, Melt, Refine; 9-[school-specific]; 10-True.
 
 ---
 
@@ -123,7 +125,7 @@ Student performs the full operation twice under supervision; trainer signs off o
 **9.** Target sheet thickness tolerance? ______
 **10.** What do you do with a failed (burned) sheet? ______________
 
-**Answer Key B:** 1-140°C / 170°C; 2-b; 3-5 min; 4-False; 5-Temp keeps rising beyond set point — cut power at wall, evacuate, report; 6-IR thermometer; 7-Prevent warping; 8-Goggles, heat gloves, respirator, apron; 9-±0.5mm; 10-Re-shred and reuse (never bin the plastic).
+**Answer Key B:** 1-140°C / 170°C; 2-b; 3-5 min; 4-False; 5-Temp keeps rising beyond set point — cut power at wall, evacuate, report; 6-IR thermometer; 7-Prevent warping; 8-Goggles, heat gloves, apron (respirator only if your safety lead specifies it); 9-±0.5mm; 10-Re-shred and reuse (never bin the plastic).
 
 ---
 
@@ -166,7 +168,7 @@ Student performs the full operation twice under supervision; trainer signs off o
 5. What is the gate / vent for? (plastic entry / air escape)
 6. Why apply release agent? (so product doesn't stick)
 7. Minimum grade? (Grade 9)
-8. What PPE? (goggles, heat gloves, respirator, apron)
+8. What PPE? (goggles, heat gloves, apron; respirator only if your safety lead specifies it)
 9. Never touch the ____. (barrel/nozzle)
 10. Failed part → ? (re-shred, mono-material)
 

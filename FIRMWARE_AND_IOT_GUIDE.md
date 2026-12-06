@@ -51,11 +51,16 @@
 | **Power** | 5V USB / LiPo | 1 | $5 |
 | **Total** | | | **$15-25** |
 
+> **Wiring warning (HC-SR04):** the sensor's ECHO pin outputs **5 V**, but ESP32-S3 pins
+> are **3.3 V only**. Put a divider between ECHO and GPIO 1 (about 1 kΩ from ECHO to the
+> pin, 2 kΩ from the pin to GND), or use an HC-SR04P / level shifter. Power the sensor
+> from 5 V. Without the divider the pin can be damaged.
+
 ### Radio Tower — Central Hub (ESP32-S3 with PSRAM)
 | Component | Specification | Qty | Est. Cost | Pins |
 |-----------|---------------|-----|-----------|------|
 | **MCU** | ESP32-S3 DevKit (8MB PSRAM min) | 1 | $12-18 | — |
-| **TFT Display** | ST7735 1.8" 160×128 SPI | 1 | $8-12 | SCK=21, MOSI=14, CS=47, DC=41, RST=-1 |
+| **TFT Display** | ILI9341 2.8" 240×320 SPI with XPT2046 touch | 1 | $9-14 | SCK=21, MOSI=14, CS=47, DC=41, RST=42 (touch: T_CS=44, T_DO=48, shares SCK/MOSI) |
 | **OLED Display** | SSD1306 0.96" 128×64 I2C | 1 | $5-8 | SDA=1, SCL=2 |
 | **SD Card** | MicroSD slot (SD_MMC 4-bit) | 1 | $3-5 | CLK=39, CMD=38, D0=40 |
 | **Camera** | OV2640 module (presence prompt only) | 1 | $5-8 | Standard ESP32-CAM pins |
@@ -65,11 +70,14 @@
 **Pin Mapping (Radio Tower):**
 | Function | GPIO | Interface |
 |----------|------|-----------|
-| TFT SCK | 21 | SPI |
-| TFT MOSI | 14 | SPI |
+| TFT / touch SCK (SCK and T_CLK) | 21 | SPI |
+| TFT / touch MOSI (SDI and T_DIN) | 14 | SPI |
+| Touch MISO (T_DO) | 48 | SPI (display SKO/SDO left unconnected) |
 | TFT CS | 47 | SPI |
 | TFT DC | 41 | SPI |
-| TFT RST | -1 | — |
+| TFT RST | 42 | — |
+| Touch CS (T_CS) | 44 | SPI |
+| TFT LED (backlight) | 3V3 | — |
 | OLED SDA | 1 | I2C |
 | OLED SCL | 2 | I2C |
 | SD CLK | 39 | SD_MMC |
@@ -83,17 +91,18 @@
 
 ```
 firmware/
-├── node1_cap_counter/          # ESP32-S3 CAM + Ultrasonic + Color Detection
-│   ├── node1_cap_counter.ino   # Minimal version (ultrasonic only)
-│   ├── node1_full.ino          # Full version with camera + TFLite option
-│   └── platformio.ini          # PlatformIO config
-├── node2_cap_counter/          # Simpler ESP32 cap counter
-│   ├── node2_cap_counter.ino   # Main firmware
-│   ├── node2_config.h          # Configuration header
-│   └── platformio.ini          # PlatformIO config
-├── radio_tower/                # Central hub receiver
-│   ├── radio_tower.ino         # Full hub firmware
-│   └── platformio.ini          # PlatformIO config
+├── node1_cap_counter/          # ESP32-S3 CAM + ultrasonic + color detection (NODE_ID 1)
+│   ├── src/main.ino            # Firmware
+│   ├── platformio.ini          # PlatformIO config
+│   └── secrets.h.example       # Copy to secrets.h (radio channel)
+├── node2_cap_counter/          # Same firmware as Node 1, NODE_ID 2
+│   ├── src/main.ino
+│   ├── platformio.ini
+│   └── secrets.h.example
+├── radio_tower/                # Central hub receiver (touch screen, OLED, SD, WiFi upload)
+│   ├── src/main.ino
+│   ├── platformio.ini
+│   └── secrets.h.example       # WiFi, Supabase URL/anon key, device key
 ├── libraries/                  # Required Arduino libraries (see below)
 └── README.md                   # This guide
 ```
@@ -111,7 +120,8 @@ Install via Arduino Library Manager or PlatformIO `lib_deps`:
 # External (install via Library Manager):
 lib_deps =
     adafruit/Adafruit GFX Library@^1.11.9
-    adafruit/Adafruit ST7735 and ST7789 Library@^1.9.4
+    adafruit/Adafruit ILI9341@^1.6.1
+    paulstoffregen/XPT2046_Touchscreen
     adafruit/Adafruit SSD1306@^2.5.7
     bblanchon/ArduinoJson@^7.0.4
 ```
@@ -424,7 +434,7 @@ The Supabase dashboard replaces Option A (Looker Studio) for real-time IoT data.
 
 ## License
 
-MIT — Open source for educational use. Hardware designs in `cad/` are CC-BY-SA 4.0.
+The firmware is MIT (`LICENSE-CODE`). Hardware designs in `cad/` are CERN-OHL-S v2 (`LICENSE-HARDWARE`).
 
 ---
 

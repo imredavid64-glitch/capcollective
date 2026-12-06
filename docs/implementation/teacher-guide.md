@@ -120,7 +120,7 @@ Cap Collective is designed as an **interdisciplinary anchor unit**. Rather than 
 - Hook: Show caps vs. bottles. "They're different!"
 - Activity: Sort a pile of caps by color/size/texture
 - Standard: K-ESS3-3, 2-PS1-1
-- Assessment: Sorting worksheet (in Appendix)
+- Assessment: Sorting worksheet (Doc 20, Student Worksheets Pack)
 
 **Lesson 2: Where Does a Cap Go? (45 min)**
 - Hook: Story "Cap's Journey" (included printable)
@@ -138,7 +138,7 @@ Cap Collective is designed as an **interdisciplinary anchor unit**. Rather than 
 - Standard: 3-5-ETS1-1
 
 **Lesson 5: From Caps to Coaster (90 min)**
-- Watch press cycle (teacher demo)
+- Watch press cycle (teacher demo only; Grades 3-5 never operate the press, shredder or injection molder)
 - Students design a coaster in Tinkercad
 - Standard: 3-5-ETS1-2
 
@@ -202,7 +202,7 @@ Cap Collective is designed as an **interdisciplinary anchor unit**. Rather than 
 MONDAY      TUESDAY     WEDNESDAY    THURSDAY     FRIDAY
 ─────────────────────────────────────────────────────────
 Morn. asm.  Wash day    Shred day    Press day    COLLECTION DAY
-(reminder)              (6+ only)    (6+ only)    (all grades)
+(reminder)              (cert 6+)    (cert 6+)    (all grades)
                                                             
                               ↓
                          Weigh & log
@@ -267,26 +267,44 @@ Walk your campus with students. Score each location:
 
 > **Why:** Residual milk/sugar burns at high temp → toxic fumes + discolored product.
 
-## 3.6 Shredding SOP (Grade 6+, Certified)
-1. Clear blades of residual plastic
-2. Toggle motor, verify rotation
-3. **Feed slowly** — do not overfeed (stalls motor)
-4. Target flake size: 5-8mm
-5. Sieve through mesh screen (consistency)
-6. Store in labeled buckets by color
-7. Oil blades after each session
+## 3.6 Shredding SOP (Certified students: Grade 6+ and age 11+; Grades 3-5 observe teacher demos only)
+> **[PENDING REVIEW]:** This is a summary. The full procedure is Doc 04 section 2.2 and it governs. Your safety lead must approve the machine, room, PPE and ventilation before any student use. Use a purpose-built plastic shredder with a guarded hopper and an emergency stop, never an office paper shredder.
 
-## 3.7 Heat Press SOP (Grade 6+, Certified)
-**HDPE Settings:** 140°C | **PP Settings:** 170°C
+**Before:**
+1. Confirm ventilation and any dust or noise controls your safety lead specified are on.
+2. Wear goggles, ear protection and apron (respiratory protection only if your safety lead specifies it). Tie back hair, remove jewelry.
+3. Power off and isolate the machine before clearing blades of residual plastic.
+4. Check the emergency stop works and the catch bin is empty.
 
-1. Turn on press, set temp & time
-2. Wait for platen to reach FULL temp (verify with IR thermometer)
-3. **Parchment sandwich:** flakes between two baking-paper sheets
-4. Press 5 min → **flip** → press 5 min
-5. Cool under weight (prevents warping)
-6. Remove, measure thickness
+**Operation:**
+1. Switch on and verify correct rotation.
+2. Feed slowly, a few caps at a time. Never overfeed.
+3. Use the plunger tool, **never hands**. **Never put hands in the hopper.**
+4. If the motor stalls: stop, switch off and isolate power, then clear the jam, then restart.
+5. Target flake size 5-8 mm. Sieve through mesh and store in labeled buckets by color.
+6. A certified operator and an adult supervisor are present the whole time. Never run unattended or with guards removed.
 
-> ⚠️ **WARNING:** Never let plastic touch the metal platen. Monitor constantly — thermal runaway is possible.
+**Shutdown:** Run until clear, switch off and isolate, clean, oil blades.
+
+## 3.7 Heat Press SOP (Certified students: Grade 6+ and age 11+; Grades 3-5 observe teacher demos only)
+> **[PENDING REVIEW]:** This is a summary. The full procedure is Doc 04 section 2.1 and it governs. Temperatures below are starting points to confirm in an adult test run with your safety lead.
+
+**HDPE set point:** 140°C | **PP set point:** 170°C
+
+**Before:**
+1. Confirm ventilation is on (the airflow check your safety lead specified).
+2. Wear goggles, heat-resistant gloves and apron (respiratory protection only if your safety lead specifies it).
+3. Check cord and plug for damage. Verify the IR thermometer reads room temperature.
+
+**Operation:**
+1. Switch on, set temperature and time, and wait for the platen to reach full temperature (verify with the IR thermometer).
+2. Parchment sandwich: flakes between two baking-paper sheets.
+3. Lower the platen without touching any hot surface. Press 5 min, flip, press 5 min.
+4. Cool under weight (prevents warping). Remove and measure thickness.
+
+> ⚠️ **WARNING:** Never let plastic touch the metal platen. Monitor constantly. If temperature keeps rising past the set point, cut power at the wall, move everyone away and report it. Never leave the press unattended.
+
+**Shutdown:** Switch off and allow about 20 minutes to cool, then clean the platen with an approved cleaner.
 
 ## 3.8 Role Rotation Schedule
 Rotate every **2 weeks** so all students experience multiple roles.
@@ -398,8 +416,8 @@ our products? problem?  ideas      mold      it work?  & redo
 ## 5.2 Product Line & Unit Economics
 | Product | Material | Tools | Cost | Price | Margin |
 |---------|----------|-------|------|-------|--------|
-| Coaster (×4) | 120g HDPE | Press + Laser | $2.50 | $10 | 75% |
-| Desk organizer | 250g HDPE | Press + Laser | $4.00 | $15 | 73% |
+| Coaster (×4) | 120g HDPE | Press + Saw/CNC | $2.50 | $10 | 75% |
+| Desk organizer | 250g HDPE | Press + Saw/CNC | $4.00 | $15 | 73% |
 | Keychain | 30g HDPE | Injection | $0.60 | $4 | 85% |
 | Plant pot | 200g HDPE | Injection | $3.00 | $8 | 63% |
 | Outdoor tile | 400g HDPE | Press + mold | $5.00 | $20 | 75% |

@@ -25,7 +25,8 @@ Complete PostgreSQL schema for Cap Collective dashboard.
 ```sql
 -- Cap Collective Supabase Schema
 -- ============================================================
--- Run this in Supabase SQL Editor to set up the database
+-- Run this in Supabase SQL Editor to set up the database.
+-- Safe to re-run: every statement is idempotent. Run the WHOLE file in one go.
 -- Compatible with PostgreSQL 15+ (Supabase default)
 
 -- Enable required extensions
@@ -43,11 +44,21 @@ CREATE TABLE IF NOT EXISTS cap_counts (
     cap_color VARCHAR(20) NOT NULL CHECK (cap_color IN ('red', 'blue', 'green', 'white', 'unknown')),
     recorded_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     received_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    metadata JSONB DEFAULT '{}'::jsonb
+    metadata JSONB DEFAULT '{}'::jsonb,
+    -- Vision classification from Node 1 (labels match PLASTIC_NAMES in the firmware)
+    plastic_type VARCHAR(20) NOT NULL DEFAULT 'unknown'
+        CHECK (plastic_type IN ('unknown', 'PET(1)', 'HDPE(2)', 'PVC(3)', 'LDPE(4)', 'PP(5)', 'PS(6)', 'other')),
+    is_cap BOOLEAN NOT NULL DEFAULT TRUE
 );
+
+-- Upgrade path for databases created before the vision columns existed
+ALTER TABLE cap_counts ADD COLUMN IF NOT EXISTS plastic_type VARCHAR(20) NOT NULL DEFAULT 'unknown'
+    CHECK (plastic_type IN ('unknown', 'PET(1)', 'HDPE(2)', 'PVC(3)', 'LDPE(4)', 'PP(5)', 'PS(6)', 'other'));
+ALTER TABLE cap_counts ADD COLUMN IF NOT EXISTS is_cap BOOLEAN NOT NULL DEFAULT TRUE;
 
 -- Indexes for common queries
 CREATE INDEX IF NOT EXISTS idx_cap_counts_node_id ON cap_counts(node_id);
+CREATE INDEX IF NOT EXISTS idx_cap_counts_plastic_type ON cap_counts(plastic_type);
 CREATE INDEX IF NOT EXISTS idx_cap_counts_recorded_at ON cap_counts(recorded_at DESC);
 CREATE INDEX IF NOT EXISTS idx_cap_counts_cap_color ON cap_counts(cap_color);
 CREATE INDEX IF NOT EXISTS idx_cap_counts_node_recorded ON cap_counts(node_id, recorded_at DESC);
@@ -229,7 +240,7 @@ CREATE TABLE IF NOT EXISTS sensor_data_log (
     count INTEGER NOT NULL CHECK (count >= 0),
     fill_pct SMALLINT CHECK (fill_pct BETWEEN 0 AND 100),
     temperature_c DECIMAL(4,1),
-    status VARCHAR(20) DEFAULT 'OK' CHECK (status IN ('OK', 'Monitor', 'FULL â€” COLLECT NOW')),
+    status VARCHAR(20) DEFAULT 'OK' CHECK (status IN ('OK', 'Monitor', 'FULL — COLLECT NOW')),
     source VARCHAR(20) DEFAULT 'ESP32',
     recorded_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -309,27 +320,24 @@ CREATE POLICY "Allow public read" ON cap_counts FOR SELECT USING (true);
 CREATE POLICY "Allow public read" ON impact_metrics FOR SELECT USING (true);
 
 -- DEVICE WRITES: the Radio Tower sends the anon key AND a shared secret in the
--- x-device-key header (DEVICE_KEY in firmware/radio_tower/secrets.h). The public
--- anon key alone cannot insert rows, so strangers cannot forge cap counts.
+-- x-device-key header (SECRET_DEVICE_KEY in firmware/radio_tower/secrets.h). The
+-- public anon key alone cannot insert rows, so strangers cannot forge cap counts.
 -- 1. Replace CHANGE_ME_TO_A_LONG_RANDOM_STRING below with your own random string
 --    (32+ characters), then 2. put the same string in secrets.h as SECRET_DEVICE_KEY.
-CREATE POLICY "Device insert with key" ON cap_counts FOR INSERT TO anon
-    WITH CHECK (
-        (current_setting('request.headers', true)::json ->> 'x-device-key')
-            = 'CHANGE_ME_TO_A_LONG_RANDOM_STRING'
-    );
-
--- Stop the script (and roll back) if the placeholder key was left in place.
+-- The policy is created inside one DO block, only if the key was changed, so a
+-- placeholder key can never be left active (the block either creates the policy
+-- or fails without creating anything).
 DO $$
+DECLARE
+    device_key TEXT := 'CHANGE_ME_TO_A_LONG_RANDOM_STRING';
 BEGIN
-    IF EXISTS (
-        SELECT 1 FROM pg_policies
-        WHERE tablename = 'cap_counts'
-          AND policyname = 'Device insert with key'
-          AND with_check LIKE '%CHANGE_ME_TO_A_LONG_RANDOM_STRING%'
-    ) THEN
-        RAISE EXCEPTION 'Edit the device key in the "Device insert with key" policy before running this script.';
+    IF device_key LIKE 'CHANGE_ME%' OR length(device_key) < 32 THEN
+        RAISE EXCEPTION 'Replace CHANGE_ME_TO_A_LONG_RANDOM_STRING with your own random device key (32+ characters) before running this script.';
     END IF;
+    EXECUTE format(
+        'CREATE POLICY "Device insert with key" ON cap_counts FOR INSERT TO anon WITH CHECK ((current_setting(''request.headers'', true)::json ->> ''x-device-key'') = %L)',
+        device_key
+    );
 END $$;
 
 -- SERVICE ROLE: full access for trusted backend jobs (never put this key in firmware
@@ -350,8 +358,54 @@ CREATE POLICY "Service role full access" ON impact_metrics FOR ALL USING (auth.r
 -- REALTIME PUBLICATION
 -- Realtime is enabled only for the two public aggregate tables
 -- ============================================================
-ALTER PUBLICATION supabase_realtime ADD TABLE cap_counts;
-ALTER PUBLICATION supabase_realtime ADD TABLE impact_metrics;
+-- Guarded so the script can be re-run: ADD TABLE errors if the table is already
+-- in the publication, and the publication only exists on Supabase.
+DO $$
+DECLARE
+    t TEXT;
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_publication WHERE pubname = 'supabase_realtime') THEN
+        FOREACH t IN ARRAY ARRAY['cap_counts', 'impact_metrics'] LOOP
+            IF NOT EXISTS (
+                SELECT 1 FROM pg_publication_tables
+                WHERE pubname = 'supabase_realtime' AND schemaname = 'public' AND tablename = t
+            ) THEN
+                EXECUTE format('ALTER PUBLICATION supabase_realtime ADD TABLE public.%I', t);
+            END IF;
+        END LOOP;
+    END IF;
+END $$;
+
+-- ============================================================
+-- cap_summary(): exact aggregate totals for the public dashboard.
+-- Returns only sums and timestamps (no individual rows), so exposing it
+-- to the anon role does not reveal anything the dashboard does not show.
+-- ============================================================
+CREATE OR REPLACE FUNCTION cap_summary()
+RETURNS json
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT json_build_object(
+    'by_node', COALESCE((SELECT json_object_agg(node_id, total)
+        FROM (SELECT node_id, SUM(cap_count)::bigint AS total FROM cap_counts GROUP BY node_id) n), '{}'::json),
+    'by_color', COALESCE((SELECT json_object_agg(cap_color, total)
+        FROM (SELECT cap_color, SUM(cap_count)::bigint AS total FROM cap_counts GROUP BY cap_color) c), '{}'::json),
+    'today', COALESCE((SELECT SUM(cap_count)::bigint FROM cap_counts
+        WHERE recorded_at >= date_trunc('day', now())), 0),
+    'last_event', (SELECT max(recorded_at) FROM cap_counts),
+    'last_by_node', COALESCE((SELECT json_object_agg(node_id, last_at)
+        FROM (SELECT node_id, max(recorded_at) AS last_at FROM cap_counts GROUP BY node_id) l), '{}'::json),
+    'hourly', COALESCE((SELECT json_agg(h ORDER BY h.hour)
+        FROM (SELECT date_trunc('hour', recorded_at) AS hour, node_id, SUM(cap_count)::bigint AS caps
+              FROM cap_counts WHERE recorded_at >= now() - interval '24 hours'
+              GROUP BY 1, 2) h), '[]'::json)
+  );
+$$;
+REVOKE ALL ON FUNCTION cap_summary() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION cap_summary() TO anon, authenticated;
 
 -- ============================================================
 -- HELPER FUNCTIONS
@@ -366,12 +420,18 @@ BEGIN
 END;
 $$ language 'plpgsql';
 
--- Apply updated_at triggers
+-- Apply updated_at triggers (dropped first so the script can be re-run)
+DROP TRIGGER IF EXISTS update_collection_events_updated_at ON collection_events;
 CREATE TRIGGER update_collection_events_updated_at BEFORE UPDATE ON collection_events FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+DROP TRIGGER IF EXISTS update_equipment_updated_at ON equipment;
 CREATE TRIGGER update_equipment_updated_at BEFORE UPDATE ON equipment FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+DROP TRIGGER IF EXISTS update_products_updated_at ON products;
 CREATE TRIGGER update_products_updated_at BEFORE UPDATE ON products FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+DROP TRIGGER IF EXISTS update_students_updated_at ON students;
 CREATE TRIGGER update_students_updated_at BEFORE UPDATE ON students FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+DROP TRIGGER IF EXISTS update_lessons_updated_at ON lessons;
 CREATE TRIGGER update_lessons_updated_at BEFORE UPDATE ON lessons FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+DROP TRIGGER IF EXISTS update_impact_metrics_updated_at ON impact_metrics;
 CREATE TRIGGER update_impact_metrics_updated_at BEFORE UPDATE ON impact_metrics FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
 -- Function to aggregate daily impact metrics

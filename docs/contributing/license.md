@@ -1,40 +1,31 @@
 # License
 
-Everything in this repository is released under the **MIT License** (the same text as the
-`LICENSE` file at the root of the repository). That covers the guides and curriculum,
-forms and templates, spreadsheets (CSV), CAD files, firmware, dashboard code and the
-documentation site source.
+Cap Collective uses **three licenses**, one for each kind of work. The same information is in
+the `LICENSE` file at the root of the repository, and each license has its own file.
 
-```
-MIT License
+| Work | License | File |
+|------|---------|------|
+| Code, firmware, dashboard, scripts, configuration | **MIT** | `LICENSE-CODE` |
+| Guides, curriculum, forms, spreadsheets, PDFs, slides, documentation | **CC BY-SA 4.0** | `LICENSE-CONTENT` |
+| CAD files, mold and press designs, other hardware designs | **CERN-OHL-S v2** | `LICENSE-HARDWARE` |
 
-Copyright (c) 2026 Cap Collective
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+Each license file lists exactly what it covers. A file that is not listed falls under the
+license of its folder: `cad/` is hardware, `firmware/`, `web/`, `cap-collective-dashboard/`
+and `resources/` are code, and everything else is content.
 
 ## What this means for a school
 
-- You can use, copy, modify and share the kit, including the documents, forms and CAD files,
-  for any purpose, including selling products your students make.
-- Keep the copyright notice and license text when you copy substantial parts.
+- You can use, copy, modify and share the kit, including the documents, forms, code and CAD
+  files, for any purpose, including selling products your students make.
+- **Attribution:** keep the copyright notice and say where the material came from.
+- **Share-alike:** the content (CC BY-SA 4.0) and hardware (CERN-OHL-S v2) licenses require
+  that if you *distribute* an improved or adapted version, you share it under the same
+  license. You do not have to share how you run your program, your customer lists or your
+  business model.
 - The kit comes with **no warranty**. See the safety and privacy notes below.
+
+The licenses are separate. If you combine content, code and hardware designs in one package,
+follow each license for the files it covers, and ask a lawyer if you are unsure.
 
 ## Safety, privacy and professional review
 
@@ -52,16 +43,12 @@ SOFTWARE.
 Please do not imply that your school's program is endorsed by the original authors unless
 they have agreed to it.
 
-## Third-party software
+## Third-party software and material
 
 The dashboard and firmware depend on open-source packages, each under its own license
 (for example Next.js, React and Tailwind CSS are MIT; the Arduino ESP32 core is LGPL-2.1;
 the Adafruit libraries are BSD). Check each package's license, using `npm ls` and the
 PlatformIO library list, before you redistribute a build.
 
-The standards named in `06_CURRICULUM_STANDARDS_MAPPING.md` (NGSS, Common Core, IB) belong to
-their own organizations. This repository only refers to them.
-
-## Questions
-
-Open an issue on GitHub or email **davidimrekatai@gmail.com**.
+Reference documents and other material that were not written for this project keep their
+own licenses and are not covered by the three licenses above.

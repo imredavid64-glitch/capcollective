@@ -144,6 +144,8 @@ def parse_launch_deck(markdown_content):
         
         # Appendix slides
         elif line.startswith('## APPENDIX SLIDES') or line.startswith('## SPEAKER NOTES'):
+            if current_slide:
+                slides.append(current_slide)
             current_slide = None
         
         # Content lines
@@ -1008,7 +1010,7 @@ def create_grant_pitch_pptx(output_path):
     print(f"Created {output_path} with {len(slides_data)} slides")
 
 def main():
-    base_path = r"C:\Users\david\Desktop\Cap Collective"
+    base_path = os.path.dirname(os.path.abspath(__file__))
     
     # 1. Launch Deck from markdown
     print("Generating Launch Deck PPTX...")

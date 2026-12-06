@@ -297,7 +297,7 @@ def main():
     
     # 18. Supabase Schema (NEW)
     print("  Converting Supabase Schema...")
-    with open(os.path.join(ROOT, "cap-collective-dashboard", "supabase_schema.sql"), 'r') as f:
+    with open(os.path.join(ROOT, "cap-collective-dashboard", "supabase_schema.sql"), 'r', encoding='utf-8') as f:
         sql = f.read()
     two_backends = (
         "!!! info \"Two backends — read this first\"\n"
@@ -459,6 +459,24 @@ def main():
         os.path.join(ROOT, "SECURITY.md"),
         os.path.join(DOCS, "contributing/security.md"),
         "Security Policy"
+    )
+
+    # 35. Maintainer business and research documents
+    print("  Converting Business Model and survey documents...")
+    convert_simple(
+        os.path.join(ROOT, "BUSINESS_MODEL.md"),
+        os.path.join(DOCS, "business/business-model.md"),
+        "Business Model"
+    )
+    convert_simple(
+        os.path.join(ROOT, "SURVEY_QUESTIONS_EN.md"),
+        os.path.join(DOCS, "resources/survey-en.md"),
+        "School Survey (English)"
+    )
+    convert_simple(
+        os.path.join(ROOT, "SURVEY_QUESTIONS_HU.md"),
+        os.path.join(DOCS, "resources/survey-hu.md"),
+        "School Survey (Hungarian)"
     )
 
     print("\n[OK] Sync complete!")

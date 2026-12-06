@@ -7,7 +7,7 @@
 ## OPENING (Slides 1-2)
 **Say:** "Sustainability isn't just an idea — it's something we build. Today I want to show you a system that connects what our students *want* to do for the planet with something they can actually *do*, right here, every day."
 
-**Hold up a bottle cap.** "This little thing. It's one of the most dangerous pieces of plastic in the ocean — and one of the most ignored. Only 3% get recycled. We're going to change that."
+**Hold up a bottle cap.** "This little thing. It's small, colorful and easy to lose in the recycling stream, so many caps never get recycled. We're going to change that."
 
 ---
 

@@ -33,7 +33,7 @@ Criteria for success: ______________
 | 9-12 | Fusion 360 (advanced) | Complex molds, assemblies |
 
 **Fusion 360 uses:**
-- Design 2D DXF for laser cutting
+- Design 2D DXF outlines for saw templates, CNC routing, or laser cutting of approved non-plastic materials only (for example plywood panels). Do not laser-cut HDPE/PP sheet (see Doc 04 section 2.4)
 - Design 3D molds via shape subtraction
 - Design machine add-ons (e.g., counter housing)
 
@@ -41,14 +41,14 @@ Criteria for success: ______________
 
 ## PART 2: PRODUCTION WORKFLOWS PER PRODUCT
 
-### 2.1 COASTER (Any tier)
+### 2.1 COASTER (Core tier with a saw, or a shaped mold)
 ```
 1. COLLECT caps (#2 HDPE — check!)
 2. SHRED to 5-8mm flakes (sieve)
 3. MELT: parchment sandwich, 140°C, 5 min + flip 5 min
 4. COOL under weight
-5. DESIGN a DXF in Fusion 360 (circle/square + logo)
-6. LASER cut the sheet (low power, high speed)
+5. DESIGN the outline (circle/square + logo) on paper or in Fusion 360
+6. SHAPE it: press the flakes inside a shaped ring/mold so only edges need trimming, or cut the cooled sheet to the outline with a saw or CNC router (adult or certified Grade 9+ operator, per your safety lead). Do NOT laser-cut HDPE/PP: it melts and burns (Doc 04 section 2.4) [PENDING REVIEW]
 7. SAND edges (120→400 grit)
 8. Done!
 ```
@@ -58,7 +58,7 @@ Criteria for success: ______________
 ```
 1-5. Same as coaster (make sheet)
 6. DESIGN a fold-up / slot assembly in Fusion 360
-7. LASER cut flat-pack parts
+7. CUT flat-pack parts from the sheet with a saw or CNC router (adult or certified Grade 9+ operator). No laser on HDPE/PP (Doc 04 section 2.4)
 8. ASSEMBLE (no glue — friction fit or slot)
 9. QC: smooth all edges
 ```
@@ -239,7 +239,7 @@ Break-even units: $1,000 / $9 ≈ 112 units
 | POT-001 | Plant Pot | Drainage hole, 3 sizes | $8 | |
 | TILE-001 | Outdoor Tile | 12×12" patio/decor | $20 | |
 | FIL-001 | Filament Reel | 1kg, 1.75mm | $25 | |
-| SIG-001 | Custom Signage | Laser-cut school sign | $25-50 | |
+| SIG-001 | Custom Signage | Routed or sawn school sign | $25-50 | |
 | CST-002 | Gift Bundle | Coaster set + keychain | $15 | ⭐ |
 
 ---

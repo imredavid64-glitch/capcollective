@@ -55,3 +55,6 @@ site/
 
 # Logs
 *.log
+# Local installation files containing real keys
+*.local.sql
+web/deploy/

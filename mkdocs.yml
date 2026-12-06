@@ -12,7 +12,7 @@ repo_name: imredavid64-glitch/capcollective
 repo_url: https://github.com/imredavid64-glitch/capcollective
 edit_uri: edit/main/docs/
 
-copyright: Copyright &copy; 2024 Cap Collective — MIT License
+copyright: Copyright &copy; 2026 Cap Collective — code MIT, content CC BY-SA 4.0, hardware CERN-OHL-S v2
 
 theme:
   name: material
@@ -124,6 +124,7 @@ nav:
       - Eco-Store Operations: business/eco-store.md
       - Digital Products: business/digital-products.md
       - Grant Templates: business/grants.md
+      - Business Model (Maintainers): business/business-model.md
   - Technical:
       - IoT & Sensors: technical/iot.md
       - Firmware: technical/firmware.md
@@ -141,6 +142,8 @@ nav:
       - FAQ & Troubleshooting: resources/faq.md
       - Accessibility Guide: resources/accessibility.md
       - Data Privacy & Student Data: resources/data-privacy.md
+      - School Survey, English (Maintainers): resources/survey-en.md
+      - School Survey, Hungarian (Maintainers): resources/survey-hu.md
   - Contributing:
       - Contribution Guide: contributing/guide.md
       - Code of Conduct: contributing/conduct.md
